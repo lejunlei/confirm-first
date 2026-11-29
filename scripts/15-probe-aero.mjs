@@ -1,0 +1,14 @@
+﻿import { encodeFunctionData, parseAbi } from "viem";
+import { loadConfig } from "../src/core/config.mjs";
+import { makeClient } from "../src/core/rpc.mjs";
+const cfg = await loadConfig();
+const c = makeClient(cfg);
+const abi = parseAbi(["function getPool(address,address,bool) view returns (address)"]);
+const DEGEN = "0x4ed4E862860beD51a9570b96d89aF5E1B0Efefed";
+const USDC  = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
+const F = "0x420DD381b31aEf6683db6B902084cB0FFECe40Da";
+console.log("t0", Date.now());
+const data = encodeFunctionData({ abi, functionName: "getPool", args: [DEGEN, USDC, false] });
+console.log("data", data.slice(0, 10), "t1", Date.now());
+const r = await c.request("eth_call", [{ to: F, data }, "latest"]);
+console.log("pool", r, "t2", Date.now());

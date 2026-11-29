@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>Confirm First · 控制台</title>
+<style>
+:root{--bg:#0b0d12;--panel:#141821;--line:#212736;--text:#e6e8ee;--muted:#8b93a7;--accent:#4f8cff;--ok:#5ee2a0;--warn:#ffb454;--no:#ff8f6b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;padding:28px 32px 60px}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+h1{font-size:20px;margin:0}
+.tabs{display:flex;gap:8px;margin-left:auto}
+.tab{padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer;font-size:13px}
+.tab.on{color:var(--text);border-color:#2f4a80;background:#16203a}
+.sub{color:var(--muted);font-size:12px;margin:10px 0 22px;font-family:Consolas,monospace}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card .k{color:var(--muted);font-size:11px}
+.card .v{font-size:26px;font-weight:600;margin-top:6px;font-family:Consolas,monospace}
+.card.ok .v{color:var(--ok)} .card.no .v{color:var(--no)} .card.acc .v{color:var(--accent)} .card.warn .v{color:var(--warn)}
+h2{font-size:14px;color:#c7cede;margin:28px 0 10px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+button{border:1px solid var(--line);background:#1b2130;color:var(--text);padding:9px 16px;border-radius:9px;cursor:pointer;font-size:13px}
+button:hover{border-color:#2f4a80}
+button.primary{background:#1d355e;border-color:#2f4a80}
+button.danger{background:#3a1c1c;border-color:#5c2a2a;color:#ffb3a0}
+input{background:#0f1420;border:1px solid var(--line);color:var(--text);padding:8px 10px;border-radius:8px;width:92px;font-family:Consolas,monospace}
+label{color:var(--muted);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
+th,td{padding:7px 9px;border-bottom:1px solid #1b2130;text-align:left}
+th{color:var(--muted);font-weight:500}
+td.mono{font-family:Consolas,monospace;color:#9aa4bb}
+.pill{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;border:1px solid var(--line)}
+.pill.on{color:var(--ok);border-color:#2c5a45}
+#msg{margin-top:12px;font-size:12.5px;color:var(--muted);min-height:18px}
+</style>
+<script>window.__STATE__={"guard":{"key":"buy","label":"在跑的版本（接金库）","addr":"0x81b65db6ae4454739edcdd97b3dae345388ab009"},"state":{"balance":0.4516,"reserves":0.17,"debt":0,"counters":{"candidates":29,"expired":0,"fired":28},"params":{"minGapBps":100,"confirmBlocks":2},"selfFund":{"times":23,"total":2.1906},"gapBps":164,"prices":{"a":60608.17638239977,"b":59626.17844433751},"crossCostBps":35,"seen":{"a":true,"b":true}},"events":[{"kind":"SelfFunded","block":9509746,"tx":"0x2dd8b0c37177d2299d4fad7b8fcaabbbd07262ff26087a61cc8050497bce629c","args":{"amount":"100000000000000000","reservesBefore":"0","debtBefore":"100600000000000"}}],"vault":{"addr":"0x9d49db675a126058451dc55fac75cc92f0bb07f7","usdc":3.792864,"weth":0,"rounds":4,"maxRounds":20,"skipped":0,"profitUsdc":0.190017,"lastProfitBps":135,"tradeUsdc":1,"minProfitBps":50,"paused":false},"signer":{"addr":"0x133793a2AaD2C1CE4E7E9371EbCeEbb05B754435","balance":9.4123},"lasnaBlock":9509890,"at":"2026-11-29T04:42:34.272Z"};window.__HIST__={"hours":4,"poolA":"0x3289680dD4d6C10bb19b899729cda5eEF58AEfF1","poolB":"0x6Ce0896eAE6D4BD668fDe41BB784548fb8F59b50","crossCostBps":35,"fromBlock":12233400,"toBlock":12234600,"count":169,"points":[{"block":12233577,"pa":49259.571984564216,"pb":60649.37528717479,"gap":2312,"t":1795914324},{"block":12233580,"pa":49259.87044654072,"pb":60649.37528717479,"gap":2312,"t":1795914324},{"block":12233581,"pa":49854.39028230248,"pb":60649.37528717479,"gap":2165,"t":1795914324},{"block":12233582,"pa":50154.400321389396,"pb":60649.37528717479,"gap":2092,"t":1795914324},{"block":12233582,"pa":50557.22402821053,"pb":60649.37528717479,"gap":1996,"t":1795914384},{"block":12233583,"pa":50742.945221011665,"pb":60649.37528717479,"gap":1952,"t":1795914384},{"block":12233583,"pa":50743.720261642746,"pb":60649.37528717479,"gap":1952,"t":1795914384},{"block":12233585,"pa":51065.30655243971,"pb":60649.37528717479,"gap":1876,"t":1795914384},{"block":12233591,"pa":51065.30655243971,"pb":60649.03688116452,"gap":1876,"t":1795914492},{"block":12233595,"pa":51065.30655243971,"pb":60642.302651299666,"gap":1875,"t":1795914492},{"block":12233597,"pa":51065.46562053273,"pb":60642.302651299666,"gap":1875,"t":1795914492},{"block":12233599,"pa":52462.78132904174,"pb":60642.302651299666,"gap":1559,"t":1795914492},{"block":12233614,"pa":52462.81710953066,"pb":60642.302651299666,"gap":1559,"t":1795914804},{"block":12233614,"pa":52462.81710953066,"pb":60642.23645657224,"gap":1559,"t":1795914804},{"block":12233615,"pa":52778.489261134404,"pb":60642.23645657224,"gap":1489,"t":1795914804},{"block":12233615,"pa":52778.489261134404,"pb":60564.56103472372,"gap":1475,"t":1795914804},{"block":12233619,"pa":52778.489261134404,"pb":60456.513176648186,"gap":1454,"t":1795914864},{"block":12233619,"pa":52778.489261134404,"pb":60111.340629567705,"gap":1389,"t":1795914864},{"block":12233621,"pa":52834.78989162686,"pb":60111.340629567705,"gap":1377,"t":1795914864},{"block":12233623,"pa":53202.390191862716,"pb":60111.340629567705,"gap":1298,"t":1795914864},{"block":12233625,"pa":53215.55524737837,"pb":60111.340629567705,"gap":1295,"t":1795914960},{"block":12233626,"pa":53215.65436389918,"pb":60111.340629567705,"gap":1295,"t":1795914960},{"block":12233626,"pa":54370.791836638826,"pb":60111.340629567705,"gap":1055,"t":1795914960},{"block":12233626,"pa":54370.791836638826,"pb":58228.32970114717,"gap":709,"t":1795914960},{"block":12233627,"pa":54987.26824790988,"pb":58228.32970114717,"gap":589,"t":1795914984},{"block":12233627,"pa":54987.274295109884,"pb":58228.32970114717,"gap":589,"t":1795914984},{"block":12233627,"pa":54987.274295109884,"pb":58228.316138996815,"gap":589,"t":1795914984},{"block":12233627,"pa":54987.274295109884,"pb":59462.315579114795,"gap":813,"t":1795914984},{"block":12233628,"pa":56718.48297115462,"pb":59462.315579114795,"gap":483,"t":1795914996},{"block":12233628,"pa":56718.48297115462,"pb":59626.95350570412,"gap":512,"t":1795914996},{"block":12233629,"pa":58270.66420515842,"pb":59626.95350570412,"gap":232,"t":1795914996},{"block":12233629,"pa":59147.308738305095,"pb":59626.95350570412,"gap":81,"t":1795914996},{"block":12233630,"pa":61279.195860075575,"pb":59626.95350570412,"gap":277,"t":1795915020},{"block":12233632,"pa":60648.613878962235,"pb":59626.95350570412,"gap":171,"t":1795915020},{"block":12233632,"pa":60648.59180944407,"pb":59626.95350570412,"gap":171,"t":1795915020},{"block":12233632,"pa":60648.59180944407,"pb":59627.006836355584,"gap":171,"t":1795915020},{"block":12233637,"pa":60646.068633762334,"pb":59627.006836355584,"gap":170,"t":1795915128},{"block":12233641,"pa":60646.072311708194,"pb":59627.006836355584,"gap":170,"t":1795915128},{"block":12233642,"pa":60646.053921983344,"pb":59627.006836355584,"gap":170,"t":1795915128},{"block":12233642,"pa":60646.053921983344,"pb":59627.06372248897,"gap":170,"t":1795915128},{"block":12233656,"pa":60646.01346462791,"pb":59627.06372248897,"gap":170,"t":1795915368},{"block":12233665,"pa":60645.88473703793,"pb":59627.06372248897,"gap":170,"t":1795915368},{"block":12233676,"pa":60645.88473703793,"pb":59626.996170217666,"gap":170,"t":1795915368},{"block":12233680,"pa":60640.84272336569,"pb":59626.996170217666,"gap":170,"t":1795915368},{"block":12233693,"pa":60640.76917721877,"pb":59626.996170217666,"gap":170,"t":1795915848},{"block":12233699,"pa":60640.76917721877,"pb":59626.932173470246,"gap":170,"t":1795915848},{"block":12233702,"pa":60640.76917721877,"pb":59626.800625031974,"gap":170,"t":1795915848},{"block":12233718,"pa":60641.681162049856,"pb":59626.800625031974,"gap":170,"t":1795915848},{"block":12233720,"pa":60641.89077534357,"pb":59626.800625031974,"gap":170,"t":1795916184},{"block":12233724,"pa":60641.89077534357,"pb":59626.7330733568,"gap":170,"t":1795916184},{"block":12233726,"pa":60641.89077534357,"pb":59626.66552183469,"gap":170,"t":1795916184},{"block":12233728,"pa":60639.36815718839,"pb":59626.66552183469,"gap":169,"t":1795916184},{"block":12233738,"pa":60639.34241726853,"pb":59626.66552183469,"gap":169,"t":1795916400},{"block":12233754,"pa":60639.34241726853,"pb":59626.48420008477,"gap":169,"t":1795916400},{"block":12233772,"pa":60639.31300024401,"pb":59626.48420008477,"gap":169,"t":1795916400},{"block":12233777,"pa":60633.00738443333,"pb":59626.48420008477,"gap":168,"t":1795916400},{"block":12233791,"pa":60633.46325669728,"pb":59626.48420008477,"gap":168,"t":1795917048},{"block":12233798,"pa":60633.46325669728,"pb":59626.42020443634,"gap":168,"t":1795917048},{"block":12233800,"pa":60608.17638239977,"pb":59626.42020443634,"gap":164,"t":1795917048},{"block":12233801,"pa":60587.928291521,"pb":59626.42020443634,"gap":161,"t":1795917048},{"block":12233801,"pa":60587.928291521,"pb":59626.17844433751,"gap":161,"t":1795917168},{"block":12233802,"pa":60577.288229826845,"pb":59626.17844433751,"gap":159,"t":1795917168},{"block":12233802,"pa":60099.89203054397,"pb":59626.17844433751,"gap":79,"t":1795917168},{"block":12233803,"pa":60057.74071307637,"pb":59626.17844433751,"gap":72,"t":1795917168},{"block":12233803,"pa":60025.73543380989,"pb":59626.17844433751,"gap":67,"t":1795917192},{"block":12233804,"pa":59990.661853575875,"pb":59626.17844433751,"gap":61,"t":1795917192},{"block":12233805,"pa":59931.82036251919,"pb":59626.17844433751,"gap":51,"t":1795917192},{"block":12233805,"pa":59899.24228656492,"pb":59626.17844433751,"gap":45,"t":1795917192},{"block":12233805,"pa":59869.25154155839,"pb":59626.17844433751,"gap":40,"t":1795917216},{"block":12233807,"pa":59838.86470833609,"pb":59626.17844433751,"gap":35,"t":1795917216},{"block":12233807,"pa":59784.4376445625,"pb":59626.17844433751,"gap":26,"t":1795917216},{"block":12233807,"pa":59755.78646652143,"pb":59626.17844433751,"gap":21,"t":1795917216},{"block":12233809,"pa":59728.621812223726,"pb":59626.17844433751,"gap":17,"t":1795917264},{"block":12233811,"pa":59688.95251200658,"pb":59626.17844433751,"gap":10,"t":1795917264},{"block":12233811,"pa":59647.233140813936,"pb":59626.17844433751,"gap":3,"t":1795917264},{"block":12233813,"pa":59579.750653977135,"pb":59626.17844433751,"gap":7,"t":1795917264},{"block":12233813,"pa":59521.0247901497,"pb":59626.17844433751,"gap":17,"t":1795917312},{"block":12233813,"pa":59448.72719680584,"pb":59626.17844433751,"gap":29,"t":1795917312},{"block":12233813,"pa":59448.72719680584,"pb":59626.078896631334,"gap":29,"t":1795917312},{"block":12233814,"pa":59351.87280086473,"pb":59626.078896631334,"gap":46,"t":1795917312},{"block":12233814,"pa":59245.44409940556,"pb":59626.078896631334,"gap":64,"t":1795917324},{"block":12233816,"pa":59245.44409940556,"pb":59625.97934925756,"gap":64,"t":1795917324},{"block":12233816,"pa":59245.44409940556,"pb":59497.379229691,"gap":42,"t":1795917324},{"block":12233817,"pa":59245.44409940556,"pb":59409.25221871278,"gap":27,"t":1795917324},{"block":12233819,"pa":59245.38442908067,"pb":59409.25221871278,"gap":27,"t":1795917384},{"block":12233835,"pa":59245.38442908067,"pb":59409.09339347118,"gap":27,"t":1795917384},{"block":12233842,"pa":59245.38442908067,"pb":59408.99456930499,"gap":27,"t":1795917384},{"block":12233845,"pa":59245.38442908067,"pb":59408.9275102366,"gap":27,"t":1795917384},{"block":12233857,"pa":59245.38442908067,"pb":59408.84986308339,"gap":27,"t":1795917888},{"block":12233866,"pa":59245.29316881626,"pb":59408.84986308339,"gap":27,"t":1795917888},{"block":12233872,"pa":59245.29316881626,"pb":59410.01459169368,"gap":27,"t":1795917888},{"block":12233875,"pa":59245.29316881626,"pb":59409.915764462734,"gap":27,"t":1795917888},{"block":12233886,"pa":59245.29316881626,"pb":59409.69693390713,"gap":27,"t":1795918260},{"block":12233889,"pa":59245.29316881626,"pb":59409.5310473021,"gap":27,"t":1795918260},{"block":12233895,"pa":59245.29316881626,"pb":59409.31221958062,"gap":27,"t":1795918260},{"block":12233907,"pa":59245.29316881626,"pb":59409.08633459126,"gap":27,"t":1795918260},{"block":12233909,"pa":59245.67576180607,"pb":59409.08633459126,"gap":27,"t":1795918548},{"block":12233917,"pa":59245.61960105777,"pb":59409.08633459126,"gap":27,"t":1795918548},{"block":12233922,"pa":59245.61960105777,"pb":59408.987510448555,"gap":27,"t":1795918548},{"block":12233924,"pa":59245.61960105777,"pb":59409.41810376068,"gap":27,"t":1795918548},{"block":12233932,"pa":59245.53536013495,"pb":59409.41810376068,"gap":27,"t":1795918836},{"block":12233958,"pa":59245.49674979205,"pb":59409.41810376068,"gap":27,"t":1795918836},{"block":12233962,"pa":59245.49674979205,"pb":59409.77811279612,"gap":27,"t":1795918836},{"block":12233974,"pa":59245.423039277164,"pb":59409.77811279612,"gap":27,"t":1795918836},{"block":12233986,"pa":59245.423039277164,"pb":59409.605166734545,"gap":27,"t":1795919496},{"block":12234015,"pa":59245.286148807565,"pb":59409.605166734545,"gap":27,"t":1795919496},{"block":12234018,"pa":59245.286148807565,"pb":59409.85576237579,"gap":27,"t":1795919496},{"block":12234020,"pa":59245.286148807565,"pb":59409.689874883785,"gap":27,"t":1795919496},{"block":12234023,"pa":59245.286148807565,"pb":59409.59810773301,"gap":27,"t":1795919940},{"block":12234047,"pa":59245.286148807565,"pb":59409.495752399285,"gap":27,"t":1795919940},{"block":12234050,"pa":59245.286148807565,"pb":59409.26986601428,"gap":27,"t":1795919940},{"block":12234053,"pa":59245.237008793294,"pb":59409.26986601428,"gap":27,"t":1795919940},{"block":12234055,"pa":59245.13170903721,"pb":59409.26986601428,"gap":27,"t":1795920336},{"block":12234065,"pa":59245.13170903721,"pb":59409.171041260975,"gap":27,"t":1795920336},{"block":12234079,"pa":59245.13170903721,"pb":59410.021650794195,"gap":27,"t":1795920336},{"block":12234087,"pa":59245.13170903721,"pb":59409.79928993408,"gap":27,"t":1795920336},{"block":12234095,"pa":59245.03693957676,"pb":59409.79928993408,"gap":27,"t":1795920828},{"block":12234109,"pa":59244.8965409334,"pb":59409.79928993408,"gap":27,"t":1795920828},{"block":12234116,"pa":59244.85091151758,"pb":59409.79928993408,"gap":27,"t":1795920828},{"block":12234119,"pa":59244.787732442484,"pb":59409.79928993408,"gap":27,"t":1795920828},{"block":12234129,"pa":59244.728063439725,"pb":59409.79928993408,"gap":27,"t":1795921236},{"block":12234131,"pa":59244.53501748958,"pb":59409.79928993408,"gap":27,"t":1795921236},{"block":12234143,"pa":59244.475348995875,"pb":59409.79928993408,"gap":27,"t":1795921236},{"block":12234166,"pa":59244.43674003458,"pb":59409.79928993408,"gap":27,"t":1795921236},{"block":12234188,"pa":59244.39111132702,"pb":59409.79928993408,"gap":27,"t":1795922004},{"block":12234194,"pa":59244.39111132702,"pb":59409.58046023652,"gap":27,"t":1795922004},{"block":12234202,"pa":59244.39111132702,"pb":59409.449869088305,"gap":27,"t":1795922004},{"block":12234205,"pa":59244.39111132702,"pb":59409.36869109635,"gap":27,"t":1795922004},{"block":12234216,"pa":59244.39111132702,"pb":59409.30163118337,"gap":27,"t":1795922388},{"block":12234232,"pa":59244.35250247553,"pb":59409.30163118337,"gap":27,"t":1795922388},{"block":12234238,"pa":59244.28932446343,"pb":59409.30163118337,"gap":27,"t":1795922388},{"block":12234258,"pa":59244.1734984579,"pb":59409.30163118337,"gap":27,"t":1795922388},{"block":12234269,"pa":59244.1734984579,"pb":59409.20986523199,"gap":27,"t":1795923096},{"block":12234288,"pa":59244.1734984579,"pb":59409.14633512403,"gap":27,"t":1795923096},{"block":12234291,"pa":59244.1734984579,"pb":59409.026334179696,"gap":27,"t":1795923096},{"block":12234295,"pa":59244.10330109921,"pb":59409.026334179696,"gap":27,"t":1795923096},{"block":12234301,"pa":59244.10330109921,"pb":59408.9592750396,"gap":27,"t":1795923504},{"block":12234312,"pa":59244.10330109921,"pb":59404.03260711112,"gap":26,"t":1795923504},{"block":12234313,"pa":59244.10330109921,"pb":59403.870280956544,"gap":26,"t":1795923504},{"block":12234319,"pa":59243.998005373076,"pb":59403.870280956544,"gap":26,"t":1795923504},{"block":12234325,"pa":59243.93482811705,"pb":59403.870280956544,"gap":26,"t":1795923816},{"block":12234333,"pa":59243.93482811705,"pb":59403.78558940199,"gap":26,"t":1795923816},{"block":12234340,"pa":59243.93482811705,"pb":59403.45741190898,"gap":26,"t":1795923816},{"block":12234343,"pa":59243.93482811705,"pb":59403.37977905388,"gap":26,"t":1795923816},{"block":12234351,"pa":59243.84357231845,"pb":59403.37977905388,"gap":26,"t":1795924140},{"block":12234354,"pa":59243.745297157446,"pb":59403.37977905388,"gap":26,"t":1795924140},{"block":12234357,"pa":59243.65404194273,"pb":59403.37977905388,"gap":26,"t":1795924140},{"block":12234370,"pa":59243.552257611824,"pb":59403.37977905388,"gap":26,"t":1795924140},{"block":12234390,"pa":59243.51364985366,"pb":59403.37977905388,"gap":26,"t":1795924632},{"block":12234403,"pa":59243.41888556968,"pb":59403.37977905388,"gap":27,"t":1795924632},{"block":12234406,"pa":59243.32412158886,"pb":59403.37977905388,"gap":27,"t":1795924632},{"block":12234415,"pa":59243.32412158886,"pb":59403.28803139582,"gap":27,"t":1795924632},{"block":12234433,"pa":59245.10011918337,"pb":59403.28803139582,"gap":26,"t":1795925196},{"block":12234466,"pa":59245.06150940776,"pb":59403.28803139582,"gap":26,"t":1795925196},{"block":12234472,"pa":59245.88636556051,"pb":59403.28803139582,"gap":26,"t":1795925196},{"block":12234484,"pa":59245.69331206176,"pb":59403.28803139582,"gap":26,"t":1795925196},{"block":12234493,"pa":59245.5985408046,"pb":59403.28803139582,"gap":26,"t":1795925940},{"block":12234498,"pa":59245.5985408046,"pb":59403.22098520955,"gap":26,"t":1795925940},{"block":12234501,"pa":59245.5985408046,"pb":59403.129238042005,"gap":26,"t":1795925940},{"block":12234515,"pa":59245.52483003644,"pb":59403.129238042005,"gap":26,"t":1795925940},{"block":12234524,"pa":59245.52483003644,"pb":59403.065720938175,"gap":26,"t":1795926372},{"block":12234527,"pa":59245.52483003644,"pb":59402.935158429114,"gap":26,"t":1795926372},{"block":12234530,"pa":59245.423039277164,"pb":59402.935158429114,"gap":26,"t":1795926372},{"block":12234539,"pa":59245.423039277164,"pb":59402.81518257545,"gap":26,"t":1795926372},{"block":12234542,"pa":59245.423039277164,"pb":59402.75166614323,"gap":26,"t":1795926588},{"block":12234563,"pa":59245.282638803845,"pb":59402.75166614323,"gap":26,"t":1795926588},{"block":12234573,"pa":59245.282638803845,"pb":59402.66697777823,"gap":26,"t":1795926588},{"block":12234586,"pa":59245.18786886054,"pb":59402.66697777823,"gap":26,"t":1795926588},{"block":12234589,"pa":59245.14925897056,"pb":59402.66697777823,"gap":26,"t":1795927188}],"at":"2026-11-29T04:42:12.919Z"};</script></head>
+<body>
+<header>
+  <h1>Confirm First · 控制台</h1>
+  <div class="tabs">
+    <div class="tab on" data-g="buy">在跑的版本</div>
+    <div class="tab" data-g="throttled">节流版</div>
+    <div class="tab" data-g="opt">优化版</div>
+    <div class="tab" data-g="old">旧版</div>
+  </div>
+</header>
+<div class="sub" id="addr">—</div>
+
+<div class="cards">
+  <div class="card acc"><div class="k">池 A 价格（0.05%）</div><div class="v" id="pa">—</div></div>
+  <div class="card acc"><div class="k">池 B 价格（0.30%）</div><div class="v" id="pb">—</div></div>
+  <div class="card"><div class="k">价差</div><div class="v" id="gap">—</div></div>
+  <div class="card"><div class="k">跨池成本（对照）</div><div class="v" id="cost">—</div></div>
+  <div class="card"><div class="k">发现的信号</div><div class="v" id="cand">—</div></div>
+  <div class="card no"><div class="k">挡掉的穿针</div><div class="v" id="exp">—</div></div>
+  <div class="card ok"><div class="k">真正执行</div><div class="v" id="fired">—</div></div>
+</div>
+<div class="cards" style="margin-top:12px">
+  <div class="card"><div class="k">储备 / 欠费</div><div class="v" id="res">—</div></div>
+  <div class="card warn"><div class="k">合约自己余额</div><div class="v" id="bal">—</div></div>
+  <div class="card"><div class="k">自动补 gas</div><div class="v" id="self">—</div></div>
+  <div class="card"><div class="k">地板 / 确认</div><div class="v" id="par">—</div></div>
+</div>
+
+<h2>再平衡金库（目标链 Ethereum Sepolia）</h2>
+<div class="cards">
+  <div class="card ok"><div class="k">已执行轮次</div><div class="v" id="vbuys">—</div></div>
+  <div class="card ok"><div class="k">累计净利（USDC）</div><div class="v" id="vprofit">—</div></div>
+  <div class="card"><div class="k">最近单轮回报</div><div class="v" id="vbps">—</div></div>
+  <div class="card no"><div class="k">被闸挡掉</div><div class="v" id="vskip">—</div></div>
+  <div class="card"><div class="k">金库 USDC</div><div class="v" id="vusdc">—</div></div>
+  <div class="card"><div class="k">每次投入 / 净利下限</div><div class="v" id="vamt">—</div></div>
+</div>
+
+<h2>分时（从源链成交重算，蓝=池A 0.05%，青=池B 0.30%，橙=价差）</h2>
+<div style="background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px">
+  <div style="display:flex;gap:16px;align-items:center;margin-bottom:8px;flex-wrap:wrap">
+    <span style="font-size:12px;color:var(--muted)">窗口</span>
+    <select id="hours" style="background:#0f1420;border:1px solid var(--line);color:var(--text);padding:6px 10px;border-radius:8px">
+      <option value="1">1 小时</option>
+      <option value="4" selected>4 小时</option>
+      <option value="12">12 小时</option>
+      <option value="24">24 小时</option>
+    </select>
+    <span id="hinfo" style="font-size:12px;color:var(--muted)"></span>
+    <span class="cmode on" data-m="line">折线</span>
+    <span class="cmode" data-m="candle">蜡烛</span>
+  </div>
+  <div style="position:relative">
+    <svg id="chart" width="100%" height="260" viewBox="0 0 1200 260" preserveAspectRatio="none" style="display:block;cursor:crosshair"></svg>
+    <div id="tip" style="position:absolute;pointer-events:none;display:none;background:#0d1220f2;border:1px solid #2a3348;border-radius:8px;padding:8px 10px;font-size:11.5px;line-height:1.55;color:#e6ebf5;box-shadow:0 6px 20px #0009;white-space:nowrap;z-index:5"></div>
+  </div>
+</div>
+
+<h2>控制</h2>
+<div class="controls">
+  <button class="primary" id="start">开机（订阅）</button>
+  <button class="danger" id="stop">刹车（退订）</button>
+  <label>地板 bps <input id="mg" type="number" value="30"></label>
+  <label>确认块数 <input id="cb" type="number" value="2"></label>
+  <button id="apply">应用参数</button>
+  <span style="margin-left:auto;color:var(--muted);font-size:12px">签名地址 <span class="mono" id="signer">—</span></span>
+</div>
+<div id="msg"></div>
+
+<h2>最近事件</h2>
+<table><thead><tr><th>类型</th><th>块</th><th>参数</th><th>tx</th></tr></thead><tbody id="rows"></tbody></table>
+
+<script>
+let guard = 'buy';
+const $ = (id) => document.getElementById(id);
+document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach((x) => x.classList.remove('on'));
+  t.classList.add('on'); guard = t.dataset.g; refresh();
+}));
+
+async function refresh() {
+  try {
+    const PRE = window.__STATE__;
+    const r = PRE ? null : await fetch('/api/state?guard=' + guard);
+    const d = PRE ? PRE : await r.json();
+    if (d.error) { $('msg').textContent = '读取失败：' + d.error; return; }
+    const s = d.state;
+    $('addr').textContent = `${d.guard.label} · ${d.guard.addr} · Lasna #${d.lasnaBlock} · 池子已见 A=${s.seen.a ? '1' : '0'} B=${s.seen.b ? '1' : '0'}`;
+    $('gap').textContent = s.gapBps == null ? '—' : (s.gapBps / 100).toFixed(2) + '%';
+    $('pa').textContent = s.prices?.a == null ? '—' : s.prices.a.toFixed(1);
+    $('pb').textContent = s.prices?.b == null ? '—' : s.prices.b.toFixed(1);
+    $('cost').textContent = (s.crossCostBps ?? 35) + ' bps';
+    $('cand').textContent = s.counters.candidates ?? '—';
+    $('exp').textContent = s.counters.expired ?? '—';
+    $('fired').textContent = s.counters.fired ?? '—';
+    $('res').textContent = (s.reserves ?? '—') + ' / ' + (s.debt ?? '—');
+    $('bal').textContent = s.balance + ' lREACT';
+    $('self').textContent = s.selfFund.times == null ? '—' : s.selfFund.times + ' 次';
+    $('par').textContent = `${s.params.minGapBps ?? '—'} / ${s.params.confirmBlocks ?? '—'}`;
+    $('signer').textContent = d.signer.addr.slice(0, 10) + '… ' + d.signer.balance;
+    if (d.vault) {
+      $('vbuys').textContent = d.vault.rounds == null ? '—' : `${d.vault.rounds}`;
+      $('vprofit').textContent = d.vault.profitUsdc == null ? '—' : d.vault.profitUsdc.toFixed(4);
+      $('vbps').textContent = d.vault.lastProfitBps == null ? '—' : `${d.vault.lastProfitBps} bps`;
+      $('vskip').textContent = d.vault.skipped == null ? '—' : `${d.vault.skipped}`;
+      $('vusdc').textContent = d.vault.usdc == null ? '—' : d.vault.usdc.toFixed(4);
+      $('vamt').textContent = `${d.vault.tradeUsdc ?? '—'} / ${d.vault.minProfitBps ?? '—'}bps`;
+    }
+    $('mg').value = s.params.minGapBps ?? 30;
+    $('cb').value = s.params.confirmBlocks ?? 2;
+    $('rows').innerHTML = d.events.map((e) => {
+      const args = Object.entries(e.args || {}).filter(([k]) => isNaN(Number(k))).map(([k, v]) => `${k}=${v}`).join(' ');
+      const cls = e.kind === 'Fired' ? 'ok' : e.kind === 'CandidateExpired' ? 'no' : '';
+      return `<tr><td class="${cls}">${e.kind}</td><td class="mono">${e.block}</td><td class="mono">${args}</td><td class="mono">${e.tx.slice(0, 12)}…</td></tr>`;
+    }).join('') || '<tr><td colspan="4" style="color:#8b93a7">最近 3000 块内没有事件</td></tr>';
+  } catch (e) { $('msg').textContent = '读取异常：' + e.message; }
+}
+
+async function act(payload, tip) {
+  $('msg').textContent = tip + ' …';
+  const r = await fetch('/api/action', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ guard, ...payload }) });
+  const d = await r.json();
+  $('msg').textContent = d.ok ? `${tip} 成功 · tx ${d.hash.slice(0, 14)}…` : `${tip} 失败：${d.error || d.hash}`;
+  refresh();
+}
+$('start').onclick = () => act({ action: 'start' }, '开机');
+$('stop').onclick = () => act({ action: 'stop' }, '刹车');
+$('apply').onclick = () => act({ action: 'params', minGapBps: +$('mg').value, confirmBlocks: +$('cb').value }, '改参数');
+
+async function loadHistory() {
+  if (window.__HIST__) { drawChart(window.__HIST__); return; }
+  const hours = $('hours').value;
+  try {
+    const r = await fetch('/api/history?hours=' + hours);
+    const d = await r.json();
+    if (d.error) { $('hinfo').textContent = '分时读取失败：' + d.error; return; }
+    drawChart(d);
+  } catch (e) { $('hinfo').textContent = '分时异常：' + e.message; }
+}
+
+let CUR = null;
+let MODE = 'line';
+
+document.querySelectorAll('.cmode').forEach((el) => {
+  el.style.cssText = 'font-size:12px;padding:3px 10px;border-radius:6px;cursor:pointer;border:1px solid #2a3348;color:#8b93a7;margin-left:6px';
+  el.addEventListener('click', () => {
+    MODE = el.dataset.m;
+    document.querySelectorAll('.cmode').forEach((x) => {
+      const on = x === el;
+      x.style.background = on ? '#1b2233' : 'transparent';
+      x.style.color = on ? '#e6ebf5' : '#8b93a7';
+    });
+    if (CUR) drawChart(CUR);
+  });
+});
+document.querySelector('.cmode').style.background = '#1b2233';
+document.querySelector('.cmode').style.color = '#e6ebf5';
+
+function fmtTime(t) {
+  if (!t) return '—';
+  const d = new Date(t * 1000);
+  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}:${String(d.getSeconds()).padStart(2, '0')}`;
+}
+
+function drawChart(d) {
+  CUR = d;
+  const svg = $('chart');
+  const pts = d.points || [];
+  $('hinfo').textContent = `${pts.length} 个成交点 · ${d.hours} 小时 · 跨池成本 ${d.crossCostBps}bps`;
+  if (pts.length < 2) { svg.innerHTML = '<text x="20" y="30" fill="#8b93a7" font-size="13">窗口内成交太少，画不出曲线</text>'; return; }
+
+  const W = 1200, H = 260, P = { l: 62, r: 54, t: 16, b: 26 };
+  const iw = W - P.l - P.r, ih = H - P.t - P.b;
+  const pas = pts.map((p) => p.pa), pbs = pts.map((p) => p.pb), gaps = pts.map((p) => p.gap);
+  const pMin = Math.min(...pas, ...pbs), pMax = Math.max(...pas, ...pbs);
+  const gMax = Math.max(1, ...gaps, d.crossCostBps) * 1.15;
+  const px = (i) => P.l + (i / (pts.length - 1)) * iw;
+  const py = (v) => P.t + ih - ((v - pMin) / Math.max(1e-9, pMax - pMin)) * ih;
+  const gy = (v) => P.t + ih - (v / gMax) * ih;
+  const line = (arr, f) => arr.map((v, i) => `${px(i).toFixed(1)},${f(v).toFixed(1)}`).join(' ');
+
+  const grid = [0, 0.25, 0.5, 0.75, 1].map((f) => {
+    const y = P.t + ih * f;
+    const pv = pMax - (pMax - pMin) * f;
+    const gv = gMax * (1 - f);
+    return `<line x1="${P.l}" y1="${y}" x2="${P.l + iw}" y2="${y}" stroke="#1b2130" stroke-width="1"/>
+      <text x="${P.l - 8}" y="${y + 4}" fill="#8b93a7" font-size="10" text-anchor="end">${pv.toFixed(0)}</text>
+      <text x="${P.l + iw + 8}" y="${y + 4}" fill="#ffb454" font-size="10">${gv.toFixed(0)}bp</text>`;
+  }).join('');
+
+  const cost = `<line x1="${P.l}" y1="${gy(d.crossCostBps)}" x2="${P.l + iw}" y2="${gy(d.crossCostBps)}" stroke="#ff7a7a" stroke-width="1" stroke-dasharray="5 4"/>
+    <text x="${P.l + 6}" y="${gy(d.crossCostBps) - 5}" fill="#ff7a7a" font-size="10">跨池成本 ${d.crossCostBps}bps</text>`;
+
+  let body = '';
+  if (MODE === 'line') {
+    const area = `${P.l},${P.t + ih} ${line(gaps, gy)} ${P.l + iw},${P.t + ih}`;
+    body = `<polygon points="${area}" fill="#ffb454" opacity="0.12"/>
+      <polyline points="${line(gaps, gy)}" fill="none" stroke="#ffb454" stroke-width="1.4"/>
+      <polyline points="${line(pas, py)}" fill="none" stroke="#4f8cff" stroke-width="1.8"/>
+      <polyline points="${line(pbs, py)}" fill="none" stroke="#5ee2a0" stroke-width="1.8"/>`;
+  } else {
+    // 蜡烛：把成交点按顺序分桶，每桶算价差(或价格)的 OHLC
+    const K = Math.min(70, Math.max(16, Math.floor(pts.length / 2)));
+    const per = pts.length / K;
+    let candles = '';
+    for (let k = 0; k < K; k++) {
+      const a = Math.floor(k * per), b = Math.max(a + 1, Math.floor((k + 1) * per));
+      const seg = pts.slice(a, Math.min(b, pts.length));
+      if (!seg.length) continue;
+      const gs = seg.map((p) => p.gap);
+      const o = gs[0], c = gs[gs.length - 1], h = Math.max(...gs), lo = Math.min(...gs);
+      const x = P.l + ((k + 0.5) / K) * iw;
+      const bw = Math.max(1.6, (iw / K) * 0.6);
+      const up = c >= o;
+      const col = up ? '#5ee2a0' : '#ff7a7a';
+      const yO = gy(o), yC = gy(c);
+      candles += `<line x1="${x}" y1="${gy(h)}" x2="${x}" y2="${gy(lo)}" stroke="${col}" stroke-width="1"/>
+        <rect x="${(x - bw / 2).toFixed(1)}" y="${Math.min(yO, yC).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1, Math.abs(yC - yO)).toFixed(1)}" fill="${col}" opacity="0.85"/>`;
+    }
+    body = candles;
+  }
+
+  svg.innerHTML = `${grid}${cost}${body}
+    <g id="cursor" style="display:none">
+      <line id="cx" x1="0" y1="${P.t}" x2="0" y2="${P.t + ih}" stroke="#8b93a7" stroke-width="1" stroke-dasharray="3 3"/>
+      <circle id="cd" r="3.5" fill="#e6ebf5" stroke="#0d1220" stroke-width="1"/>
+    </g>
+    <text x="${P.l}" y="${H - 8}" fill="#8b93a7" font-size="10">块 ${pts[0].block}</text>
+    <text x="${P.l + iw}" y="${H - 8}" fill="#8b93a7" font-size="10" text-anchor="end">块 ${pts[pts.length - 1].block}</text>`;
+
+  // 悬停：十字线 + 数据气泡
+  const tip = $('tip');
+  svg.onmousemove = (ev) => {
+    const r = svg.getBoundingClientRect();
+    const mx = ((ev.clientX - r.left) / r.width) * W;
+    if (mx < P.l || mx > P.l + iw) { tip.style.display = 'none'; $('cursor').style.display = 'none'; return; }
+    const i = Math.max(0, Math.min(pts.length - 1, Math.round(((mx - P.l) / iw) * (pts.length - 1))));
+    const p = pts[i];
+    const x = px(i);
+    $('cursor').style.display = '';
+    $('cx').setAttribute('x1', x); $('cx').setAttribute('x2', x);
+    $('cd').setAttribute('cx', x); $('cd').setAttribute('cy', gy(p.gap));
+    const costBps = d.crossCostBps;
+    const cls = p.gap >= costBps ? '#5ee2a0' : '#ffb454';
+    tip.innerHTML = `<b>块 ${p.block}</b> <span style="color:#8b93a7">${fmtTime(p.t)}</span><br>
+      池A <span style="color:#4f8cff">${p.pa.toFixed(1)}</span> · 池B <span style="color:#5ee2a0">${p.pb.toFixed(1)}</span><br>
+      价差 <span style="color:${cls}">${p.gap} bps</span> <span style="color:#8b93a7">/ 成本 ${costBps}</span>`;
+    tip.style.display = 'block';
+    const left = (x / W) * r.width;
+    tip.style.left = Math.min(r.width - 190, Math.max(0, left + 12)) + 'px';
+    tip.style.top = '14px';
+  };
+  svg.onmouseleave = () => { tip.style.display = 'none'; const c = $('cursor'); if (c) c.style.display = 'none'; };
+}
+
+$('hours').addEventListener('change', loadHistory);
+refresh();
+loadHistory();
+setInterval(refresh, 8000);
+setInterval(loadHistory, 60000);
+</script>
+<script>document.querySelector(.cmode[data-m=" candle]).click();</script></body>
+</html>

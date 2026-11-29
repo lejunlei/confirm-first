@@ -1,0 +1,82 @@
+{
+  "chain": {
+    "name": "base",
+    "chainId": 8453,
+    "rpc": "https://base-rpc.publicnode.com",
+    "fallbackRpcs": [],
+    "nominalBlockMs": 200,
+    "explorer": "https://basescan.org"
+  },
+  "pair": {
+    "base": { "symbol": "WETH", "address": "0x4200000000000000000000000000000000000006", "decimals": 18 },
+    "quote": { "symbol": "USDC", "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", "decimals": 6 }
+  },
+  "sources": [
+    {
+      "id": "uniswap-v3-100",
+      "label": "Uniswap V3 (0.01%)",
+      "address": "0xb4cb800910b228ED3d0834cF79D697127BBB00e5",
+      "amm": "v3",
+      "feeBps": 1
+    },
+    {
+      "id": "uniswap-v3-500",
+      "label": "Uniswap V3 (0.05%)",
+      "address": "0xd0b53D9277642d899DF5C87A3966A349A798F224",
+      "amm": "v3",
+      "feeBps": 5
+    },
+    {
+      "id": "uniswap-v3-3000",
+      "label": "Uniswap V3 (0.30%)",
+      "address": "0x6c561B446416E1A00E8E93E221854d6eA4171372",
+      "amm": "v3",
+      "feeBps": 30
+    },
+    {
+      "id": "aerodrome-vol",
+      "label": "Aerodrome (volatile)",
+      "address": "0xcDAC0d6c6C59727a65F871236188350531885C43",
+      "amm": "solidly",
+      "feeBps": 30
+    },
+    {
+      "id": "uniswap-v2",
+      "label": "Uniswap V2 (0.30%)",
+      "address": "0x88A43bbDF9D098eEC7bCEda4e2494615dfD9bB9C",
+      "amm": "v2",
+      "feeBps": 30
+    }
+  ],
+  "pairs": [
+    { "id": "p01-v3-1to5", "a": "uniswap-v3-100", "b": "uniswap-v3-500", "label": "V3 0.01% ↔ 0.05%" },
+    { "id": "p02-v3-1to30", "a": "uniswap-v3-100", "b": "uniswap-v3-3000", "label": "V3 0.01% ↔ 0.30%" },
+    { "id": "p03-v3-5to30", "a": "uniswap-v3-500", "b": "uniswap-v3-3000", "label": "V3 0.05% ↔ 0.30%" },
+    { "id": "p04-aero-v3-1", "a": "aerodrome-vol", "b": "uniswap-v3-100", "label": "Aerodrome ↔ V3 0.01%" },
+    { "id": "p05-aero-v2", "a": "aerodrome-vol", "b": "uniswap-v2", "label": "Aerodrome ↔ Uniswap V2" }
+  ],
+  "windows": {
+    "openBps": 10,
+    "closeBps": 5,
+    "minWindowBlocks": 0
+  },
+  "execution": {
+    "tradeSizeUsd": 1000,
+    "openBps": 1,
+    "closeBps": 0
+  },
+  "analysis": {
+    "thresholds": [1, 3, 5, 10, 20, 35],
+    "gasUsd": 0.02,
+    "tradeSizes": [100, 1000, 10000],
+    "utcOffsetHours": 8,
+    "actionableMarginBps": 2,
+    "latencyGridMs": [200, 500, 1000, 2000, 5000, 15000, 30000, 60000, 300000]
+  },
+  "collector": {
+    "chunkBlocks": 2000,
+    "pollMs": 2000,
+    "requestPauseMs": 60,
+    "minRequestIntervalMs": 90
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "contractName": "ISubscriptionService",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "chainId_",
+          "type": "uint256"
+        },
+        {
+          "internalType": "address",
+          "name": "contract_",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "topic0_",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "topic1_",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "topic2_",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "topic3_",
+          "type": "uint256"
+        }
+      ],
+      "name": "subscribe",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "chainId_",
+          "type": "uint256"
+        },
+        {
+          "internalType": "address",
+          "name": "contract_",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "topic0_",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "topic1_",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "topic2_",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "topic3_",
+          "type": "uint256"
+        }
+      ],
+      "name": "unsubscribe",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ],
+  "bytecode": "0x",
+  "deployed": "0x"
+}

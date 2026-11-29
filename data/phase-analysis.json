@@ -1,0 +1,122 @@
+[
+  {
+    "i": 1,
+    "reactBlock": 9345607,
+    "reactTs": 1795749251,
+    "elapsedInOriginGrid": -1,
+    "phase": -1,
+    "remaining": 13,
+    "delay": 12,
+    "slack": 13
+  },
+  {
+    "i": 2,
+    "reactBlock": 9345641,
+    "reactTs": 1795749288,
+    "elapsedInOriginGrid": 0,
+    "phase": 0,
+    "remaining": 12,
+    "delay": 12,
+    "slack": 12
+  },
+  {
+    "i": 3,
+    "reactBlock": 9345664,
+    "reactTs": 1795749312,
+    "elapsedInOriginGrid": 0,
+    "phase": 0,
+    "remaining": 12,
+    "delay": 12,
+    "slack": 12
+  },
+  {
+    "i": 4,
+    "reactBlock": 9345686,
+    "reactTs": 1795749336,
+    "elapsedInOriginGrid": 0,
+    "phase": 0,
+    "remaining": 12,
+    "delay": 12,
+    "slack": 12
+  },
+  {
+    "i": 5,
+    "reactBlock": 9345707,
+    "reactTs": 1795749360,
+    "elapsedInOriginGrid": 0,
+    "phase": 0,
+    "remaining": 12,
+    "delay": 24,
+    "slack": 24
+  },
+  {
+    "i": 6,
+    "reactBlock": 9345740,
+    "reactTs": 1795749396,
+    "elapsedInOriginGrid": 0,
+    "phase": 0,
+    "remaining": 12,
+    "delay": 12,
+    "slack": 12
+  },
+  {
+    "i": 7,
+    "reactBlock": 9345762,
+    "reactTs": 1795749420,
+    "elapsedInOriginGrid": 0,
+    "phase": 0,
+    "remaining": 12,
+    "delay": 12,
+    "slack": 12
+  },
+  {
+    "i": 8,
+    "reactBlock": 9345784,
+    "reactTs": 1795749444,
+    "elapsedInOriginGrid": 0,
+    "phase": 0,
+    "remaining": 12,
+    "delay": 24,
+    "slack": 24
+  },
+  {
+    "i": 9,
+    "reactBlock": 9345817,
+    "reactTs": 1795749480,
+    "elapsedInOriginGrid": 0,
+    "phase": 0,
+    "remaining": 12,
+    "delay": 24,
+    "slack": 24
+  },
+  {
+    "i": 10,
+    "reactBlock": 9345850,
+    "reactTs": 1795749516,
+    "elapsedInOriginGrid": 0,
+    "phase": 0,
+    "remaining": 12,
+    "delay": 12,
+    "slack": 12
+  },
+  {
+    "i": 11,
+    "reactBlock": 9345895,
+    "reactTs": 1795749564,
+    "elapsedInOriginGrid": 0,
+    "phase": 0,
+    "remaining": 12,
+    "delay": 12,
+    "slack": 12
+  },
+  {
+    "i": 12,
+    "reactBlock": 9345917,
+    "reactTs": 1795749588,
+    "elapsedInOriginGrid": 0,
+    "phase": 0,
+    "remaining": 12,
+    "delay": 12,
+    "slack": 12
+  }
+]

@@ -1,0 +1,29 @@
+# 依赖
+node_modules/
+package-lock.json
+
+# 私钥与本地状态（绝对不能进仓库）
+.secrets/
+*.key
+.env
+.env.*
+
+# 数据与产物
+data/*.db
+data/*.db-*
+data/screen*.png
+data/scroll*.png
+data/k*.png
+data/p*.png
+data/_*.mjs
+data/_*.json
+data/_*.html
+data/_b.js
+
+# 演示物料里的大图可留，中间产物不留
+demo/*.pdf
+demo/slide-*.jpg
+
+# 系统
+.DS_Store
+Thumbs.db

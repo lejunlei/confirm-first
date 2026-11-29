@@ -1,0 +1,130 @@
+{
+  "contractName": "IReactive",
+  "abi": [
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "chainId_",
+          "type": "uint256"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "contract_",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "uint64",
+          "name": "gasLimit_",
+          "type": "uint64"
+        },
+        {
+          "indexed": false,
+          "internalType": "bytes",
+          "name": "payload_",
+          "type": "bytes"
+        }
+      ],
+      "name": "Callback",
+      "type": "event"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "amount_",
+          "type": "uint256"
+        }
+      ],
+      "name": "pay",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "components": [
+            {
+              "internalType": "uint256",
+              "name": "chainId",
+              "type": "uint256"
+            },
+            {
+              "internalType": "address",
+              "name": "contractAddress",
+              "type": "address"
+            },
+            {
+              "internalType": "uint256",
+              "name": "topic0",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "topic1",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "topic2",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "topic3",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes",
+              "name": "data",
+              "type": "bytes"
+            },
+            {
+              "internalType": "uint256",
+              "name": "blockNumber",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "opCode",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "blockHash",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "txHash",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "logIndex",
+              "type": "uint256"
+            }
+          ],
+          "internalType": "struct IReactive.LogRecord",
+          "name": "log_",
+          "type": "tuple"
+        }
+      ],
+      "name": "react",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "stateMutability": "payable",
+      "type": "receive"
+    }
+  ],
+  "bytecode": "0x",
+  "deployed": "0x"
+}

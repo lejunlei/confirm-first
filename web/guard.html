@@ -1,0 +1,40 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8">
+<title>稳一手 · 账本</title>
+<style>
+ body{font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;background:#0b0d12;color:#e6e8ee;margin:0;padding:32px}
+ h1{font-size:22px;margin:0 0 4px} .sub{color:#8b93a7;font-size:13px;margin-bottom:24px}
+ .cards{display:flex;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+ .card{background:#141821;border:1px solid #212736;border-radius:12px;padding:18px 22px;min-width:180px}
+ .card .k{color:#8b93a7;font-size:12px;letter-spacing:.04em} .card .v{font-size:30px;font-weight:600;margin-top:6px}
+ .card.no .v{color:#ff7a7a} .card.ok .v{color:#5ee2a0}
+ table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+ th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #1b2130}
+ th{color:#8b93a7;font-weight:500} td.ok{color:#5ee2a0} td.no{color:#ff9a6a}
+ .chart{display:flex;align-items:flex-end;gap:8px;height:170px;margin-top:12px}
+ .bar{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;flex:1;min-width:0}
+ .fill{width:100%;background:linear-gradient(#4f8cff,#2b5fd9);border-radius:4px 4px 0 0}
+ .lab{margin-top:6px;font-size:10px;color:#8b93a7;white-space:nowrap}
+ .val{font-size:10px;color:#c7cede;white-space:nowrap}
+ h2{font-size:15px;margin:32px 0 6px;color:#c7cede}
+ .note{color:#8b93a7;font-size:12px;margin-top:10px;line-height:1.6}
+</style></head><body>
+<h1>稳一手 · Confirm First</h1>
+<div class="sub">设一次条件，它替你盯着：闪一下的假信号不执行，撑过 2 个块的才执行。（护栏 0xd845667f… · 地板 50bps）</div>
+
+<div class="cards">
+  <div class="card"><div class="k">发现的信号</div><div class="v">16</div></div>
+  <div class="card no"><div class="k">替你挡掉的假信号</div><div class="v">6</div></div>
+  <div class="card ok"><div class="k">真正执行的</div><div class="v">10</div></div>
+  <div class="card"><div class="k">挡掉比例</div><div class="v">38%</div></div>
+</div>
+
+<h2>最近决策</h2>
+<table><tr><th>Reactive 块</th><th>判定</th><th>缺口</th><th>说明</th></tr><tr><td>9427013</td><td class="">发现</td><td>3.00%</td><td></td></tr><tr><td>9427045</td><td class="no">放过（假信号）</td><td>—</td><td>撑了 3 块</td></tr><tr><td>9427080</td><td class="">发现</td><td>3.00%</td><td></td></tr><tr><td>9427200</td><td class="ok">执行</td><td>3.00%</td><td>活 10 块</td></tr><tr><td>9427264</td><td class="">发现</td><td>3.00%</td><td></td></tr><tr><td>9427287</td><td class="no">放过（假信号）</td><td>—</td><td>撑了 2 块</td></tr><tr><td>9427320</td><td class="">发现</td><td>3.00%</td><td></td></tr><tr><td>9427427</td><td class="no">放过（假信号）</td><td>—</td><td>撑了 9 块</td></tr><tr><td>9427460</td><td class="">发现</td><td>3.00%</td><td></td></tr><tr><td>9427482</td><td class="no">放过（假信号）</td><td>—</td><td>撑了 2 块</td></tr><tr><td>9427515</td><td class="">发现</td><td>3.00%</td><td></td></tr><tr><td>9427538</td><td class="no">放过（假信号）</td><td>—</td><td>撑了 2 块</td></tr></table>
+
+<h2>凭什么是「等 2 个块」——延迟的代价曲线</h2>
+<div class="chart"><div class="bar"><div class="fill" style="height:95px"></div><div class="lab">0 块</div><div class="val">80%</div></div><div class="bar"><div class="fill" style="height:79px"></div><div class="lab">1 块</div><div class="val">66%</div></div><div class="bar"><div class="fill" style="height:63px"></div><div class="lab">2 块</div><div class="val">52%</div></div><div class="bar"><div class="fill" style="height:60px"></div><div class="lab">3 块</div><div class="val">50%</div></div><div class="bar"><div class="fill" style="height:63px"></div><div class="lab">5 块</div><div class="val">52%</div></div><div class="bar"><div class="fill" style="height:58px"></div><div class="lab">10 块</div><div class="val">48%</div></div><div class="bar"><div class="fill" style="height:44px"></div><div class="lab">20 块</div><div class="val">37%</div></div></div>
+<div class="note">横轴＝比看到信号晚几个块才动手；柱高＝仍然有利可图的比例。数据来自 Base 主网 74.5 小时、122 个真机会的重放。
+越往右越亏：晚 20 个块只剩三成还能赚。所以「等几个块」不是拍脑袋，是这条曲线上的取舍。</div>
+
+<div class="note">口径：真机会＝扣完两边手续费与滑点后净边际为正；本页的 122 个样本与链上演示用的 mock 池不是同一个市场，前者用于定参数，后者用于演示机制。</div>
+</body></html>

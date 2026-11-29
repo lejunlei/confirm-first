@@ -1,0 +1,23 @@
+{
+  "name": "window",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "窗口：测量链上套利价差的存活时间（只读）",
+  "scripts": {
+    "backfill": "node src/backfill.mjs --hours 24",
+    "listen": "node src/listener.mjs",
+    "listen:once": "node src/listener.mjs --once",
+    "analyze": "node src/analyze.mjs",
+    "export": "node src/export-sample.mjs",
+    "export:24h": "node src/export-sample.mjs --hours 24 --out data/samples/sample-24h.jsonl",
+    "replay": "node src/replay.mjs --sample data/samples/sample-24h.jsonl",
+    "verify": "node src/replay.mjs --sample data/samples/sample-24h.jsonl --compare data/analysis.json",
+    "web": "node src/server.mjs --port 8710"
+  },
+  "dependencies": {
+    "pptxgenjs": "^4.0.1",
+    "solc": "^0.8.29",
+    "viem": "^2.58.6"
+  }
+}

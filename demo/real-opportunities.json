@@ -1,0 +1,1360 @@
+{
+  "pools": [
+    {
+      "name": "0.05%",
+      "addr": "0x3289680dD4d6C10bb19b899729cda5eEF58AEfF1"
+    },
+    {
+      "name": "0.30%",
+      "addr": "0x6Ce0896eAE6D4BD668fDe41BB784548fb8F59b50"
+    }
+  ],
+  "hours": 24,
+  "confirmBlocks": 2,
+  "fromBlock": 12221341,
+  "toBlock": 12228541,
+  "observations": 292,
+  "distribution": {
+    "p50": 18,
+    "p90": 126,
+    "p99": 262,
+    "max": 769
+  },
+  "report": [
+    {
+      "thresholdBps": 2,
+      "episodes": 4,
+      "survive1": 4,
+      "survive2": 4,
+      "medianSec": 30312,
+      "maxSec": 50964,
+      "episodesRaw": [
+        {
+          "start": 12221444,
+          "peak": 587,
+          "end": 12223969
+        },
+        {
+          "start": 12224049,
+          "peak": 4,
+          "end": 12224068
+        },
+        {
+          "start": 12224161,
+          "peak": 5,
+          "end": 12224196
+        },
+        {
+          "start": 12224209,
+          "peak": 769,
+          "end": 12228455
+        }
+      ]
+    },
+    {
+      "thresholdBps": 5,
+      "episodes": 4,
+      "survive1": 4,
+      "survive2": 4,
+      "medianSec": 24756,
+      "maxSec": 47352,
+      "episodesRaw": [
+        {
+          "start": 12221444,
+          "peak": 587,
+          "end": 12223506
+        },
+        {
+          "start": 12224161,
+          "peak": 5,
+          "end": 12224177
+        },
+        {
+          "start": 12224331,
+          "peak": 769,
+          "end": 12228276
+        },
+        {
+          "start": 12228340,
+          "peak": 9,
+          "end": 12228455
+        }
+      ]
+    },
+    {
+      "thresholdBps": 10,
+      "episodes": 5,
+      "survive1": 5,
+      "survive2": 5,
+      "medianSec": 10884,
+      "maxSec": 19308,
+      "episodesRaw": [
+        {
+          "start": 12221444,
+          "peak": 587,
+          "end": 12221935
+        },
+        {
+          "start": 12222116,
+          "peak": 200,
+          "end": 12223431
+        },
+        {
+          "start": 12224547,
+          "peak": 17,
+          "end": 12225345
+        },
+        {
+          "start": 12225587,
+          "peak": 24,
+          "end": 12226493
+        },
+        {
+          "start": 12226668,
+          "peak": 769,
+          "end": 12228276
+        }
+      ]
+    },
+    {
+      "thresholdBps": 20,
+      "episodes": 6,
+      "survive1": 4,
+      "survive2": 4,
+      "medianSec": 2592,
+      "maxSec": 3600,
+      "episodesRaw": [
+        {
+          "start": 12221636,
+          "peak": 587,
+          "end": 12221935
+        },
+        {
+          "start": 12222734,
+          "peak": 38,
+          "end": 12222734
+        },
+        {
+          "start": 12223407,
+          "peak": 200,
+          "end": 12223431
+        },
+        {
+          "start": 12226278,
+          "peak": 24,
+          "end": 12226493
+        },
+        {
+          "start": 12226668,
+          "peak": 769,
+          "end": 12226899
+        },
+        {
+          "start": 12228048,
+          "peak": 24,
+          "end": 12228048
+        }
+      ]
+    },
+    {
+      "thresholdBps": 50,
+      "episodes": 4,
+      "survive1": 3,
+      "survive2": 3,
+      "medianSec": 276,
+      "maxSec": 3588,
+      "episodesRaw": [
+        {
+          "start": 12221636,
+          "peak": 587,
+          "end": 12221636
+        },
+        {
+          "start": 12221637,
+          "peak": 228,
+          "end": 12221935
+        },
+        {
+          "start": 12223407,
+          "peak": 200,
+          "end": 12223429
+        },
+        {
+          "start": 12226668,
+          "peak": 769,
+          "end": 12226671
+        }
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "block": 12221444,
+      "gapBps": 19
+    },
+    {
+      "block": 12221447,
+      "gapBps": 19
+    },
+    {
+      "block": 12221464,
+      "gapBps": 19
+    },
+    {
+      "block": 12221467,
+      "gapBps": 19
+    },
+    {
+      "block": 12221519,
+      "gapBps": 19
+    },
+    {
+      "block": 12221522,
+      "gapBps": 19
+    },
+    {
+      "block": 12221550,
+      "gapBps": 19
+    },
+    {
+      "block": 12221552,
+      "gapBps": 19
+    },
+    {
+      "block": 12221554,
+      "gapBps": 19
+    },
+    {
+      "block": 12221571,
+      "gapBps": 19
+    },
+    {
+      "block": 12221594,
+      "gapBps": 19
+    },
+    {
+      "block": 12221602,
+      "gapBps": 19
+    },
+    {
+      "block": 12221627,
+      "gapBps": 19
+    },
+    {
+      "block": 12221636,
+      "gapBps": 587
+    },
+    {
+      "block": 12221636,
+      "gapBps": 29
+    },
+    {
+      "block": 12221637,
+      "gapBps": 228
+    },
+    {
+      "block": 12221638,
+      "gapBps": 164
+    },
+    {
+      "block": 12221684,
+      "gapBps": 164
+    },
+    {
+      "block": 12221687,
+      "gapBps": 164
+    },
+    {
+      "block": 12221701,
+      "gapBps": 163
+    },
+    {
+      "block": 12221728,
+      "gapBps": 163
+    },
+    {
+      "block": 12221731,
+      "gapBps": 163
+    },
+    {
+      "block": 12221752,
+      "gapBps": 163
+    },
+    {
+      "block": 12221754,
+      "gapBps": 163
+    },
+    {
+      "block": 12221756,
+      "gapBps": 163
+    },
+    {
+      "block": 12221777,
+      "gapBps": 149
+    },
+    {
+      "block": 12221786,
+      "gapBps": 149
+    },
+    {
+      "block": 12221791,
+      "gapBps": 149
+    },
+    {
+      "block": 12221806,
+      "gapBps": 126
+    },
+    {
+      "block": 12221817,
+      "gapBps": 126
+    },
+    {
+      "block": 12221820,
+      "gapBps": 126
+    },
+    {
+      "block": 12221826,
+      "gapBps": 126
+    },
+    {
+      "block": 12221831,
+      "gapBps": 126
+    },
+    {
+      "block": 12221844,
+      "gapBps": 126
+    },
+    {
+      "block": 12221846,
+      "gapBps": 126
+    },
+    {
+      "block": 12221859,
+      "gapBps": 124
+    },
+    {
+      "block": 12221870,
+      "gapBps": 76
+    },
+    {
+      "block": 12221871,
+      "gapBps": 76
+    },
+    {
+      "block": 12221903,
+      "gapBps": 76
+    },
+    {
+      "block": 12221905,
+      "gapBps": 76
+    },
+    {
+      "block": 12221930,
+      "gapBps": 76
+    },
+    {
+      "block": 12221935,
+      "gapBps": 76
+    },
+    {
+      "block": 12221958,
+      "gapBps": 5
+    },
+    {
+      "block": 12221959,
+      "gapBps": 5
+    },
+    {
+      "block": 12221980,
+      "gapBps": 5
+    },
+    {
+      "block": 12221984,
+      "gapBps": 5
+    },
+    {
+      "block": 12221988,
+      "gapBps": 5
+    },
+    {
+      "block": 12222024,
+      "gapBps": 5
+    },
+    {
+      "block": 12222074,
+      "gapBps": 5
+    },
+    {
+      "block": 12222107,
+      "gapBps": 5
+    },
+    {
+      "block": 12222116,
+      "gapBps": 14
+    },
+    {
+      "block": 12222178,
+      "gapBps": 14
+    },
+    {
+      "block": 12222194,
+      "gapBps": 13
+    },
+    {
+      "block": 12222205,
+      "gapBps": 13
+    },
+    {
+      "block": 12222210,
+      "gapBps": 13
+    },
+    {
+      "block": 12222221,
+      "gapBps": 13
+    },
+    {
+      "block": 12222239,
+      "gapBps": 13
+    },
+    {
+      "block": 12222242,
+      "gapBps": 13
+    },
+    {
+      "block": 12222282,
+      "gapBps": 13
+    },
+    {
+      "block": 12222285,
+      "gapBps": 13
+    },
+    {
+      "block": 12222311,
+      "gapBps": 12
+    },
+    {
+      "block": 12222343,
+      "gapBps": 12
+    },
+    {
+      "block": 12222368,
+      "gapBps": 12
+    },
+    {
+      "block": 12222422,
+      "gapBps": 11
+    },
+    {
+      "block": 12222445,
+      "gapBps": 11
+    },
+    {
+      "block": 12222464,
+      "gapBps": 11
+    },
+    {
+      "block": 12222467,
+      "gapBps": 11
+    },
+    {
+      "block": 12222512,
+      "gapBps": 11
+    },
+    {
+      "block": 12222526,
+      "gapBps": 11
+    },
+    {
+      "block": 12222540,
+      "gapBps": 11
+    },
+    {
+      "block": 12222542,
+      "gapBps": 11
+    },
+    {
+      "block": 12222651,
+      "gapBps": 11
+    },
+    {
+      "block": 12222659,
+      "gapBps": 11
+    },
+    {
+      "block": 12222670,
+      "gapBps": 11
+    },
+    {
+      "block": 12222734,
+      "gapBps": 38
+    },
+    {
+      "block": 12222736,
+      "gapBps": 12
+    },
+    {
+      "block": 12222761,
+      "gapBps": 12
+    },
+    {
+      "block": 12222782,
+      "gapBps": 12
+    },
+    {
+      "block": 12222787,
+      "gapBps": 12
+    },
+    {
+      "block": 12222876,
+      "gapBps": 12
+    },
+    {
+      "block": 12222899,
+      "gapBps": 12
+    },
+    {
+      "block": 12222993,
+      "gapBps": 12
+    },
+    {
+      "block": 12222995,
+      "gapBps": 13
+    },
+    {
+      "block": 12223272,
+      "gapBps": 13
+    },
+    {
+      "block": 12223329,
+      "gapBps": 13
+    },
+    {
+      "block": 12223333,
+      "gapBps": 13
+    },
+    {
+      "block": 12223336,
+      "gapBps": 13
+    },
+    {
+      "block": 12223342,
+      "gapBps": 14
+    },
+    {
+      "block": 12223390,
+      "gapBps": 13
+    },
+    {
+      "block": 12223407,
+      "gapBps": 200
+    },
+    {
+      "block": 12223408,
+      "gapBps": 185
+    },
+    {
+      "block": 12223408,
+      "gapBps": 184
+    },
+    {
+      "block": 12223411,
+      "gapBps": 181
+    },
+    {
+      "block": 12223416,
+      "gapBps": 177
+    },
+    {
+      "block": 12223421,
+      "gapBps": 173
+    },
+    {
+      "block": 12223425,
+      "gapBps": 169
+    },
+    {
+      "block": 12223428,
+      "gapBps": 162
+    },
+    {
+      "block": 12223429,
+      "gapBps": 77
+    },
+    {
+      "block": 12223431,
+      "gapBps": 41
+    },
+    {
+      "block": 12223484,
+      "gapBps": 5
+    },
+    {
+      "block": 12223504,
+      "gapBps": 5
+    },
+    {
+      "block": 12223506,
+      "gapBps": 5
+    },
+    {
+      "block": 12223628,
+      "gapBps": 4
+    },
+    {
+      "block": 12223684,
+      "gapBps": 4
+    },
+    {
+      "block": 12223736,
+      "gapBps": 3
+    },
+    {
+      "block": 12223839,
+      "gapBps": 3
+    },
+    {
+      "block": 12223897,
+      "gapBps": 3
+    },
+    {
+      "block": 12223927,
+      "gapBps": 3
+    },
+    {
+      "block": 12223953,
+      "gapBps": 4
+    },
+    {
+      "block": 12223969,
+      "gapBps": 4
+    },
+    {
+      "block": 12223987,
+      "gapBps": 1
+    },
+    {
+      "block": 12224019,
+      "gapBps": 1
+    },
+    {
+      "block": 12224023,
+      "gapBps": 1
+    },
+    {
+      "block": 12224049,
+      "gapBps": 3
+    },
+    {
+      "block": 12224063,
+      "gapBps": 3
+    },
+    {
+      "block": 12224068,
+      "gapBps": 4
+    },
+    {
+      "block": 12224074,
+      "gapBps": 0
+    },
+    {
+      "block": 12224131,
+      "gapBps": 1
+    },
+    {
+      "block": 12224161,
+      "gapBps": 5
+    },
+    {
+      "block": 12224177,
+      "gapBps": 5
+    },
+    {
+      "block": 12224196,
+      "gapBps": 3
+    },
+    {
+      "block": 12224199,
+      "gapBps": 0
+    },
+    {
+      "block": 12224209,
+      "gapBps": 4
+    },
+    {
+      "block": 12224286,
+      "gapBps": 4
+    },
+    {
+      "block": 12224331,
+      "gapBps": 5
+    },
+    {
+      "block": 12224364,
+      "gapBps": 5
+    },
+    {
+      "block": 12224454,
+      "gapBps": 6
+    },
+    {
+      "block": 12224547,
+      "gapBps": 10
+    },
+    {
+      "block": 12224662,
+      "gapBps": 10
+    },
+    {
+      "block": 12224671,
+      "gapBps": 11
+    },
+    {
+      "block": 12224856,
+      "gapBps": 14
+    },
+    {
+      "block": 12224874,
+      "gapBps": 17
+    },
+    {
+      "block": 12224994,
+      "gapBps": 16
+    },
+    {
+      "block": 12225345,
+      "gapBps": 16
+    },
+    {
+      "block": 12225382,
+      "gapBps": 9
+    },
+    {
+      "block": 12225478,
+      "gapBps": 9
+    },
+    {
+      "block": 12225587,
+      "gapBps": 12
+    },
+    {
+      "block": 12225984,
+      "gapBps": 19
+    },
+    {
+      "block": 12226278,
+      "gapBps": 22
+    },
+    {
+      "block": 12226282,
+      "gapBps": 20
+    },
+    {
+      "block": 12226493,
+      "gapBps": 24
+    },
+    {
+      "block": 12226504,
+      "gapBps": 5
+    },
+    {
+      "block": 12226668,
+      "gapBps": 769
+    },
+    {
+      "block": 12226668,
+      "gapBps": 262
+    },
+    {
+      "block": 12226669,
+      "gapBps": 152
+    },
+    {
+      "block": 12226670,
+      "gapBps": 159
+    },
+    {
+      "block": 12226670,
+      "gapBps": 157
+    },
+    {
+      "block": 12226671,
+      "gapBps": 155
+    },
+    {
+      "block": 12226673,
+      "gapBps": 27
+    },
+    {
+      "block": 12226798,
+      "gapBps": 27
+    },
+    {
+      "block": 12226800,
+      "gapBps": 27
+    },
+    {
+      "block": 12226842,
+      "gapBps": 27
+    },
+    {
+      "block": 12226845,
+      "gapBps": 27
+    },
+    {
+      "block": 12226854,
+      "gapBps": 27
+    },
+    {
+      "block": 12226859,
+      "gapBps": 27
+    },
+    {
+      "block": 12226864,
+      "gapBps": 27
+    },
+    {
+      "block": 12226882,
+      "gapBps": 27
+    },
+    {
+      "block": 12226885,
+      "gapBps": 27
+    },
+    {
+      "block": 12226893,
+      "gapBps": 33
+    },
+    {
+      "block": 12226896,
+      "gapBps": 32
+    },
+    {
+      "block": 12226899,
+      "gapBps": 32
+    },
+    {
+      "block": 12226900,
+      "gapBps": 18
+    },
+    {
+      "block": 12226906,
+      "gapBps": 18
+    },
+    {
+      "block": 12226923,
+      "gapBps": 18
+    },
+    {
+      "block": 12226934,
+      "gapBps": 18
+    },
+    {
+      "block": 12226940,
+      "gapBps": 18
+    },
+    {
+      "block": 12226961,
+      "gapBps": 18
+    },
+    {
+      "block": 12226974,
+      "gapBps": 18
+    },
+    {
+      "block": 12226981,
+      "gapBps": 18
+    },
+    {
+      "block": 12227000,
+      "gapBps": 18
+    },
+    {
+      "block": 12227002,
+      "gapBps": 18
+    },
+    {
+      "block": 12227015,
+      "gapBps": 18
+    },
+    {
+      "block": 12227036,
+      "gapBps": 18
+    },
+    {
+      "block": 12227050,
+      "gapBps": 18
+    },
+    {
+      "block": 12227056,
+      "gapBps": 18
+    },
+    {
+      "block": 12227071,
+      "gapBps": 18
+    },
+    {
+      "block": 12227078,
+      "gapBps": 18
+    },
+    {
+      "block": 12227084,
+      "gapBps": 18
+    },
+    {
+      "block": 12227090,
+      "gapBps": 18
+    },
+    {
+      "block": 12227093,
+      "gapBps": 18
+    },
+    {
+      "block": 12227100,
+      "gapBps": 18
+    },
+    {
+      "block": 12227137,
+      "gapBps": 18
+    },
+    {
+      "block": 12227146,
+      "gapBps": 18
+    },
+    {
+      "block": 12227165,
+      "gapBps": 18
+    },
+    {
+      "block": 12227178,
+      "gapBps": 18
+    },
+    {
+      "block": 12227185,
+      "gapBps": 18
+    },
+    {
+      "block": 12227196,
+      "gapBps": 18
+    },
+    {
+      "block": 12227207,
+      "gapBps": 18
+    },
+    {
+      "block": 12227212,
+      "gapBps": 18
+    },
+    {
+      "block": 12227226,
+      "gapBps": 18
+    },
+    {
+      "block": 12227236,
+      "gapBps": 18
+    },
+    {
+      "block": 12227253,
+      "gapBps": 18
+    },
+    {
+      "block": 12227262,
+      "gapBps": 18
+    },
+    {
+      "block": 12227265,
+      "gapBps": 18
+    },
+    {
+      "block": 12227275,
+      "gapBps": 18
+    },
+    {
+      "block": 12227277,
+      "gapBps": 18
+    },
+    {
+      "block": 12227289,
+      "gapBps": 18
+    },
+    {
+      "block": 12227292,
+      "gapBps": 18
+    },
+    {
+      "block": 12227295,
+      "gapBps": 18
+    },
+    {
+      "block": 12227305,
+      "gapBps": 18
+    },
+    {
+      "block": 12227312,
+      "gapBps": 18
+    },
+    {
+      "block": 12227318,
+      "gapBps": 18
+    },
+    {
+      "block": 12227321,
+      "gapBps": 18
+    },
+    {
+      "block": 12227344,
+      "gapBps": 18
+    },
+    {
+      "block": 12227355,
+      "gapBps": 18
+    },
+    {
+      "block": 12227363,
+      "gapBps": 19
+    },
+    {
+      "block": 12227365,
+      "gapBps": 18
+    },
+    {
+      "block": 12227368,
+      "gapBps": 19
+    },
+    {
+      "block": 12227381,
+      "gapBps": 19
+    },
+    {
+      "block": 12227399,
+      "gapBps": 19
+    },
+    {
+      "block": 12227402,
+      "gapBps": 19
+    },
+    {
+      "block": 12227406,
+      "gapBps": 19
+    },
+    {
+      "block": 12227414,
+      "gapBps": 19
+    },
+    {
+      "block": 12227437,
+      "gapBps": 18
+    },
+    {
+      "block": 12227480,
+      "gapBps": 18
+    },
+    {
+      "block": 12227485,
+      "gapBps": 18
+    },
+    {
+      "block": 12227501,
+      "gapBps": 18
+    },
+    {
+      "block": 12227503,
+      "gapBps": 18
+    },
+    {
+      "block": 12227513,
+      "gapBps": 18
+    },
+    {
+      "block": 12227518,
+      "gapBps": 18
+    },
+    {
+      "block": 12227550,
+      "gapBps": 18
+    },
+    {
+      "block": 12227552,
+      "gapBps": 18
+    },
+    {
+      "block": 12227556,
+      "gapBps": 18
+    },
+    {
+      "block": 12227562,
+      "gapBps": 18
+    },
+    {
+      "block": 12227564,
+      "gapBps": 18
+    },
+    {
+      "block": 12227566,
+      "gapBps": 18
+    },
+    {
+      "block": 12227572,
+      "gapBps": 18
+    },
+    {
+      "block": 12227585,
+      "gapBps": 18
+    },
+    {
+      "block": 12227585,
+      "gapBps": 18
+    },
+    {
+      "block": 12227597,
+      "gapBps": 18
+    },
+    {
+      "block": 12227600,
+      "gapBps": 18
+    },
+    {
+      "block": 12227607,
+      "gapBps": 18
+    },
+    {
+      "block": 12227623,
+      "gapBps": 18
+    },
+    {
+      "block": 12227634,
+      "gapBps": 18
+    },
+    {
+      "block": 12227657,
+      "gapBps": 18
+    },
+    {
+      "block": 12227666,
+      "gapBps": 18
+    },
+    {
+      "block": 12227668,
+      "gapBps": 18
+    },
+    {
+      "block": 12227695,
+      "gapBps": 18
+    },
+    {
+      "block": 12227699,
+      "gapBps": 18
+    },
+    {
+      "block": 12227721,
+      "gapBps": 18
+    },
+    {
+      "block": 12227730,
+      "gapBps": 18
+    },
+    {
+      "block": 12227744,
+      "gapBps": 18
+    },
+    {
+      "block": 12227752,
+      "gapBps": 18
+    },
+    {
+      "block": 12227766,
+      "gapBps": 18
+    },
+    {
+      "block": 12227769,
+      "gapBps": 18
+    },
+    {
+      "block": 12227795,
+      "gapBps": 18
+    },
+    {
+      "block": 12227803,
+      "gapBps": 18
+    },
+    {
+      "block": 12227812,
+      "gapBps": 18
+    },
+    {
+      "block": 12227821,
+      "gapBps": 18
+    },
+    {
+      "block": 12227827,
+      "gapBps": 18
+    },
+    {
+      "block": 12227832,
+      "gapBps": 18
+    },
+    {
+      "block": 12227843,
+      "gapBps": 18
+    },
+    {
+      "block": 12227847,
+      "gapBps": 18
+    },
+    {
+      "block": 12227858,
+      "gapBps": 18
+    },
+    {
+      "block": 12227861,
+      "gapBps": 18
+    },
+    {
+      "block": 12227892,
+      "gapBps": 18
+    },
+    {
+      "block": 12227904,
+      "gapBps": 18
+    },
+    {
+      "block": 12227912,
+      "gapBps": 18
+    },
+    {
+      "block": 12227922,
+      "gapBps": 18
+    },
+    {
+      "block": 12227936,
+      "gapBps": 18
+    },
+    {
+      "block": 12227938,
+      "gapBps": 18
+    },
+    {
+      "block": 12227965,
+      "gapBps": 18
+    },
+    {
+      "block": 12227970,
+      "gapBps": 18
+    },
+    {
+      "block": 12228015,
+      "gapBps": 18
+    },
+    {
+      "block": 12228043,
+      "gapBps": 17
+    },
+    {
+      "block": 12228048,
+      "gapBps": 24
+    },
+    {
+      "block": 12228080,
+      "gapBps": 17
+    },
+    {
+      "block": 12228106,
+      "gapBps": 17
+    },
+    {
+      "block": 12228112,
+      "gapBps": 17
+    },
+    {
+      "block": 12228138,
+      "gapBps": 17
+    },
+    {
+      "block": 12228168,
+      "gapBps": 17
+    },
+    {
+      "block": 12228194,
+      "gapBps": 17
+    },
+    {
+      "block": 12228196,
+      "gapBps": 17
+    },
+    {
+      "block": 12228220,
+      "gapBps": 10
+    },
+    {
+      "block": 12228245,
+      "gapBps": 10
+    },
+    {
+      "block": 12228267,
+      "gapBps": 10
+    },
+    {
+      "block": 12228273,
+      "gapBps": 10
+    },
+    {
+      "block": 12228276,
+      "gapBps": 10
+    },
+    {
+      "block": 12228297,
+      "gapBps": 3
+    },
+    {
+      "block": 12228302,
+      "gapBps": 3
+    },
+    {
+      "block": 12228305,
+      "gapBps": 3
+    },
+    {
+      "block": 12228340,
+      "gapBps": 9
+    },
+    {
+      "block": 12228345,
+      "gapBps": 9
+    },
+    {
+      "block": 12228379,
+      "gapBps": 9
+    },
+    {
+      "block": 12228417,
+      "gapBps": 9
+    },
+    {
+      "block": 12228422,
+      "gapBps": 7
+    },
+    {
+      "block": 12228438,
+      "gapBps": 7
+    },
+    {
+      "block": 12228455,
+      "gapBps": 7
+    },
+    {
+      "block": 12228455,
+      "gapBps": 8
+    },
+    {
+      "block": 12228504,
+      "gapBps": 1
+    },
+    {
+      "block": 12228517,
+      "gapBps": 1
+    },
+    {
+      "block": 12228540,
+      "gapBps": 1
+    }
+  ]
+}

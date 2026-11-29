@@ -1,0 +1,1494 @@
+{
+  "generatedAt": "2026-11-25T19:59:05.527Z",
+  "calcVersion": "calc-1",
+  "configHash": "323bc2989e86",
+  "chain": "base",
+  "asset": "WETH/USDC",
+  "coverage": {
+    "fromBlock": 60849393,
+    "toBlock": 62189609,
+    "fromTs": 1795360254,
+    "toTs": 1795628297,
+    "hours": 74.46,
+    "events": 325745,
+    "eventsInScope": 283117,
+    "missingTs": 92,
+    "distinctPools": 5,
+    "integrity": {
+      "distinctBlocks": 182409,
+      "spanBlocks": 1340217,
+      "maxGapBlocks": 129,
+      "maxGapAfterBlock": 61933246,
+      "maxGapApproxSec": 26,
+      "gapsOver1min": 0
+    }
+  },
+  "pairs": [
+    {
+      "id": "p01-v3-1to5",
+      "label": "V3 0.01% ↔ 0.05%",
+      "a": "uniswap-v3-100",
+      "b": "uniswap-v3-500",
+      "feeCostBps": 6,
+      "rows": [
+        {
+          "openBps": 1,
+          "closeBps": 0.5,
+          "n": 13615,
+          "dur": {
+            "p10": 0,
+            "p50": 3000,
+            "p90": 30800,
+            "p99": 96600,
+            "mean": 10762.041865589423,
+            "min": 0,
+            "max": 445400
+          },
+          "durOnchain": {
+            "p50": 3000,
+            "p90": 31000,
+            "p99": 97000
+          },
+          "peakBps": {
+            "p50": 3.85,
+            "p90": 6.2,
+            "max": 34.43
+          },
+          "byHourLocal": [
+            794,
+            1069,
+            316,
+            337,
+            296,
+            301,
+            254,
+            232,
+            338,
+            441,
+            702,
+            733,
+            230,
+            246,
+            190,
+            461,
+            437,
+            430,
+            311,
+            410,
+            373,
+            1453,
+            1654,
+            1607
+          ],
+          "under1s": 4375,
+          "under5s": 7967,
+          "eventsFed": 250079,
+          "openAtEnd": false,
+          "feeCostBps": 6,
+          "actionable": {
+            "n": 1359,
+            "p50": 7200,
+            "p90": 66200,
+            "max": 445400
+          },
+          "deriveMs": 528
+        },
+        {
+          "openBps": 3,
+          "closeBps": 1.5,
+          "n": 11359,
+          "dur": {
+            "p10": 0,
+            "p50": 3000,
+            "p90": 23200,
+            "p99": 68084.00000000001,
+            "mean": 8272.717668808875,
+            "min": 0,
+            "max": 182600
+          },
+          "durOnchain": {
+            "p50": 3000,
+            "p90": 23000,
+            "p99": 68000
+          },
+          "peakBps": {
+            "p50": 4.34,
+            "p90": 6.542000000000007,
+            "max": 34.43
+          },
+          "byHourLocal": [
+            726,
+            842,
+            243,
+            301,
+            249,
+            240,
+            223,
+            193,
+            284,
+            385,
+            602,
+            657,
+            190,
+            193,
+            179,
+            345,
+            353,
+            400,
+            237,
+            340,
+            304,
+            1136,
+            1334,
+            1403
+          ],
+          "under1s": 3449,
+          "under5s": 6923,
+          "eventsFed": 250079,
+          "openAtEnd": false,
+          "feeCostBps": 6,
+          "actionable": {
+            "n": 1372,
+            "p50": 3200,
+            "p90": 38780.000000000015,
+            "max": 139400
+          },
+          "deriveMs": 485
+        },
+        {
+          "openBps": 5,
+          "closeBps": 2.5,
+          "n": 3257,
+          "dur": {
+            "p10": 0,
+            "p50": 1000,
+            "p90": 12000,
+            "p99": 35376.00000000002,
+            "mean": 4124.347559103469,
+            "min": 0,
+            "max": 82400
+          },
+          "durOnchain": {
+            "p50": 1000,
+            "p90": 12000,
+            "p99": 36000
+          },
+          "peakBps": {
+            "p50": 5.95,
+            "p90": 8.294,
+            "max": 34.43
+          },
+          "byHourLocal": [
+            181,
+            225,
+            65,
+            73,
+            86,
+            64,
+            50,
+            57,
+            82,
+            101,
+            172,
+            187,
+            66,
+            74,
+            85,
+            136,
+            138,
+            112,
+            77,
+            98,
+            82,
+            364,
+            315,
+            367
+          ],
+          "under1s": 1535,
+          "under5s": 2482,
+          "eventsFed": 250079,
+          "openAtEnd": false,
+          "feeCostBps": 6,
+          "actionable": {
+            "n": 1380,
+            "p50": 1000,
+            "p90": 13600,
+            "max": 82400
+          },
+          "deriveMs": 601
+        },
+        {
+          "openBps": 10,
+          "closeBps": 5,
+          "n": 138,
+          "dur": {
+            "p10": 0,
+            "p50": 0,
+            "p90": 400,
+            "p99": 600,
+            "mean": 371.0144927536232,
+            "min": 0,
+            "max": 35600
+          },
+          "durOnchain": {
+            "p50": 0,
+            "p90": 0,
+            "p99": 1000
+          },
+          "peakBps": {
+            "p50": 12.115,
+            "p90": 19.093,
+            "max": 34.43
+          },
+          "byHourLocal": [
+            4,
+            11,
+            2,
+            1,
+            1,
+            2,
+            6,
+            2,
+            5,
+            2,
+            11,
+            9,
+            1,
+            1,
+            0,
+            11,
+            6,
+            1,
+            1,
+            1,
+            6,
+            22,
+            12,
+            20
+          ],
+          "under1s": 137,
+          "under5s": 137,
+          "eventsFed": 250079,
+          "openAtEnd": false,
+          "feeCostBps": 6,
+          "actionable": {
+            "n": 138,
+            "p50": 0,
+            "p90": 400,
+            "max": 35600
+          },
+          "deriveMs": 1326
+        },
+        {
+          "openBps": 20,
+          "closeBps": 10,
+          "n": 8,
+          "dur": {
+            "p10": 0,
+            "p50": 0,
+            "p90": 0,
+            "p99": 0,
+            "mean": 0,
+            "min": 0,
+            "max": 0
+          },
+          "durOnchain": {
+            "p50": 0,
+            "p90": 0,
+            "p99": 0
+          },
+          "peakBps": {
+            "p50": 24.07,
+            "p90": 29.032999999999998,
+            "max": 34.43
+          },
+          "byHourLocal": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            1
+          ],
+          "under1s": 8,
+          "under5s": 8,
+          "eventsFed": 250079,
+          "openAtEnd": false,
+          "feeCostBps": 6,
+          "actionable": {
+            "n": 8,
+            "p50": 0,
+            "p90": 0,
+            "max": 0
+          },
+          "deriveMs": 1276
+        },
+        {
+          "openBps": 35,
+          "closeBps": 17.5,
+          "n": 0,
+          "dur": {
+            "p10": null,
+            "p50": null,
+            "p90": null,
+            "p99": null,
+            "mean": null,
+            "min": null,
+            "max": null
+          },
+          "durOnchain": {
+            "p50": null,
+            "p90": null,
+            "p99": null
+          },
+          "peakBps": {
+            "p50": null,
+            "p90": null,
+            "max": null
+          },
+          "byHourLocal": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "under1s": 0,
+          "under5s": 0,
+          "eventsFed": 250079,
+          "openAtEnd": false,
+          "feeCostBps": 6,
+          "actionable": {
+            "n": 0,
+            "p50": null,
+            "p90": null,
+            "max": null
+          },
+          "deriveMs": 1280
+        }
+      ],
+      "headline": {
+        "openBps": 10,
+        "closeBps": 5,
+        "n": 138,
+        "dur": {
+          "p10": 0,
+          "p50": 0,
+          "p90": 400,
+          "p99": 600,
+          "mean": 371.0144927536232,
+          "min": 0,
+          "max": 35600
+        },
+        "durOnchain": {
+          "p50": 0,
+          "p90": 0,
+          "p99": 1000
+        },
+        "peakBps": {
+          "p50": 12.115,
+          "p90": 19.093,
+          "max": 34.43
+        },
+        "byHourLocal": [
+          4,
+          11,
+          2,
+          1,
+          1,
+          2,
+          6,
+          2,
+          5,
+          2,
+          11,
+          9,
+          1,
+          1,
+          0,
+          11,
+          6,
+          1,
+          1,
+          1,
+          6,
+          22,
+          12,
+          20
+        ],
+        "under1s": 137,
+        "under5s": 137,
+        "eventsFed": 250079,
+        "openAtEnd": false,
+        "feeCostBps": 6,
+        "actionable": {
+          "n": 138,
+          "p50": 0,
+          "p90": 400,
+          "max": 35600
+        },
+        "deriveMs": 1326
+      },
+      "economic": {
+        "openBps": 8,
+        "feeCostBps": 6,
+        "marginBps": 2,
+        "n": 417,
+        "p10": 0,
+        "p50": 200,
+        "p90": 1400,
+        "p99": 5167.9999999999945,
+        "max": 63200,
+        "min": 0,
+        "survival": [
+          {
+            "latencyMs": 200,
+            "share": 0.3621
+          },
+          {
+            "latencyMs": 500,
+            "share": 0.1775
+          },
+          {
+            "latencyMs": 1000,
+            "share": 0.1247
+          },
+          {
+            "latencyMs": 2000,
+            "share": 0.0743
+          },
+          {
+            "latencyMs": 5000,
+            "share": 0.012
+          },
+          {
+            "latencyMs": 15000,
+            "share": 0.0024
+          },
+          {
+            "latencyMs": 30000,
+            "share": 0.0024
+          },
+          {
+            "latencyMs": 60000,
+            "share": 0.0024
+          },
+          {
+            "latencyMs": 300000,
+            "share": 0
+          }
+        ]
+      },
+      "execution": [
+        {
+          "tradeSizeUsd": 100,
+          "openBps": 1,
+          "n": 324,
+          "nStrict": 157,
+          "p10": 0,
+          "p50": 0,
+          "p90": 400,
+          "p99": 1107.9999999999927,
+          "max": 40000,
+          "totalMs": 79400,
+          "medianCI": {
+            "lo": 0,
+            "hi": 0,
+            "iters": 2000,
+            "alpha": 0.1
+          },
+          "survival": [
+            {
+              "latencyMs": 200,
+              "share": 0.1265
+            },
+            {
+              "latencyMs": 500,
+              "share": 0.0216
+            },
+            {
+              "latencyMs": 1000,
+              "share": 0.0123
+            },
+            {
+              "latencyMs": 2000,
+              "share": 0.0093
+            },
+            {
+              "latencyMs": 5000,
+              "share": 0.0062
+            },
+            {
+              "latencyMs": 15000,
+              "share": 0.0031
+            },
+            {
+              "latencyMs": 30000,
+              "share": 0.0031
+            },
+            {
+              "latencyMs": 60000,
+              "share": 0
+            },
+            {
+              "latencyMs": 300000,
+              "share": 0
+            }
+          ],
+          "edgeNullEvents": 0,
+          "feedEvents": 250079,
+          "nMultiBlock": 96,
+          "nIntraBlock": 228,
+          "multiProfitUsd": 3.4477,
+          "intraProfitUsd": 6.3761,
+          "multiDailyProfitUsd": 1.1113,
+          "intraDailyProfitUsd": 2.0552,
+          "executableShareOfTime": 0.0296
+        },
+        {
+          "tradeSizeUsd": 1000,
+          "openBps": 1,
+          "n": 76,
+          "nStrict": 0,
+          "p10": 0,
+          "p50": 0,
+          "p90": 200,
+          "p99": 8950,
+          "max": 17200,
+          "totalMs": 30000,
+          "medianCI": {
+            "lo": 0,
+            "hi": 0,
+            "iters": 2000,
+            "alpha": 0.1
+          },
+          "survival": [
+            {
+              "latencyMs": 200,
+              "share": 0.0789
+            },
+            {
+              "latencyMs": 500,
+              "share": 0.0395
+            },
+            {
+              "latencyMs": 1000,
+              "share": 0.0395
+            },
+            {
+              "latencyMs": 2000,
+              "share": 0.0395
+            },
+            {
+              "latencyMs": 5000,
+              "share": 0.0263
+            },
+            {
+              "latencyMs": 15000,
+              "share": 0.0132
+            },
+            {
+              "latencyMs": 30000,
+              "share": 0
+            },
+            {
+              "latencyMs": 60000,
+              "share": 0
+            },
+            {
+              "latencyMs": 300000,
+              "share": 0
+            }
+          ],
+          "edgeNullEvents": 0,
+          "feedEvents": 250079,
+          "nMultiBlock": 14,
+          "nIntraBlock": 62,
+          "multiProfitUsd": 5.671,
+          "intraProfitUsd": 26.811,
+          "multiDailyProfitUsd": 1.828,
+          "intraDailyProfitUsd": 8.6422,
+          "executableShareOfTime": 0.0112
+        },
+        {
+          "tradeSizeUsd": 10000,
+          "openBps": 1,
+          "n": 0,
+          "nStrict": 0,
+          "p10": null,
+          "p50": null,
+          "p90": null,
+          "p99": null,
+          "max": null,
+          "totalMs": 0,
+          "medianCI": null,
+          "survival": [
+            {
+              "latencyMs": 200,
+              "share": null
+            },
+            {
+              "latencyMs": 500,
+              "share": null
+            },
+            {
+              "latencyMs": 1000,
+              "share": null
+            },
+            {
+              "latencyMs": 2000,
+              "share": null
+            },
+            {
+              "latencyMs": 5000,
+              "share": null
+            },
+            {
+              "latencyMs": 15000,
+              "share": null
+            },
+            {
+              "latencyMs": 30000,
+              "share": null
+            },
+            {
+              "latencyMs": 60000,
+              "share": null
+            },
+            {
+              "latencyMs": 300000,
+              "share": null
+            }
+          ],
+          "edgeNullEvents": 0,
+          "feedEvents": 250079,
+          "nMultiBlock": 0,
+          "nIntraBlock": 0,
+          "multiProfitUsd": 0,
+          "intraProfitUsd": 0,
+          "multiDailyProfitUsd": 0,
+          "intraDailyProfitUsd": 0,
+          "executableShareOfTime": 0
+        }
+      ]
+    },
+    {
+      "id": "p02-v3-1to30",
+      "label": "V3 0.01% ↔ 0.30%",
+      "a": "uniswap-v3-100",
+      "b": "uniswap-v3-3000",
+      "feeCostBps": 31,
+      "rows": [
+        {
+          "openBps": 1,
+          "closeBps": 0.5,
+          "n": 2076,
+          "dur": {
+            "p10": 200,
+            "p50": 6900,
+            "p90": 187800,
+            "p99": 1085400,
+            "mean": 80530.44315992293,
+            "min": 0,
+            "max": 6806200
+          },
+          "durOnchain": {
+            "p50": 7000,
+            "p90": 188000,
+            "p99": 1085250
+          },
+          "peakBps": {
+            "p50": 3.81,
+            "p90": 25.085,
+            "max": 68.67
+          },
+          "byHourLocal": [
+            90,
+            147,
+            81,
+            23,
+            49,
+            42,
+            35,
+            56,
+            95,
+            51,
+            112,
+            92,
+            36,
+            38,
+            43,
+            86,
+            112,
+            37,
+            72,
+            37,
+            111,
+            241,
+            193,
+            197
+          ],
+          "under1s": 489,
+          "under5s": 927,
+          "eventsFed": 204778,
+          "openAtEnd": true,
+          "feeCostBps": 31,
+          "actionable": {
+            "n": 91,
+            "p50": 530800,
+            "p90": 1471400,
+            "max": 6806200
+          },
+          "deriveMs": 1046
+        },
+        {
+          "openBps": 3,
+          "closeBps": 1.5,
+          "n": 1495,
+          "dur": {
+            "p10": 200,
+            "p50": 14600,
+            "p90": 273080.0000000001,
+            "p99": 1151815.9999999998,
+            "mean": 105021.80602006688,
+            "min": 0,
+            "max": 6791200
+          },
+          "durOnchain": {
+            "p50": 15000,
+            "p90": 273000,
+            "p99": 1151239.9999999998
+          },
+          "peakBps": {
+            "p50": 6.73,
+            "p90": 29.678000000000004,
+            "max": 68.67
+          },
+          "byHourLocal": [
+            66,
+            95,
+            66,
+            15,
+            47,
+            27,
+            23,
+            33,
+            64,
+            50,
+            77,
+            58,
+            24,
+            26,
+            36,
+            58,
+            88,
+            27,
+            52,
+            30,
+            73,
+            177,
+            141,
+            142
+          ],
+          "under1s": 252,
+          "under5s": 483,
+          "eventsFed": 204778,
+          "openAtEnd": true,
+          "feeCostBps": 31,
+          "actionable": {
+            "n": 93,
+            "p50": 503600,
+            "p90": 1427959.9999999998,
+            "max": 6791200
+          },
+          "deriveMs": 1053
+        },
+        {
+          "openBps": 5,
+          "closeBps": 2.5,
+          "n": 1184,
+          "dur": {
+            "p10": 600,
+            "p50": 23900,
+            "p90": 350400,
+            "p99": 1281910.0000000002,
+            "mean": 123942.22972972973,
+            "min": 0,
+            "max": 6783000
+          },
+          "durOnchain": {
+            "p50": 24000,
+            "p90": 350000,
+            "p99": 1281510.0000000002
+          },
+          "peakBps": {
+            "p50": 9.63,
+            "p90": 30.68,
+            "max": 68.67
+          },
+          "byHourLocal": [
+            63,
+            68,
+            49,
+            19,
+            37,
+            20,
+            21,
+            26,
+            43,
+            39,
+            67,
+            41,
+            20,
+            26,
+            29,
+            47,
+            58,
+            26,
+            40,
+            24,
+            58,
+            134,
+            114,
+            115
+          ],
+          "under1s": 127,
+          "under5s": 286,
+          "eventsFed": 204778,
+          "openAtEnd": true,
+          "feeCostBps": 31,
+          "actionable": {
+            "n": 97,
+            "p50": 456600,
+            "p90": 1304240.0000000002,
+            "max": 6783000
+          },
+          "deriveMs": 1111
+        },
+        {
+          "openBps": 10,
+          "closeBps": 5,
+          "n": 777,
+          "dur": {
+            "p10": 3200,
+            "p50": 47000,
+            "p90": 426280,
+            "p99": 1270016.0000000005,
+            "mean": 156930.24453024453,
+            "min": 0,
+            "max": 3273000
+          },
+          "durOnchain": {
+            "p50": 47000,
+            "p90": 426400,
+            "p99": 1269760.0000000005
+          },
+          "peakBps": {
+            "p50": 16.89,
+            "p90": 31.906,
+            "max": 68.67
+          },
+          "byHourLocal": [
+            46,
+            40,
+            30,
+            17,
+            13,
+            13,
+            19,
+            13,
+            20,
+            33,
+            55,
+            33,
+            10,
+            16,
+            17,
+            26,
+            32,
+            20,
+            25,
+            20,
+            36,
+            87,
+            76,
+            80
+          ],
+          "under1s": 39,
+          "under5s": 104,
+          "eventsFed": 204778,
+          "openAtEnd": false,
+          "feeCostBps": 31,
+          "actionable": {
+            "n": 103,
+            "p50": 363000,
+            "p90": 1133759.9999999998,
+            "max": 3273000
+          },
+          "deriveMs": 1049
+        },
+        {
+          "openBps": 20,
+          "closeBps": 10,
+          "n": 466,
+          "dur": {
+            "p10": 8800,
+            "p50": 79700,
+            "p90": 373100,
+            "p99": 1089510.000000003,
+            "mean": 161006.43776824034,
+            "min": 0,
+            "max": 2624200
+          },
+          "durOnchain": {
+            "p50": 80000,
+            "p90": 373500,
+            "p99": 1089900.000000003
+          },
+          "peakBps": {
+            "p50": 29.255000000000003,
+            "p90": 32.96,
+            "max": 68.67
+          },
+          "byHourLocal": [
+            28,
+            30,
+            11,
+            13,
+            13,
+            11,
+            7,
+            6,
+            10,
+            17,
+            29,
+            20,
+            9,
+            7,
+            11,
+            18,
+            19,
+            22,
+            8,
+            13,
+            10,
+            45,
+            58,
+            51
+          ],
+          "under1s": 13,
+          "under5s": 28,
+          "eventsFed": 204778,
+          "openAtEnd": false,
+          "feeCostBps": 31,
+          "actionable": {
+            "n": 118,
+            "p50": 202800,
+            "p90": 631560,
+            "max": 2624200
+          },
+          "deriveMs": 1042
+        },
+        {
+          "openBps": 35,
+          "closeBps": 17.5,
+          "n": 14,
+          "dur": {
+            "p10": 260,
+            "p50": 17000,
+            "p90": 136840.00000000012,
+            "p99": 778101.9999999994,
+            "mean": 87514.28571428571,
+            "min": 0,
+            "max": 868400
+          },
+          "durOnchain": {
+            "p50": 17000,
+            "p90": 136800.00000000012,
+            "p99": 777779.9999999994
+          },
+          "peakBps": {
+            "p50": 36.13,
+            "p90": 41.254000000000005,
+            "max": 68.67
+          },
+          "byHourLocal": [
+            3,
+            2,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            2
+          ],
+          "under1s": 3,
+          "under5s": 5,
+          "eventsFed": 204778,
+          "openAtEnd": false,
+          "feeCostBps": 31,
+          "actionable": {
+            "n": 14,
+            "p50": 17000,
+            "p90": 136840.00000000012,
+            "max": 868400
+          },
+          "deriveMs": 1033
+        }
+      ],
+      "headline": {
+        "openBps": 10,
+        "closeBps": 5,
+        "n": 777,
+        "dur": {
+          "p10": 3200,
+          "p50": 47000,
+          "p90": 426280,
+          "p99": 1270016.0000000005,
+          "mean": 156930.24453024453,
+          "min": 0,
+          "max": 3273000
+        },
+        "durOnchain": {
+          "p50": 47000,
+          "p90": 426400,
+          "p99": 1269760.0000000005
+        },
+        "peakBps": {
+          "p50": 16.89,
+          "p90": 31.906,
+          "max": 68.67
+        },
+        "byHourLocal": [
+          46,
+          40,
+          30,
+          17,
+          13,
+          13,
+          19,
+          13,
+          20,
+          33,
+          55,
+          33,
+          10,
+          16,
+          17,
+          26,
+          32,
+          20,
+          25,
+          20,
+          36,
+          87,
+          76,
+          80
+        ],
+        "under1s": 39,
+        "under5s": 104,
+        "eventsFed": 204778,
+        "openAtEnd": false,
+        "feeCostBps": 31,
+        "actionable": {
+          "n": 103,
+          "p50": 363000,
+          "p90": 1133759.9999999998,
+          "max": 3273000
+        },
+        "deriveMs": 1049
+      },
+      "economic": {
+        "openBps": 33,
+        "feeCostBps": 31,
+        "marginBps": 2,
+        "n": 48,
+        "p10": 3360.0000000000005,
+        "p50": 32600,
+        "p90": 184780.00000000015,
+        "p99": 661842.0000000005,
+        "max": 883400,
+        "min": 0,
+        "survival": [
+          {
+            "latencyMs": 200,
+            "share": 0.9583
+          },
+          {
+            "latencyMs": 500,
+            "share": 0.9375
+          },
+          {
+            "latencyMs": 1000,
+            "share": 0.9375
+          },
+          {
+            "latencyMs": 2000,
+            "share": 0.8958
+          },
+          {
+            "latencyMs": 5000,
+            "share": 0.8542
+          },
+          {
+            "latencyMs": 15000,
+            "share": 0.7083
+          },
+          {
+            "latencyMs": 30000,
+            "share": 0.5208
+          },
+          {
+            "latencyMs": 60000,
+            "share": 0.2083
+          },
+          {
+            "latencyMs": 300000,
+            "share": 0.0625
+          }
+        ]
+      },
+      "execution": [
+        {
+          "tradeSizeUsd": 100,
+          "openBps": 1,
+          "n": 47,
+          "nStrict": 26,
+          "p10": 0,
+          "p50": 0,
+          "p90": 79.99999999999972,
+          "p99": 507.99999999999983,
+          "max": 600,
+          "totalMs": 1800,
+          "medianCI": {
+            "lo": 0,
+            "hi": 0,
+            "iters": 2000,
+            "alpha": 0.1
+          },
+          "survival": [
+            {
+              "latencyMs": 200,
+              "share": 0.0638
+            },
+            {
+              "latencyMs": 500,
+              "share": 0.0213
+            },
+            {
+              "latencyMs": 1000,
+              "share": 0
+            },
+            {
+              "latencyMs": 2000,
+              "share": 0
+            },
+            {
+              "latencyMs": 5000,
+              "share": 0
+            },
+            {
+              "latencyMs": 15000,
+              "share": 0
+            },
+            {
+              "latencyMs": 30000,
+              "share": 0
+            },
+            {
+              "latencyMs": 60000,
+              "share": 0
+            },
+            {
+              "latencyMs": 300000,
+              "share": 0
+            }
+          ],
+          "edgeNullEvents": 0,
+          "feedEvents": 204778,
+          "nMultiBlock": 5,
+          "nIntraBlock": 42,
+          "multiProfitUsd": 0.0701,
+          "intraProfitUsd": 1.0344,
+          "multiDailyProfitUsd": 0.0226,
+          "intraDailyProfitUsd": 0.3334,
+          "executableShareOfTime": 0.0007
+        },
+        {
+          "tradeSizeUsd": 1000,
+          "openBps": 1,
+          "n": 10,
+          "nStrict": 0,
+          "p10": 0,
+          "p50": 0,
+          "p90": 0,
+          "p99": 0,
+          "max": 0,
+          "totalMs": 0,
+          "medianCI": {
+            "lo": 0,
+            "hi": 0,
+            "iters": 2000,
+            "alpha": 0.1
+          },
+          "survival": [
+            {
+              "latencyMs": 200,
+              "share": 0
+            },
+            {
+              "latencyMs": 500,
+              "share": 0
+            },
+            {
+              "latencyMs": 1000,
+              "share": 0
+            },
+            {
+              "latencyMs": 2000,
+              "share": 0
+            },
+            {
+              "latencyMs": 5000,
+              "share": 0
+            },
+            {
+              "latencyMs": 15000,
+              "share": 0
+            },
+            {
+              "latencyMs": 30000,
+              "share": 0
+            },
+            {
+              "latencyMs": 60000,
+              "share": 0
+            },
+            {
+              "latencyMs": 300000,
+              "share": 0
+            }
+          ],
+          "edgeNullEvents": 0,
+          "feedEvents": 204778,
+          "nMultiBlock": 0,
+          "nIntraBlock": 10,
+          "multiProfitUsd": 0,
+          "intraProfitUsd": 2.814,
+          "multiDailyProfitUsd": 0,
+          "intraDailyProfitUsd": 0.9071,
+          "executableShareOfTime": 0
+        },
+        {
+          "tradeSizeUsd": 10000,
+          "openBps": 1,
+          "n": 0,
+          "nStrict": 0,
+          "p10": null,
+          "p50": null,
+          "p90": null,
+          "p99": null,
+          "max": null,
+          "totalMs": 0,
+          "medianCI": null,
+          "survival": [
+            {
+              "latencyMs": 200,
+              "share": null
+            },
+            {
+              "latencyMs": 500,
+              "share": null
+            },
+            {
+              "latencyMs": 1000,
+              "share": null
+            },
+            {
+              "latencyMs": 2000,
+              "share": null
+            },
+            {
+              "latencyMs": 5000,
+              "share": null
+            },
+            {
+              "latencyMs": 15000,
+              "share": null
+            },
+            {
+              "latencyMs": 30000,
+              "share": null
+            },
+            {
+              "latencyMs": 60000,
+              "share": null
+            },
+            {
+              "latencyMs": 300000,
+              "share": null
+            }
+          ],
+          "edgeNullEvents": 0,
+          "feedEvents": 204778,
+          "nMultiBlock": 0,
+          "nIntraBlock": 0,
+          "multiProfitUsd": 0,
+          "intraProfitUsd": 0,
+          "multiDailyProfitUsd": 0,
+          "intraDailyProfitUsd": 0,
+          "executableShareOfTime": 0
+        }
+      ]
+    }
+  ],
+  "conclusion": [
+    {
+      "pair": "p01-v3-1to5",
+      "feeCostBps": 6,
+      "economicThresholdBps": 8,
+      "actionableWindows": 417,
+      "latencyBudgetMs_p50": 200,
+      "latencyBudgetMs_p90": 1400,
+      "survival": [
+        {
+          "latencyMs": 200,
+          "share": 0.3621
+        },
+        {
+          "latencyMs": 500,
+          "share": 0.1775
+        },
+        {
+          "latencyMs": 1000,
+          "share": 0.1247
+        },
+        {
+          "latencyMs": 2000,
+          "share": 0.0743
+        },
+        {
+          "latencyMs": 5000,
+          "share": 0.012
+        },
+        {
+          "latencyMs": 15000,
+          "share": 0.0024
+        },
+        {
+          "latencyMs": 30000,
+          "share": 0.0024
+        },
+        {
+          "latencyMs": 60000,
+          "share": 0.0024
+        },
+        {
+          "latencyMs": 300000,
+          "share": 0
+        }
+      ],
+      "caption": "[p01-v3-1to5] 净边际地板 8bps 以上共 417 个窗口，寿命 p50=200ms、p90=1.4s；端到端延迟 1s 能吃到 12%，5s 只能吃到 1%。"
+    },
+    {
+      "pair": "p02-v3-1to30",
+      "feeCostBps": 31,
+      "economicThresholdBps": 33,
+      "actionableWindows": 48,
+      "latencyBudgetMs_p50": 32600,
+      "latencyBudgetMs_p90": 184780.00000000015,
+      "survival": [
+        {
+          "latencyMs": 200,
+          "share": 0.9583
+        },
+        {
+          "latencyMs": 500,
+          "share": 0.9375
+        },
+        {
+          "latencyMs": 1000,
+          "share": 0.9375
+        },
+        {
+          "latencyMs": 2000,
+          "share": 0.8958
+        },
+        {
+          "latencyMs": 5000,
+          "share": 0.8542
+        },
+        {
+          "latencyMs": 15000,
+          "share": 0.7083
+        },
+        {
+          "latencyMs": 30000,
+          "share": 0.5208
+        },
+        {
+          "latencyMs": 60000,
+          "share": 0.2083
+        },
+        {
+          "latencyMs": 300000,
+          "share": 0.0625
+        }
+      ],
+      "caption": "[p02-v3-1to30] 净边际地板 33bps 以上共 48 个窗口，寿命 p50=32.6s、p90=3.1min；端到端延迟 1s 能吃到 94%，5s 只能吃到 85%。"
+    }
+  ]
+}

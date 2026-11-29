@@ -1,0 +1,69 @@
+{"at":"2026-11-29T04:24:00.774Z","reserves":0,"debt":0.0001006,"guardBal":0,"signerBal":0.054296744,"fired":28,"action":"需要 0.0501，但签名只剩 0.0543 —— 补不了"}
+{"at":"2026-11-29T04:25:05.010Z","reserves":0,"debt":0.0001006,"guardBal":0,"signerBal":0.054296744,"fired":28,"action":"需要 0.0501，但签名只剩 0.0543 —— 补不了"}
+{"at":"2026-11-29T04:26:08.530Z","reserves":0,"debt":0.0001006,"guardBal":0,"signerBal":0.054296744,"fired":28,"action":"需要 0.0501，但签名只剩 0.0543 —— 补不了"}
+{"at":"2026-11-29T04:27:25.402Z","reserves":0,"debt":0.0001006,"guardBal":0.0413,"signerBal":0.010849134,"fired":28,"action":"充 0.0413 lREACT"}
+{"at":"2026-11-29T04:28:30.003Z","reserves":0,"debt":0.0001006,"guardBal":0.0413,"signerBal":0.010849134,"fired":28,"action":"需要 0.0301，但签名只剩 0.0108 —— 补不了"}
+{"at":"2026-11-29T04:29:34.263Z","reserves":0,"debt":0.0001006,"guardBal":0.0413,"signerBal":0.010849134,"fired":28,"action":"需要 0.0301，但签名只剩 0.0108 —— 补不了"}
+{"at":"2026-11-29T04:38:28.843Z","reserves":0,"debt":0.0001006,"guardBal":0.2114,"signerBal":9.838601524,"fired":28,"action":"充 0.1701 lREACT"}
+{"at":"2026-11-29T04:38:56.867Z","reserves":0,"debt":0.0001006,"guardBal":0.3815,"signerBal":9.666353913999998,"fired":28,"action":"充 0.1701 lREACT"}
+{"at":"2026-11-29T04:39:23.317Z","reserves":0,"debt":0.0001006,"guardBal":0.5516,"signerBal":9.494106304,"fired":28,"action":"充 0.1701 lREACT"}
+{"at":"2026-11-29T04:40:02.915Z","reserves":0.0998994,"debt":0,"guardBal":0.4516,"signerBal":9.412327916,"fired":28,"action":"depositTo 0.0701"}
+{"at":"2026-11-29T04:40:31.409Z","reserves":0.1699994,"debt":0,"guardBal":0.4516,"signerBal":9.412327916,"fired":28,"action":"无需动作"}
+{"at":"2026-11-29T04:41:01.179Z","reserves":0.1699994,"debt":0,"guardBal":0.4516,"signerBal":9.412327916,"fired":28,"action":"无需动作"}
+{"at":"2026-11-29T04:41:38.137Z","reserves":0.1699994,"debt":0,"guardBal":0.4516,"signerBal":9.412327916,"fired":28,"action":"无需动作"}
+{"at":"2026-11-29T04:44:43.139Z","reserves":0.1529495,"debt":0,"guardBal":0.4516,"signerBal":9.412327916,"fired":28,"action":"无需动作"}
+{"at":"2026-11-29T04:47:55.015Z","reserves":0.1243287,"debt":0,"guardBal":0.4516,"signerBal":9.359169268,"fired":28,"action":"depositTo 0.0457"}
+{"at":"2026-11-29T04:51:09.147Z","reserves":0.1700011,"debt":0,"guardBal":0.4516,"signerBal":9.32311062,"fired":28,"action":"depositTo 0.0286"}
+{"at":"2026-11-29T04:54:13.451Z","reserves":0.1556839,"debt":0,"guardBal":0.4516,"signerBal":9.320368146,"fired":28,"action":"无需动作"}
+{"at":"2026-11-29T04:57:17.345Z","reserves":0.1556839,"debt":0,"guardBal":0.4516,"signerBal":9.320368146,"fired":28,"action":"无需动作"}
+{"at":"2026-11-29T05:00:28.989Z","reserves":0.1699667,"debt":0,"guardBal":0.4516,"signerBal":9.281567024,"fired":28,"action":"depositTo 0.0286"}
+{"at":"2026-11-29T05:03:32.531Z","reserves":0.1699667,"debt":0,"guardBal":0.4516,"signerBal":9.281567024,"fired":28,"action":"无需动作"}
+{"at":"2026-11-29T05:06:38.569Z","reserves":0.1699667,"debt":0,"guardBal":0.4516,"signerBal":9.281567024,"fired":28,"action":"无需动作"}
+{"at":"2026-11-29T05:09:50.951Z","reserves":0.1700391,"debt":0,"guardBal":0.4516,"signerBal":9.245408376,"fired":28,"action":"depositTo 0.0287"}
+{"at":"2026-11-29T05:12:55.981Z","reserves":0.1557219,"debt":0,"guardBal":0.4516,"signerBal":9.245408376,"fired":28,"action":"无需动作"}
+{"at":"2026-11-29T05:16:04.527Z","reserves":0.1557219,"debt":0,"guardBal":0.4516,"signerBal":9.245408376,"fired":28,"action":"无需动作"}
+{"at":"2026-11-29T05:19:10.089Z","reserves":0.1557219,"debt":0,"guardBal":0.4516,"signerBal":9.245408376,"fired":28,"action":"无需动作"}
+{"at":"2026-11-29T05:22:17.845Z","reserves":0.1557219,"debt":0,"guardBal":0.4516,"signerBal":9.245408376,"fired":28,"action":"无需动作"}
+{"at":"2026-11-29T05:25:28.903Z","reserves":0.1700047,"debt":0,"guardBal":0.4516,"signerBal":9.209349728,"fired":28,"action":"depositTo 0.0286"}
+{"at":"2026-11-29T05:28:32.919Z","reserves":0.1556875,"debt":0,"guardBal":0.4516,"signerBal":9.209349728,"fired":28,"action":"无需动作"}
+{"at":"2026-11-29T05:31:43.646Z","reserves":0.1699703,"debt":0,"guardBal":0.4516,"signerBal":9.17329108,"fired":28,"action":"depositTo 0.0286"}
+{"at":"2026-11-29T05:34:49.661Z","reserves":0.1556599,"debt":0,"guardBal":0.4516,"signerBal":9.17329108,"fired":28,"action":"无需动作"}
+{"at":"2026-11-29T05:38:01.917Z","reserves":0.1556599,"debt":0,"guardBal":0.4516,"signerBal":9.17329108,"fired":28,"action":"无需动作"}
+{"at":"2026-11-29T05:41:07.119Z","reserves":0.1556599,"debt":0,"guardBal":0.4516,"signerBal":9.17329108,"fired":28,"action":"无需动作"}
+{"at":"2026-11-29T05:44:12.520Z","reserves":0.1556599,"debt":0,"guardBal":0.4516,"signerBal":9.17329108,"fired":28,"action":"无需动作"}
+{"at":"2026-11-29T05:47:19.416Z","reserves":0,"debt":0,"guardBal":0,"signerBal":0,"action":"出错: Nonce provided for the transaction is lower than the current nonce of the accoun"}
+{"at":"2026-11-29T05:50:29.023Z","reserves":0.1700427,"debt":0,"guardBal":0.4516,"signerBal":9.133212674,"fired":28,"action":"depositTo 0.0287"}
+{"at":"2026-11-29T05:53:33.884Z","reserves":0.1700427,"debt":0,"guardBal":0.4516,"signerBal":9.133212674,"fired":28,"action":"无需动作"}
+{"at":"2026-11-29T05:56:39.672Z","reserves":0.1700427,"debt":0,"guardBal":0.4516,"signerBal":9.133212674,"fired":28,"action":"无需动作"}
+{"at":"2026-11-29T05:59:45.506Z","reserves":0.1700427,"debt":0,"guardBal":0.4516,"signerBal":9.133212674,"fired":28,"action":"无需动作"}
+{"at":"2026-11-29T06:02:55.183Z","reserves":0.1700047,"debt":0,"guardBal":0.4516,"signerBal":9.082854026,"fired":28,"action":"depositTo 0.0429"}
+{"at":"2026-11-29T06:06:07.260Z","reserves":0.1700047,"debt":0,"guardBal":0.4516,"signerBal":9.082854026,"fired":28,"action":"无需动作"}
+{"at":"2026-11-29T06:09:13.690Z","reserves":0.1556943,"debt":0,"guardBal":0.4516,"signerBal":9.082854026,"fired":28,"action":"无需动作"}
+{"at":"2026-11-29T06:12:18.829Z","reserves":0.1556943,"debt":0,"guardBal":0.4516,"signerBal":9.082854026,"fired":28,"action":"无需动作"}
+{"at":"2026-11-29T06:15:27.968Z","reserves":0.1699667,"debt":0,"guardBal":0.4516,"signerBal":9.032495378,"fired":28,"action":"depositTo 0.0429"}
+{"at":"2026-11-29T06:18:35.950Z","reserves":0.1699667,"debt":0,"guardBal":0.4516,"signerBal":9.032495378,"fired":28,"action":"无需动作"}
+{"at":"2026-11-29T06:21:42.081Z","reserves":0,"debt":0,"guardBal":0,"signerBal":0,"action":"出错: Nonce provided for the transaction is lower than the current nonce of the accoun"}
+{"at":"2026-11-29T06:24:53.977Z","reserves":0.1700391,"debt":0,"guardBal":0.4516,"signerBal":8.992416972,"fired":28,"action":"depositTo 0.0287"}
+{"at":"2026-11-29T06:27:58.546Z","reserves":0.1557287,"debt":0,"guardBal":0.4516,"signerBal":8.992416972,"fired":28,"action":"无需动作"}
+{"at":"2026-11-29T06:31:03.309Z","reserves":0.1557287,"debt":0,"guardBal":0.4516,"signerBal":8.992416972,"fired":28,"action":"无需动作"}
+{"at":"2026-11-29T06:34:14.995Z","reserves":0.1700011,"debt":0,"guardBal":0.4516,"signerBal":8.942058324,"fired":28,"action":"depositTo 0.0429"}
+{"at":"2026-11-29T06:37:19.597Z","reserves":0.1700011,"debt":0,"guardBal":0.4516,"signerBal":8.942058324,"fired":28,"action":"无需动作"}
+{"at":"2026-11-29T06:40:25.756Z","reserves":0.1556839,"debt":0,"guardBal":0.4516,"signerBal":8.942058324,"fired":28,"action":"无需动作"}
+{"at":"2026-11-29T06:43:36.804Z","reserves":0.1699735,"debt":0,"guardBal":0.4516,"signerBal":8.905999676,"fired":28,"action":"depositTo 0.0286"}
+{"at":"2026-11-29T06:46:42.872Z","reserves":0.1699735,"debt":0,"guardBal":0.4516,"signerBal":8.905999676,"fired":28,"action":"无需动作"}
+{"at":"2026-11-29T06:49:52.108Z","reserves":0.1700391,"debt":0,"guardBal":0.4516,"signerBal":8.869841028,"fired":28,"action":"depositTo 0.0287"}
+{"at":"2026-11-29T06:52:56.175Z","reserves":0.1700391,"debt":0,"guardBal":0.4516,"signerBal":8.869841028,"fired":28,"action":"无需动作"}
+{"at":"2026-11-29T06:56:02.208Z","reserves":0.1700391,"debt":0,"guardBal":0.4516,"signerBal":8.869841028,"fired":28,"action":"无需动作"}
+{"at":"2026-11-29T06:59:09.940Z","reserves":0.1557287,"debt":0,"guardBal":0.4516,"signerBal":8.869841028,"fired":28,"action":"无需动作"}
+{"at":"2026-11-29T07:02:15.003Z","reserves":0.1557287,"debt":0,"guardBal":0.4516,"signerBal":8.869841028,"fired":28,"action":"无需动作"}
+{"at":"2026-11-29T07:05:24.755Z","reserves":0.1700011,"debt":0,"guardBal":0.4516,"signerBal":8.81948238,"fired":28,"action":"depositTo 0.0429"}
+{"at":"2026-11-29T07:08:29.104Z","reserves":0.1700011,"debt":0,"guardBal":0.4516,"signerBal":8.81948238,"fired":28,"action":"无需动作"}
+{"at":"2026-11-29T07:11:34.240Z","reserves":0.1700011,"debt":0,"guardBal":0.4516,"signerBal":8.81948238,"fired":28,"action":"无需动作"}
+{"at":"2026-11-29T07:14:44.182Z","reserves":0.1699735,"debt":0,"guardBal":0.4516,"signerBal":8.783423732,"fired":28,"action":"depositTo 0.0286"}
+{"at":"2026-11-29T07:17:49.416Z","reserves":0.1699735,"debt":0,"guardBal":0.4516,"signerBal":8.783423732,"fired":28,"action":"无需动作"}
+{"at":"2026-11-29T07:20:54.695Z","reserves":0.1699735,"debt":0,"guardBal":0.4516,"signerBal":8.783423732,"fired":28,"action":"无需动作"}
+{"at":"2026-11-29T07:23:58.860Z","reserves":0.1699735,"debt":0,"guardBal":0.4516,"signerBal":8.783423732,"fired":28,"action":"无需动作"}
+{"at":"2026-11-29T07:27:05.503Z","reserves":0.1556631,"debt":0,"guardBal":0.4516,"signerBal":8.783423732,"fired":28,"action":"无需动作"}
+{"at":"2026-11-29T07:30:16.915Z","reserves":0.1699565,"debt":0,"guardBal":0.4516,"signerBal":8.698465084,"fired":29,"action":"depositTo 0.0775"}
+{"at":"2026-11-29T07:33:21.503Z","reserves":0.1699565,"debt":0,"guardBal":0.4516,"signerBal":8.698465084,"fired":29,"action":"无需动作"}
+{"at":"2026-11-29T07:36:27.669Z","reserves":0.1699565,"debt":0,"guardBal":0.4516,"signerBal":8.698465084,"fired":29,"action":"无需动作"}

@@ -1,0 +1,159 @@
+{
+  "contractName": "ISystemContract",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "contract_",
+          "type": "address"
+        }
+      ],
+      "name": "debt",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "debt_",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "enum ISystemContract.CallbackVersion",
+          "name": "version_",
+          "type": "uint8"
+        },
+        {
+          "internalType": "bytes",
+          "name": "config_",
+          "type": "bytes"
+        }
+      ],
+      "name": "requestCallback",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "components": [
+            {
+              "internalType": "uint256",
+              "name": "chainId",
+              "type": "uint256"
+            },
+            {
+              "internalType": "address",
+              "name": "recipient",
+              "type": "address"
+            },
+            {
+              "internalType": "uint64",
+              "name": "gasLimit",
+              "type": "uint64"
+            },
+            {
+              "internalType": "bytes",
+              "name": "payload",
+              "type": "bytes"
+            }
+          ],
+          "internalType": "struct ISystemContract.CallbackConfiguration_V_1_0",
+          "name": "config_",
+          "type": "tuple"
+        }
+      ],
+      "name": "requestCallbackV_1_0",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "chainId_",
+          "type": "uint256"
+        },
+        {
+          "internalType": "address",
+          "name": "contract_",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "topic0_",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "topic1_",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "topic2_",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "topic3_",
+          "type": "uint256"
+        }
+      ],
+      "name": "subscribe",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "chainId_",
+          "type": "uint256"
+        },
+        {
+          "internalType": "address",
+          "name": "contract_",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "topic0_",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "topic1_",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "topic2_",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "topic3_",
+          "type": "uint256"
+        }
+      ],
+      "name": "unsubscribe",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "stateMutability": "payable",
+      "type": "receive"
+    }
+  ],
+  "bytecode": "0x",
+  "deployed": "0x"
+}

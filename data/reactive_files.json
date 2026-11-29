@@ -1,0 +1,76 @@
+{
+	"type": "gh",
+	"name": "Reactive-Network/reactive-lib-omni",
+	"version": "master",
+	"default": null,
+	"files": [
+		{
+			"name": "/.gitignore",
+			"hash": "BSVCwuL3tASmBwBwWLNpX3LXH+oZMlliOf2OZfjSiCg=",
+			"size": 156
+		},
+		{
+			"name": "/.gitmodules",
+			"hash": "Fy4NHXnlV+kD8th4Bayt6R0RhrB/VP+ZkhANKW4sMRc=",
+			"size": 97
+		},
+		{
+			"name": "/foundry.lock",
+			"hash": "KeNRgTAkFkZtPTpWtxSTwoVU9Br2Wekgeh8rqHaaLUY=",
+			"size": 128
+		},
+		{
+			"name": "/foundry.toml",
+			"hash": "p63x4xaLc6kQWgtwcxrZLTrKx2ubFlQwkzTC27wSYxc=",
+			"size": 170
+		},
+		{
+			"name": "/README.md",
+			"hash": "47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=",
+			"size": 0
+		},
+		{
+			"name": "/src/base/AbstractCallback.sol",
+			"hash": "+BZrudsgmkrN90FORL4xDwNcNyoBk7Fx45zm1ONOtlg=",
+			"size": 1785
+		},
+		{
+			"name": "/src/base/AbstractPayer.sol",
+			"hash": "lcxL1BOrvdj/qeTV550GVzjt12w6ZNkecYy3T6zB/Pg=",
+			"size": 2852
+		},
+		{
+			"name": "/src/base/AbstractReactive.sol",
+			"hash": "eVnCTSQhKjvywoy4HRfA9uSv17aGr8plFFj0VMPVlVs=",
+			"size": 1001
+		},
+		{
+			"name": "/src/interfaces/IPayable.sol",
+			"hash": "olLegONhBrMoJjmwMyqzsrPsnFmIwcUBQ/yq4jJDrws=",
+			"size": 644
+		},
+		{
+			"name": "/src/interfaces/IPayer.sol",
+			"hash": "8s7Na5COYwnQ4FZZgTiA8bOfd2rSQFRC2k8j5Be7WAM=",
+			"size": 615
+		},
+		{
+			"name": "/src/interfaces/IReactive.sol",
+			"hash": "vjk9/wpFzzVzuqZURYY+/rvsb1c4bbv9ey9u7NWx97c=",
+			"size": 1863
+		},
+		{
+			"name": "/src/interfaces/ISubscriptionService.sol",
+			"hash": "N91m30A1k3F5DDrpSlV4dHza9h2amoo8uy4Qxavy4dI=",
+			"size": 1826
+		},
+		{
+			"name": "/src/interfaces/ISystemContract.sol",
+			"hash": "0iVhC0kSNURDNmJsZcKriynzVtnlYu37576sZuBvAVw=",
+			"size": 1323
+		}
+	],
+	"links": {
+		"stats": "https://data.jsdelivr.com/v1/stats/packages/gh/Reactive-Network/reactive-lib-omni@master"
+	}
+}

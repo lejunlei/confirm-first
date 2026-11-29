@@ -1,0 +1,109 @@
+{
+  "at": "2026-11-28T08:05:47.332Z",
+  "guard": "0x3118dbe9b3511f8eb0bd3d790c9cfa2e01346fdd",
+  "recorder": "0xb98980301b3f29e335c4e6fd3299afcf271b38eb",
+  "chain": {
+    "origin": "Base Sepolia (84532, 200ms blocks)",
+    "reactive": "Lasna (5318007)"
+  },
+  "params": {
+    "confirmBlocks": 2,
+    "confirmSeconds": 0.4
+  },
+  "naiveShots": 8,
+  "totals": {
+    "candidates": 5,
+    "expired": 2,
+    "fired": 3
+  },
+  "rows": [
+    {
+      "kind": "wick",
+      "i": 1,
+      "blocks": [
+        64655686,
+        64655700
+      ],
+      "gapHigh": 400,
+      "gapLow": 5,
+      "before": {
+        "candidates": 15,
+        "expired": 7,
+        "fired": 8
+      },
+      "after": {
+        "candidates": 16,
+        "expired": 8,
+        "fired": 8
+      },
+      "txs": [
+        "0x6d68d61366908d6eaffa0150ad3a630d406027a6290c671d7ffdd57586c24ece",
+        "0x1d0e3a809aefa1d29e3a69329dafe9608cf84214154cbb7b0e47f35e236f97c2"
+      ]
+    },
+    {
+      "kind": "wick",
+      "i": 2,
+      "blocks": [
+        64655843,
+        64655857
+      ],
+      "gapHigh": 400,
+      "gapLow": 5,
+      "before": {
+        "candidates": 16,
+        "expired": 8,
+        "fired": 8
+      },
+      "after": {
+        "candidates": 17,
+        "expired": 9,
+        "fired": 8
+      },
+      "txs": [
+        "0x516c925a2671e77eaff0c42097ca4c0be23b884b8554823f67b08732b8f231a1",
+        "0x75f51249d448a8c6c7eb764b436659fd020ea6a648536f0aa1a8b7980dfedf62"
+      ]
+    },
+    {
+      "kind": "real",
+      "i": 1,
+      "blocks": [
+        64655988,
+        64656002,
+        64656018
+      ],
+      "gapHigh": 440,
+      "before": {
+        "candidates": 17,
+        "expired": 9,
+        "fired": 8
+      },
+      "after": {
+        "candidates": 19,
+        "expired": 9,
+        "fired": 9
+      }
+    },
+    {
+      "kind": "real",
+      "i": 2,
+      "blocks": [
+        64656153,
+        64656167,
+        64656181
+      ],
+      "gapHigh": 440,
+      "before": {
+        "candidates": 19,
+        "expired": 9,
+        "fired": 9
+      },
+      "after": {
+        "candidates": 20,
+        "expired": 9,
+        "fired": 11
+      }
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><title>Confirm First · live</title>
+<style>
+ body{font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;background:#0b0d12;color:#e6e8ee;margin:0;padding:36px}
+ h1{font-size:24px;margin:0 0 6px} .sub{color:#8b93a7;font-size:13px;margin-bottom:26px}
+ .cards{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:26px}
+ .card{background:#141821;border:1px solid #212736;border-radius:12px;padding:16px 20px;min-width:150px}
+ .card .k{color:#8b93a7;font-size:11px;letter-spacing:.05em} .card .v{font-size:28px;font-weight:600;margin-top:6px}
+ .card.ok .v{color:#5ee2a0} .card.no .v{color:#ff8f6b}
+ h2{font-size:15px;margin:26px 0 8px;color:#c7cede}
+ table{width:100%;border-collapse:collapse;font-size:13px} th,td{padding:8px 10px;border-bottom:1px solid #1b2130;text-align:left}
+ th{color:#8b93a7;font-weight:500} td.mono{font-family:Consolas,monospace;color:#9aa4bb} td.ok{color:#5ee2a0} td.no{color:#ff9a6a}
+ .flow{display:flex;gap:10px;align-items:stretch;margin-top:10px;flex-wrap:wrap}
+ .step{flex:1;min-width:200px;background:#141821;border:1px solid #212736;border-radius:10px;padding:14px}
+ .step b{display:block;color:#4f8cff;margin-bottom:6px;font-size:12px}
+ .step span{font-size:12px;color:#9aa4bb;line-height:1.6}
+ .note{color:#8b93a7;font-size:12px;margin-top:14px;line-height:1.7}
+ a{color:#4f8cff}
+</style></head><body>
+<h1>Confirm First · 实时账本</h1>
+<div class="sub">Base Sepolia（200ms 块）· 护栏 <span class="mono">0x3118dbe9…</span> · 地板 50bps · 确认 2 块 ≈ 0.4 秒</div>
+
+<div class="cards">
+  <div class="card"><div class="k">发现的信号</div><div class="v">20</div></div>
+  <div class="card no"><div class="k">挡掉的假信号（穿针）</div><div class="v">9</div></div>
+  <div class="card ok"><div class="k">真正执行的</div><div class="v">11</div></div>
+  <div class="card"><div class="k">目标链回调样本</div><div class="v">12</div></div>
+  <div class="card ok"><div class="k">最近环路延迟</div><div class="v">2s</div></div>
+</div>
+
+<h2>它是怎么判断的</h2>
+<div class="flow">
+  <div class="step"><b>① 条件出现</b><span>缺口 ≥ 50bps，只开「候选」，不执行任何动作。</span></div>
+  <div class="step"><b>② 必须撑住</b><span>下一个源事件仍在条件内才继续等；掉回地板以下 → 判定穿针，作废。</span></div>
+  <div class="step"><b>③ 撑满 2 个块</b><span>≈ 0.4 秒，才发一次回调执行。</span></div>
+</div>
+
+<h2>最近一轮对照（同一批操作，两种策略）</h2>
+<table><tr><th>类型</th><th>源区块</th><th>缺口</th><th>候选</th><th>作废</th><th>开火</th></tr><tr>
+    <td>穿针 #1</td>
+    <td class="mono">64655686 → 64655700</td>
+    <td>4.00% → 0.05%</td>
+    <td>+1</td>
+    <td class="no">+1</td>
+    <td class="">—</td>
+  </tr><tr>
+    <td>穿针 #2</td>
+    <td class="mono">64655843 → 64655857</td>
+    <td>4.00% → 0.05%</td>
+    <td>+1</td>
+    <td class="no">+1</td>
+    <td class="">—</td>
+  </tr><tr>
+    <td>真跌 #1</td>
+    <td class="mono">64655988 → 64656002 → 64656018</td>
+    <td>4.40%</td>
+    <td>+2</td>
+    <td class="">—</td>
+    <td class="ok">+1</td>
+  </tr><tr>
+    <td>真跌 #2</td>
+    <td class="mono">64656153 → 64656167 → 64656181</td>
+    <td>4.40%</td>
+    <td>+1</td>
+    <td class="">—</td>
+    <td class="ok">+2</td>
+  </tr></table>
+<div class="note">
+  naive（看到就开枪）在同样这批操作里会开 8 次；护栏实际开 3 次，挡掉 2 次穿针。
+</div>
+
+<h2>合约</h2>
+<div class="note">
+  护栏（Reactive Lasna）：<span class="mono">0x3118dbe9b3511f8eb0bd3d790c9cfa2e01346fdd</span><br>
+  记录（Base Sepolia）：<span class="mono">0xb98980301b3f29e335c4e6fd3299afcf271b38eb</span><br>
+  两个受控池（用于制造可复现的穿针/真跌）：<span class="mono">0x822ead07…</span> / <span class="mono">0x9bd9be8b…</span><br>
+  最近回调 tx：<a href="https://sepolia.basescan.org/tx/0x0c8fb6b02d7fe4d05abb484ae093120d35f1b8fb26de463ddd0aeb72cbd64ecc" target="_blank">0x0c8fb6b02d7fe4d0…</a>
+</div>
+<div class="note">口径：本页数字全部从链上实时读取；穿针与真跌由脚本 <span class="mono">scripts/92-demo.mjs</span> 制造，可复现。这演示的是机制，不是市场收益。</div>
+</body></html>
