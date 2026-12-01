@@ -19,9 +19,11 @@ const get = async (p) => {
 
 const state = await get('/api/state?guard=buy');
 const hist = await get('/api/history?hours=4');
+let strat = null;
+try { strat = await get('/api/strategy?guard=buy'); } catch { strat = null; }
 const base = readFileSync(path.join(ROOT, 'web', 'dashboard.html'), 'utf8');
 
-const inject = `<script>window.__STATE__=${JSON.stringify(state)};window.__HIST__=${JSON.stringify(hist)};</script>`;
+const inject = `<script>window.__STATE__=${JSON.stringify(state)};window.__HIST__=${JSON.stringify(hist)};window.__STRATEGY__=${JSON.stringify(strat)};</script>`;
 const click = `<script>
   (function(){
     var i = ${MODE === 'candle' ? 1 : 0};

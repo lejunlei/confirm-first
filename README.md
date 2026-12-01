@@ -4,6 +4,35 @@
 
 一个 Reactive Contract 护栏 + 一个执行金库：条件出现时**只开候选、不执行**；只有条件撑满 `confirmBlocks` 个源块才真正动手——动手方式不是单向押注，而是**在便宜的池子买入、在贵的池子卖出，一次交易内完成往返**，赚的是两池收敛的确定性差价。撑不住的判为假信号，作废，一分钱不花。所有计数与盈亏都在链上，可审计。
 
+---
+
+## Submission · Track 2 "Set It and Forget It"
+
+**Demo video (2:16)**: attached to the DoraHacks submission. Its script, timeline and the exact on-screen numbers are documented in [`demo/video-handoff-final.md`](demo/video-handoff-final.md) so the video can be checked against this repo. The video file itself is not committed here; the repo stays clone-able.
+
+**Live contracts**
+
+| Role | Chain | Address |
+|---|---|---|
+| Guard (Reactive Contract) | Reactive Lasna 5318007 | `0x81b65db6ae4454739edcdd97b3dae345388ab009` |
+| Executor: atomic rebalance | Ethereum Sepolia | `0xdd22f747ba50dc9cc0e2a4793b17d5c5ad351578` |
+| Executor: profit sweep | Ethereum Sepolia | `0x48dae23e6c299f9bd0ce3fc333088c363d678f31` |
+| Executor: circuit breaker | Ethereum Sepolia | `0x895eb804b8255386011cc45055117afc1bef37f5` |
+| Demo target (pausable) | Ethereum Sepolia | `0xbb7a8eec62154b7395c16473988ff17a80cfa129` |
+
+**Source event → Reactive → callback (one full loop, 1 block of latency)**
+
+1. Source swap on Sepolia, block 12,236,672 — [`0x5cc55a5c…`](https://sepolia.etherscan.io/tx/0x5cc55a5c42025dd5ba1aeb91467c4b8ca653425efad9fbcafa057c9a619305c7)
+2. Reactive transaction on Lasna, block 9,534,310 — [`0x5687bf86…`](https://lasna.reactscan.net/tx/0x5687bf862fb22f0f60b3772fcac59c98ab23519ea3617bc72aefc79b7502ceba)
+3. Callback on Sepolia, block 12,236,673 (gas 859,318, target = circuit breaker) — [`0x90faafe0…`](https://sepolia.etherscan.io/tx/0x90faafe0854ab02dcca245d14d9f5b37dbfd672e137954b6c76de96f9f68ada8)
+
+Strategy switch, one transaction, guard unchanged: [`0x00b02cdd…`](https://lasna.reactscan.net/tx/0x00b02cdddcfc2eeb3c419e9e730fa8eb352842f26d3519c7895558fb5a605a87) · [`0x7e0ae886…`](https://lasna.reactscan.net/tx/0x7e0ae886b3081f59da28670b0a2c3a9683bdcc596668a792085446720b364ffe)
+
+Machine-readable copy: [`demo/evidence.json`](demo/evidence.json). Video script and shot list: [`demo/video-handoff-final.md`](demo/video-handoff-final.md).
+
+**Two limits, stated up front.** It needs fast chains — two blocks is 0.4 s on Base and 24 s on a 12-second chain, so on a slow chain the wait costs more than the signal is worth. And it only sees whether a gap survived N blocks; it does not check liquidity and has no direction awareness.
+
+
 **Track 2 · Set It and Forget It**（Reactive Omni Buildathon）
 
 ---

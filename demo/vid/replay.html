@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  :root{
+    --ink:#0E1726; --body:#2F3B4D; --mute:#5F6B7C; --hair:#DCE3ED;
+    --blue:#2563EB; --teal:#0F766E; --amber:#A15C09; --red:#B3391B;
+  }
+  html,body{margin:0;padding:0;overflow:hidden;background:#fff}
+  .stage{width:1920px;height:1080px;box-sizing:border-box;padding:72px 96px;font-family:"Segoe UI",system-ui,sans-serif;color:var(--body)}
+  .kicker{font-family:Consolas,monospace;font-size:26px;letter-spacing:3px;color:var(--blue)}
+  h1{font-family:Georgia,serif;font-size:64px;line-height:1.05;color:var(--ink);margin:26px 0 10px;font-weight:400}
+  .sub{font-size:30px;color:var(--body);margin-bottom:44px}
+  .row{display:grid;grid-template-columns:190px 80px 220px 1fr 330px;align-items:center;
+       border-top:1px solid var(--hair);padding:26px 0;font-size:30px}
+  .row:last-of-type{border-bottom:1px solid var(--hair)}
+  .mono{font-family:Consolas,monospace}
+  .gap{font-family:Consolas,monospace;font-size:38px;color:var(--ink)}
+  .bars{display:flex;gap:10px}
+  .bar{width:22px;height:44px;background:var(--hair);border-radius:2px}
+  .bar.on{background:var(--teal)}
+  .bar.dead{background:var(--red)}
+  .verdict{font-family:Consolas,monospace;font-size:28px;text-align:right;letter-spacing:1px;white-space:nowrap}
+  .fired{color:var(--teal)} .expired{color:var(--red)}
+  .block{font-family:Consolas,monospace;font-size:26px;color:var(--mute)}
+  .hidden{visibility:hidden}
+  .foot{position:absolute;left:96px;bottom:64px;font-family:Consolas,monospace;font-size:22px;color:var(--mute)}
+  .rule{position:absolute;left:96px;right:96px;bottom:104px;height:1px;background:var(--hair)}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="kicker">confirm first &nbsp;·&nbsp; 03 &nbsp;the mechanism</div>
+  <h1>One candidate, watched to the end.</h1>
+  <div class="sub">Same guard, same rule. Only the one that holds gets to act.</div>
+
+  <div class="row" id="r1">
+    <div class="mono block">candidate 01</div>
+    <div class="block">gap</div>
+    <div class="gap">218 bps</div>
+    <div class="bars">
+      <div class="bar dead"></div><div class="bar"></div><div class="bar"></div>
+    </div>
+    <div class="verdict expired">EXPIRED · 0 blocks</div>
+  </div>
+
+  <div class="row hidden" id="r2">
+    <div class="mono block">candidate 02</div>
+    <div class="block">gap</div>
+    <div class="gap">1,926 bps</div>
+    <div class="bars">
+      <div class="bar on"></div><div class="bar on"></div><div class="bar"></div>
+    </div>
+    <div class="verdict fired">FIRED · age 2</div>
+  </div>
+
+  <div class="row hidden" id="r3">
+    <div class="mono block">candidate 03</div>
+    <div class="block">gap</div>
+    <div class="gap">9 bps</div>
+    <div class="bars">
+      <div class="bar on"></div><div class="bar on"></div><div class="bar on"></div>
+    </div>
+    <div class="verdict fired">FIRED · age 24</div>
+  </div>
+
+  <div class="rule"></div>
+  <div class="foot" id="foot">Lasna blocks 9531396 → 9534310 &nbsp;·&nbsp; source blocks 12236422 → 12236672 &nbsp;·&nbsp; console is a Sepolia demo</div>
+</div>
+
+<script>
+  // 纯函数：?n=1|2|3 决定显示几行（同一 URL 永远同一张图）
+  const n = Number(new URLSearchParams(location.search).get('n') || 1);
+  for (let i = 2; i <= 3; i++) {
+    if (i <= n) document.getElementById('r' + i).classList.remove('hidden');
+  }
+</script>
+</body>
+</html>

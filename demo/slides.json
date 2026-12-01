@@ -1,0 +1,98 @@
+[
+  {
+    "kicker": "01  three in the morning",
+    "headline": "3:00 AM. Your bot fires at a gap that is already gone.",
+    "sub": "It sees a gap between two pools, it fires, and by the time the transaction lands the gap has closed. You paid gas to chase something that no longer exists.",
+    "number": "",
+    "numberLabel": "",
+    "vo": "Three a.m. Your bot sees a gap between two pools. It fires. By the time the transaction lands, the gap has closed, and you paid gas to chase something that no longer exists."
+  },
+  {
+    "kicker": "02  the method",
+    "headline": "We stopped guessing and started counting.",
+    "sub": "How long does one of these gaps actually live? Nobody could tell us.",
+    "number": "",
+    "numberLabel": "",
+    "vo": "Every automation fails this way. So we stopped guessing and started counting. How long does one of these gaps actually live?"
+  },
+  {
+    "kicker": "03  the answer",
+    "headline": "Ninety-six percent died inside one block.",
+    "sub": "74.5 hours of Base mainnet, 297,000 events, priced after both fees and slippage.",
+    "number": "0 ms",
+    "numberLabel": "median lifetime",
+    "vo": "Seventy-four hours of Base mainnet, two hundred ninety-seven thousand events, priced after both fees and slippage. One hundred twenty-two opportunities were real at a thousand dollars. Ninety-six percent died inside one block. Twelve percent survived one, four percent survived two, and none survived three."
+  },
+  {
+    "kicker": "04  the turn",
+    "headline": "So you do not fire on the first sighting.",
+    "sub": "A condition opens a candidate and nothing executes. It has to survive. Then you act, once, atomically.",
+    "number": "",
+    "numberLabel": "",
+    "vo": "So you do not fire on the first sighting. A condition opens a candidate, and nothing executes. It has to survive. Then you act, once, atomically. The wicks are where your money goes missing."
+  },
+  {
+    "kicker": "05  the mechanism",
+    "headline": "Candidate, confirmation, one callback.",
+    "sub": "Two blocks on Base is four tenths of a second of waiting, and it removes almost everything you were chasing.",
+    "number": "2",
+    "numberLabel": "blocks of confirmation",
+    "vo": "In practice that is two blocks. Two blocks on Base is four tenths of a second, and it removes almost everything you were chasing."
+  },
+  {
+    "kicker": "06  the rule",
+    "headline": "Two numbers, read off the measurements.",
+    "sub": "A floor in basis points, a confirmation depth in blocks. Nothing else to configure.",
+    "number": "2",
+    "numberLabel": "numbers, set once",
+    "vo": "You configure two numbers: a floor in basis points, and a confirmation depth in blocks. Both read off the measurements, not guessed."
+  },
+  {
+    "kicker": "07  it runs itself",
+    "headline": "Thirty fires, nobody at the keyboard.",
+    "sub": "The subscription lives on Reactive, the guard refuels from its own balance, cooldown and bookkeeping sit on chain.",
+    "number": "30",
+    "numberLabel": "fires, unattended",
+    "vo": "Then you stop watching. The subscription lives on Reactive, the guard refuels from its own balance, and cooldown and bookkeeping sit on chain. Last night it fired thirty times while nobody was at the keyboard."
+  },
+  {
+    "kicker": "08  the slot",
+    "headline": "The action is a contract you can swap.",
+    "sub": "Point the guard somewhere else and the same rule drives a rebalance, a profit sweep, or a circuit breaker.",
+    "number": "1 tx",
+    "numberLabel": "to change the strategy",
+    "vo": "The action it triggers is a separate contract. Point the guard somewhere else and the same rule drives a rebalance, a profit sweep, or a circuit breaker. The switch is one transaction, and the guard does not change."
+  },
+  {
+    "kicker": "09  money, fenced",
+    "headline": "Below break-even, the whole trade reverts.",
+    "sub": "Because you are going to leave it alone. Withdrawals are capped per transaction and per window.",
+    "number": "2U / 5U",
+    "numberLabel": "per tx / per window",
+    "vo": "Because you are going to leave it alone, money is fenced at both ends. Every round is checked after it lands: below break-even, the whole trade reverts. Withdrawals are capped per transaction and per window."
+  },
+  {
+    "kicker": "10  the ledger",
+    "headline": "Nine rounds, one USDC, written by the contract.",
+    "sub": "Thirty fires, three refusals, 434,000 gas inside the callback, two switch transactions you can click.",
+    "number": "1.0433",
+    "numberLabel": "USDC, cumulative",
+    "vo": "The ledger is the product. Thirty fires, three refusals, four hundred thirty-four thousand gas inside the callback, nine rounds across two executors, one USDC of profit, and two switch transactions you can click."
+  },
+  {
+    "kicker": "11  what it can't do",
+    "headline": "Where it still needs you.",
+    "sub": "Fast chains only. It misses moves that last one block, and it has no sense of direction.",
+    "number": "24 s",
+    "numberLabel": "on a twelve-second chain",
+    "vo": "And the honest part. Confirmation only works on fast chains: two blocks is four tenths of a second on Base and twenty-four seconds on a twelve-second chain. It misses moves that last one block, and it has no sense of direction."
+  },
+  {
+    "kicker": "12  close",
+    "headline": "Set two numbers, point it at an action, and stop supervising.",
+    "sub": "github.com/lejunlei/confirm-first",
+    "number": "",
+    "numberLabel": "",
+    "vo": "Set two numbers, point it at an action, and stop supervising."
+  }
+]

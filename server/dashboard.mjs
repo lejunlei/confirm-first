@@ -23,6 +23,8 @@ const sepChain = defineChain({ id: 11155111, name: 'Sepolia', nativeCurrency: { 
 const sepPub = createPublicClient({ chain: sepChain, transport: vhttp('https://ethereum-sepolia.publicnode.com', { timeout: 30000 }) });
 const VAULT = STATE['sepolia:RebalanceVault'];
 const vaultAbi = JSON.parse(readFileSync(path.join(ROOT, 'build', 'RebalanceVault.json'), 'utf8')).abi;
+const buyAbi = JSON.parse(readFileSync(path.join(ROOT, 'build', 'AutoBuyVault.json'), 'utf8')).abi;
+const sepWal = createWalletClient({ chain: sepChain, account, transport: vhttp('https://ethereum-sepolia.publicnode.com', { timeout: 30000 }) });
 
 async function vaultState() {
   if (!VAULT) return null;
@@ -66,12 +68,52 @@ async function vaultState() {
 }
 const SYSTEM = '0x8888888888888888888888888888888888888888';
 
+// ── Reactive MCP：护栏没有 active getter，订阅状态只能向平台查 ──
+const MCP = 'https://mcp.rnk.dev/mcp';
+let mcpSid = null;
+async function mcpRpc(body) {
+  const r = await fetch(MCP, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream', ...(mcpSid ? { 'mcp-session-id': mcpSid } : {}) },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(20000),
+  });
+  mcpSid = r.headers.get('mcp-session-id') ?? mcpSid;
+  const text = await r.text();
+  const payloads = text.split(/\r?\n/).filter((l) => l.startsWith('data:')).map((l) => l.slice(5).trim()).filter(Boolean);
+  const raw = payloads.length ? payloads[payloads.length - 1] : text;
+  try { return JSON.parse(raw); } catch { return null; }
+}
+async function mcpTool(name, args) {
+  if (!mcpSid) {
+    await mcpRpc({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2024-11-05', capabilities: {}, clientInfo: { name: 'confirm-first-console', version: '1' } } });
+  }
+  const r = await mcpRpc({ jsonrpc: '2.0', id: 9, method: 'tools/call', params: { name, arguments: args } });
+  return r?.result?.content?.[0]?.text ?? '';
+}
+
+const lifeCache = new Map();
+async function lifecycle(addr) {
+  const hit = lifeCache.get(addr);
+  if (hit && Date.now() - hit.at < 120_000) return hit.data;
+  try {
+    const txt = await mcpTool('list_subscriptions', { rc: addr });
+    const active = /(\d+)\s+active subscription/i.exec(txt);
+    const ok = /OK_SUBSCRIBED/.test(txt);
+    const data = { subscribed: ok, active: active ? Number(active[1]) : 0, at: Date.now() };
+    lifeCache.set(addr, { at: Date.now(), data });
+    return data;
+  } catch (e) {
+    return { subscribed: null, active: null, error: String(e.message).slice(0, 80) };
+  }
+}
+
 const GUARDS = {
-  buy: { label: '在跑的版本（接金库）', addr: STATE['lasna:WindowGuardBuy'] },
-  throttled: { label: '节流版（已停）', addr: STATE['lasna:WindowGuardThrottled'] },
-  opt: { label: '优化版（已停）', addr: STATE['lasna:WindowGuardOpt'] },
-  final: { label: '最终版（已停）', addr: STATE['lasna:WindowGuardFinal'] },
-  old: { label: '旧版（已停，钱锁死）', addr: STATE['lasna:WindowGuardV3'] },
+  buy: { label: 'live build (vault wired)', addr: STATE['lasna:WindowGuardBuy'] },
+  throttled: { label: 'throttled (stopped)', addr: STATE['lasna:WindowGuardThrottled'] },
+  opt: { label: 'optimized (stopped)', addr: STATE['lasna:WindowGuardOpt'] },
+  final: { label: 'final (stopped)', addr: STATE['lasna:WindowGuardFinal'] },
+  old: { label: 'legacy (funds locked)', addr: STATE['lasna:WindowGuardV3'] },
 };
 
 const sel = (s) => keccak256(toBytes(s)).slice(0, 10);
@@ -127,19 +169,31 @@ async function guardState(addr) {
   };
 }
 
-async function recentEvents(addr, span = 3000) {
+let evCache = { at: 0, addr: null, data: [] };
+async function recentEvents(addr, span = 14000) {
+  if (evCache.addr === addr && Date.now() - evCache.at < 60_000) return evCache.data;
   const head = Number(await pub.getBlockNumber());
   const out = [];
+  const items = [];
   for (const name of ['CandidateOpened', 'CandidateExpired', 'Fired', 'SelfFunded']) {
     const ev = gabi.find((x) => x.type === 'event' && x.name === name);
     if (!ev) continue;
-    const sig = `event ${name}(${ev.inputs.map((i) => `${i.type}${i.indexed ? ' indexed' : ''} ${i.name}`).join(',')})`;
-    try {
-      const logs = await pub.getLogs({ address: addr, event: parseAbiItem(sig), fromBlock: BigInt(head - span), toBlock: BigInt(head) });
-      for (const l of logs.slice(-8)) out.push({ kind: name, block: Number(l.blockNumber), tx: l.transactionHash, args: JSON.parse(JSON.stringify(l.args, (k, v) => (typeof v === 'bigint' ? v.toString() : v))) });
-    } catch {}
+    items.push({ name, item: parseAbiItem(`event ${name}(${ev.inputs.map((i) => `${i.type}${i.indexed ? ' indexed' : ''} ${i.name}`).join(',')})`) });
   }
-  return out.sort((x, y) => y.block - x.block).slice(0, 14);
+  const CHUNK = 2000;
+  for (let from = head - span; from <= head; from += CHUNK) {
+    try {
+      const logs = await pub.getLogs({ address: addr, events: items.map((i) => i.item), fromBlock: BigInt(from), toBlock: BigInt(Math.min(from + CHUNK - 1, head)) });
+      for (const l of logs) {
+        const name = items.find((i) => i.item.name === l.eventName)?.name;
+        if (!name) continue;
+        out.push({ kind: name, block: Number(l.blockNumber), tx: l.transactionHash, args: JSON.parse(JSON.stringify(l.args, (k, v) => (typeof v === 'bigint' ? v.toString() : v))) });
+      }
+    } catch { /* 分片失败就跳过 */ }
+  }
+  const data = out.sort((x, y) => y.block - x.block).slice(0, 14);
+  evCache = { at: Date.now(), addr, data };
+  return data;
 }
 
 const json = (res, code, obj) => { res.writeHead(code, { 'content-type': 'application/json; charset=utf-8' }); res.end(JSON.stringify(obj)); };
@@ -230,7 +284,14 @@ async function history(hours) {
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://127.0.0.1:${PORT}`);
 
-  if (req.method === 'GET' && url.pathname === '/') {
+  if (req.method === 'GET' && (url.pathname === '/' || url.pathname === '/landing.html')) {
+    const file = path.join(ROOT, 'web', 'landing.html');
+    if (!existsSync(file)) return json(res, 404, { error: 'missing landing.html' });
+    res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+    return res.end(readFileSync(file));
+  }
+
+  if (req.method === 'GET' && (url.pathname === '/console' || url.pathname === '/dashboard.html')) {
     const file = path.join(ROOT, 'web', 'dashboard.html');
     if (!existsSync(file)) return json(res, 404, { error: 'missing dashboard.html' });
     res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
@@ -242,12 +303,13 @@ const server = http.createServer(async (req, res) => {
       const which = url.searchParams.get('guard') ?? 'buy';
       const g = GUARDS[which];
       if (!g) return json(res, 400, { error: 'unknown guard' });
-      const [state, events, vault] = await Promise.all([guardState(g.addr), recentEvents(g.addr), vaultState()]);
+      const [state, events, vault, life] = await Promise.all([guardState(g.addr), recentEvents(g.addr), vaultState(), lifecycle(g.addr)]);
       const head = Number(await pub.getBlockNumber());
       return json(res, 200, {
         guard: { key: which, label: g.label, addr: g.addr },
         state, events,
         vault,
+        life,
         signer: { addr: account.address, balance: +(Number(await pub.getBalance({ address: account.address })) / 1e18).toFixed(4) },
         lasnaBlock: head,
         at: new Date().toISOString(),
@@ -281,6 +343,110 @@ const server = http.createServer(async (req, res) => {
         return json(res, 400, { error: 'unknown action' });
       }
       const rc = await pub.waitForTransactionReceipt({ hash });
+      return json(res, 200, { ok: rc.status === 'success', hash, block: Number(rc.blockNumber) });
+    } catch (e) { return json(res, 500, { error: (e.shortMessage ?? e.message ?? String(e)).slice(0, 300) }); }
+  }
+
+  // ── 策略插槽：护栏的 recorder 就是可替换的执行器 ──
+  if (req.method === 'GET' && url.pathname === '/api/strategy') {
+    try {
+      const which = url.searchParams.get('guard') ?? 'buy';
+      const g = GUARDS[which];
+      if (!g) return json(res, 400, { error: 'unknown guard' });
+      const current = (await pub.readContract({ address: g.addr, abi: gabi, functionName: 'recorder' })).toLowerCase();
+      const options = [];
+      const REG = [
+        ['sepolia:RebalanceVault', 'rebalance', 'Atomic rebalance', 'One round trip: buy the cheap pool, sell the dear one.'],
+        ['sepolia:ProfitSweeper', 'sweep', 'Profit sweep', 'Moves anything above a watermark to the treasury once a signal is confirmed.'],
+        ['sepolia:PauseSwitch', 'pause', 'Circuit breaker', 'Trips a downstream pause switch once, then disarms itself.'],
+      ];
+      const ABI = {
+        rebalance: JSON.parse(readFileSync(path.join(ROOT, 'build', 'RebalanceVault.json'), 'utf8')).abi,
+        sweep: JSON.parse(readFileSync(path.join(ROOT, 'build', 'ProfitSweeper.json'), 'utf8')).abi,
+        pause: JSON.parse(readFileSync(path.join(ROOT, 'build', 'PauseSwitch.json'), 'utf8')).abi,
+      };
+      for (const [key, kind, label, summary] of REG) {
+        const addr = STATE[key];
+        if (!addr) continue;
+        const abi = ABI[kind];
+        const r = async (fn) => { try { return await sepPub.readContract({ address: addr, abi, functionName: fn }); } catch { return null; } };
+        if (kind === 'rebalance') {
+          const [tradeUsdc, minProfitBps, maxRounds, rounds, profit, usdc, paused, autoSize] = await Promise.all([
+            r('tradeUsdc'), r('minProfitBps'), r('maxRounds'), r('rounds'), r('profitUsdc'), r('usdcBalance'), r('paused'), r('autoSize'),
+          ]);
+          options.push({
+            addr, kind, key, label, summary, active: addr.toLowerCase() === current,
+            params: { tradeUsdc: tradeUsdc == null ? null : Number(tradeUsdc), minProfitBps: minProfitBps == null ? null : Number(minProfitBps), maxRounds: maxRounds == null ? null : Number(maxRounds), autoSize: autoSize ?? null },
+            stats: { rounds: rounds == null ? null : Number(rounds), profit: profit == null ? null : +(Number(profit) / 1e6).toFixed(6), usdc: usdc == null ? null : +(Number(usdc) / 1e6).toFixed(6), paused: paused ?? null },
+          });
+        } else if (kind === 'sweep') {
+          const [watermark, minSweep, sweeps, sweptTotal, bal, paused] = await Promise.all([
+            r('watermark'), r('minSweep'), r('sweeps'), r('sweptTotal'), r('balance'), r('paused'),
+          ]);
+          options.push({
+            addr, kind, key, label, summary, active: addr.toLowerCase() === current,
+            params: { watermark: watermark == null ? null : Number(watermark), minSweep: minSweep == null ? null : Number(minSweep) },
+            stats: { rounds: sweeps == null ? null : Number(sweeps), profit: sweptTotal == null ? null : +(Number(sweptTotal) / 1e6).toFixed(6), usdc: bal == null ? null : +(Number(bal) / 1e6).toFixed(6), paused: paused ?? null },
+          });
+        } else {
+          const [armed, trips, target, paused] = await Promise.all([r('armed'), r('trips'), r('target'), r('paused')]);
+          options.push({
+            addr, kind, key, label, summary, active: addr.toLowerCase() === current,
+            params: { armed: armed ?? null, target: target ?? null },
+            stats: { rounds: trips == null ? null : Number(trips), profit: null, usdc: null, paused: paused ?? null },
+          });
+        }
+      }
+      return json(res, 200, { guard: { key: which, label: g.label, addr: g.addr }, current, options });
+    } catch (e) { return json(res, 500, { error: String(e.message ?? e) }); }
+  }
+
+  // 切换策略：把护栏的 recorder 指向另一个执行器（护栏本身不动）
+  if (req.method === 'POST' && url.pathname === '/api/strategy') {
+    let body = '';
+    for await (const chunk of req) body += chunk;
+    try {
+      const { guard, recorder } = JSON.parse(body || '{}');
+      const g = GUARDS[guard];
+      if (!g) return json(res, 400, { error: 'unknown guard' });
+      if (!/^0x[0-9a-fA-F]{40}$/.test(recorder ?? '')) return json(res, 400, { error: 'bad recorder address' });
+      const hash = await wal.writeContract({ address: g.addr, abi: gabi, functionName: 'setRecorder', args: [recorder], gasPrice: 110_000_000_000n, gas: 200_000n });
+      const rc = await pub.waitForTransactionReceipt({ hash });
+      return json(res, 200, { ok: rc.status === 'success', hash, block: Number(rc.blockNumber) });
+    } catch (e) { return json(res, 500, { error: (e.shortMessage ?? e.message ?? String(e)).slice(0, 300) }); }
+  }
+
+  // 改执行器参数（策略内部参数，护栏的判定规则不参与）
+  if (req.method === 'POST' && url.pathname === '/api/strategy/params') {
+    let body = '';
+    for await (const chunk of req) body += chunk;
+    try {
+      const { key, params } = JSON.parse(body || '{}');
+      const addr = STATE[key];
+      if (!addr) return json(res, 400, { error: 'unknown executor' });
+      const kindOf = key.includes('Rebalance') ? 'rebalance' : key.includes('Sweeper') ? 'sweep' : 'pause';
+      const abi = JSON.parse(readFileSync(path.join(ROOT, 'build', kindOf === 'rebalance' ? 'RebalanceVault' : kindOf === 'sweep' ? 'ProfitSweeper' : 'PauseSwitch', '.json').replace('.json', '.json'), 'utf8')).abi;
+      let hash;
+      if (kindOf === 'rebalance') {
+        hash = await sepWal.writeContract({
+          address: addr, abi, functionName: 'setParams',
+          args: [BigInt(params.tradeUsdc), BigInt(params.minProfitBps), BigInt(params.maxRounds), BigInt(params.cooldownBlocks ?? 300), BigInt(params.slippageBps ?? 200), !!params.paused],
+          gas: 600_000n,
+        });
+      } else if (kindOf === 'sweep') {
+        hash = await sepWal.writeContract({
+          address: addr, abi, functionName: 'setConfig',
+          args: [BigInt(params.watermark ?? 0), BigInt(params.minSweep ?? 10000), params.treasury ?? STATE['sepolia:RebalanceVault'], !!params.paused],
+          gas: 600_000n,
+        });
+      } else {
+        hash = await sepWal.writeContract({
+          address: addr, abi, functionName: 'setConfig',
+          args: [params.target ?? STATE['sepolia:RebalanceVault'], !!params.armed, !!params.paused],
+          gas: 600_000n,
+        });
+      }
+      const rc = await sep.waitForTransactionReceipt({ hash });
       return json(res, 200, { ok: rc.status === 'success', hash, block: Number(rc.blockNumber) });
     } catch (e) { return json(res, 500, { error: (e.shortMessage ?? e.message ?? String(e)).slice(0, 300) }); }
   }

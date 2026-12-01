@@ -1,0 +1,168 @@
+{
+  "job": "window-vo-v3",
+  "created": "2026-11-30",
+  "engine": {
+    "name": "GPT-SoVITS",
+    "version": "v2ProPlus",
+    "config_section": "custom",
+    "gpt_weights": "GPT_weights_v2ProPlus/Verina_EN-e10.ckpt",
+    "sovits_weights": "SoVITS_weights_v2ProPlus/Verina_EN_e8_s1392.pth",
+    "device": "cuda",
+    "is_half": false,
+    "text_lang": "en",
+    "prompt_lang": "en",
+    "ref_audio_path": "refs/Verina_ref_en_8s.wav",
+    "prompt_text": "The Atlantic salmon, Salmo salar, isn't just a fish. It's a silvery-scaled icon of North America's rivers and coasts.",
+    "infer": {
+      "top_k": 5,
+      "top_p": 1,
+      "temperature": 1,
+      "repetition_penalty": 1.35,
+      "sample_steps": 32,
+      "text_split_method": "cut0",
+      "batch_size": 1,
+      "parallel_infer": false,
+      "speed_factor": 1,
+      "seed_base": 1234
+    },
+    "hard_constraints": {
+      "ref_audio_seconds": [
+        3,
+        10
+      ],
+      "generator_must_be_consumed_fully": true,
+      "note": "tts.run(req) 是生成器；必须 for item in run(req) 全量拼接。只 next() 一次会截断成第一句。"
+    }
+  },
+  "post": {
+    "sample_rate": 32000,
+    "channels": 1,
+    "sample_fmt": "s16",
+    "peak_target": 0.89,
+    "peak_tolerance": 0.01,
+    "rms_dbfs_range": [
+      -16,
+      -14
+    ],
+    "wpm_range": [
+      120,
+      155
+    ],
+    "atempo_max": 1.3,
+    "atempo_min": 0.9,
+    "gap_between_segments_sec": 0.45,
+    "lead_tail_sec": 0.15,
+    "atempo_formula": "if measured_wpm < 120: atempo = clamp(130 / measured_wpm, 1.0, 1.30); elif measured_wpm > 155: atempo = clamp(140 / measured_wpm, 0.90, 1.0); else: atempo = 1.0",
+    "atempo_chain_rule": "单次 atempo 不得超过 2.0；超过时拆成多次 -af atempo=a,atempo=b",
+    "no_music": true,
+    "no_reverb": true,
+    "no_heavy_denoise": true
+  },
+  "output": {
+    "dir": "D:\\2026\\11\\window\\data\\vo\\out\\final",
+    "backup_previous_to": "D:\\2026\\11\\window\\data\\vo\\out\\final_v1",
+    "segment_pattern": "p{:02d}.wav",
+    "concat": "full_narration.wav",
+    "report": "report.json"
+  },
+  "segments": [
+    {
+      "id": 1,
+      "words": 32,
+      "seed": 1234,
+      "text": "At three in the morning two pools on the same pair disagree. Your bot takes the gap, the trade lands after the gap has closed, and you have paid gas for nothing."
+    },
+    {
+      "id": 2,
+      "words": 46,
+      "seed": 1234,
+      "text": "We measured that pair for seventy-four hours on Base mainnet, close to three hundred thousand swaps. A hundred and twenty-two gaps were worth trading at a thousand dollars. Eighty-eight percent were gone before the second block, and only four percent were still there two blocks later."
+    },
+    {
+      "id": 3,
+      "words": 29,
+      "seed": 1234,
+      "text": "So the guard confirms first. A gap opens a candidate and nothing executes. It waits the blocks you set, and if the gap still holds it acts once, atomically.",
+      "stress": [
+        "confirms first"
+      ]
+    },
+    {
+      "id": 4,
+      "words": 31,
+      "seed": 2024,
+      "text": "That wait is why you can leave it alone. There is no process of yours to keep alive, no gas of yours to top up, no books of yours to reconcile.",
+      "stress": [
+        "process",
+        "gas",
+        "books"
+      ]
+    },
+    {
+      "id": 5,
+      "words": 24,
+      "seed": 3407,
+      "text": "Last night it fired thirty times with nobody watching. If it stops, the money is capped and frozen, so stopping does not mean losing."
+    },
+    {
+      "id": 6,
+      "words": 26,
+      "seed": 1234,
+      "text": "The action is a separate contract. Point the recorder address somewhere else and the same rule runs a rebalance, a profit sweep or a circuit breaker."
+    },
+    {
+      "id": 7,
+      "words": 40,
+      "seed": 2024,
+      "text": "Money leaving is checked on its own. A round that cannot clear break-even reverts, and withdrawals are capped per transaction and per window. The books read thirty fires, three refusals, nine rounds, one USDC of profit and two switch transactions.",
+      "pronounce": {
+        "USDC": "U S D C",
+        "break-even": "break even"
+      }
+    },
+    {
+      "id": 8,
+      "words": 58,
+      "seed": 3407,
+      "text": "It needs fast chains, where two blocks is four tenths of a second, and it will not act on a gap that lasts a single block. What you get back is the watching: set the two numbers, point it at the job, and it keeps its own books while you do something else. Confirm first, then forget it.",
+      "stress": [
+        "Confirm first",
+        "forget it"
+      ]
+    }
+  ],
+  "text_rules": {
+    "verbatim": true,
+    "no_rewrite": true,
+    "no_add_remove": true,
+    "numbers_as_spoken": true,
+    "if_unreachable_report_back": "若某段在 atempo<=1.30 下仍超出 155 wpm，停止并回报该段 id，不要自行改字"
+  },
+  "acceptance": {
+    "per_segment_assert": [
+      "120 <= wpm <= 155",
+      "abs(peak - 0.89) <= 0.01",
+      "-16.0 <= rms_dbfs <= -14.0",
+      "no_sample_above(0.95)",
+      "no_leading_cut(0.2s)",
+      "atempo <= 1.30"
+    ],
+    "totals_assert": [
+      "120 <= total_sec <= 132",
+      "max(rms_dbfs) - min(rms_dbfs) <= 1.0",
+      "sum(words) == 286"
+    ],
+    "report_schema": {
+      "seg": "int",
+      "words": "int",
+      "dur": "float seconds",
+      "wpm": "int",
+      "atempo": "float",
+      "peak": "float 0-1",
+      "rms_dbfs": "float",
+      "clip": "int (samples >= 0.999)"
+    },
+    "fail_behavior": "任一段不达标则重生成该段（换 seed 或调 speed_factor），不要全局重跑，不要改文字"
+  },
+  "word_count_convention": "whitespace tokens, hyphenated counts as one (seventy-four = 1, U-S-D-C spelled in pronounce only). The regex [A-Za-z]+ split gives 290 because it breaks twenty-two and Eighty-eight."
+}

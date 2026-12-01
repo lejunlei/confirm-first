@@ -1,0 +1,15 @@
+Here is the guard refusing a trade. The gap was two hundred eighteen basis points, and it lasted zero blocks. It never got to act.
+
+That is the point. We measured the same pair for seventy-four hours on Base mainnet, close to three hundred thousand swaps. A hundred and twenty-two gaps were worth trading at a thousand dollars. Eighty-eight percent were gone before the second block.
+
+The one it did take looked the same at first. A candidate opened at nine basis points, held for twenty-four blocks, and then one atomic trade went through. Between those two moments, nothing happened.
+
+Which is why you can forget about it. There is no process of yours to keep alive, no gas of yours to top up, no books of yours to check.
+
+Last night it fired thirty times with nobody watching. If it stops, the money is capped and frozen, so stopping does not mean losing.
+
+The action is a separate contract. Right now it is the rebalancer. One transaction moves it to the circuit breaker, and the guard itself does not change.
+
+Money leaving is checked on its own. A round that cannot clear break-even reverts, and withdrawals are capped per transaction and per window. The books are the product: thirty fires, three refusals, nine rounds, one USDC, two switch transactions.
+
+It needs fast chains, where two blocks is four tenths of a second, and it will not act on a gap that lasts a single block. What you get back is the watching: set the two numbers, point it at the job, and it keeps its own books while you do something else. Confirm first, then forget it.

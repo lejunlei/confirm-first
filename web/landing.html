@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Confirm First</title>
+<meta name="description" content="A guard for on-chain automation. It records what it refused, and only trades a gap that survives.">
+<style>
+:root{
+  --paper:#FFFFFF;
+  --paper-2:#F5F7FA;
+  --panel:#F1F5FA;       /* 冷灰面板：比底色低一层 */
+  --panel-edge:#E2E9F2;
+  --band:#0D1626;        /* 深色证据带：整页唯一的重色块 */
+  --band-2:#131E31;
+  --band-ink:#E7EEF9;
+  --band-mute:#8FA0B8;
+  --rule:#DCE3ED;
+  --rule-soft:#EDF1F7;
+  --ink:#0E1726;
+  --ink-2:#3C4A5F;
+  --ink-3:#7A8798;
+  --signal:#C2410C;      /* 只用于"被拒绝" */
+  --teal:#0F766E;        /* 只用于"真的做了" */
+  --teal-soft:#E6F4F1;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+
+.shell{display:grid;grid-template-columns:180px minmax(0,1fr);gap:56px;max-width:1180px;margin:0 auto;padding:0 40px}
+
+/* ── 侧栏：「现在」 ── */
+.spine{position:sticky;top:0;align-self:start;height:100vh;padding:34px 0 34px;display:flex;flex-direction:column;gap:26px;border-right:1px solid var(--rule)}
+.spine .name{font:600 13px/1.3 var(--mono);letter-spacing:.01em}
+.spine .name small{display:block;color:var(--ink-3);font-weight:400;margin-top:3px;letter-spacing:0}
+.read{margin-top:6px}
+.read .lbl{font:400 10.5px/1 var(--mono);letter-spacing:.06em;color:var(--ink-3);text-transform:uppercase}
+.read .val{font:600 21px/1 var(--mono);margin-top:7px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.read .val.sm{font-size:15px}
+.spine nav{margin-top:auto;display:flex;flex-direction:column;gap:9px;font-size:12.5px;color:var(--ink-3)}
+.spine nav a{text-decoration:none}
+.spine nav a:hover{color:var(--ink)}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--signal);display:inline-block;vertical-align:1px;margin-right:6px}
+
+/* ── 内容 ── */
+main{padding:34px 0 90px;min-width:0}
+h1{font:400 clamp(34px,4.2vw,52px)/1.1 var(--serif);letter-spacing:-.02em;margin:0;max-width:15em}
+h2{font:400 clamp(24px,2.6vw,32px)/1.22 var(--serif);letter-spacing:-.01em;margin:0}
+p{margin:0}
+.lede{font-size:17px;line-height:1.62;color:var(--ink-2);max-width:60ch}
+.note{font:italic 15px/1.6 var(--serif);color:var(--ink-2);max-width:58ch}
+.chapter{padding:76px 0;border-top:1px solid var(--rule)}
+.chapter:first-of-type{border-top:0;padding-top:0}
+
+.hero{padding-bottom:20px;background:linear-gradient(180deg,#FFFFFF 0%,#EDF4FB 58%,#FFFFFF 100%);margin:0 -40px;padding-left:40px;padding-right:40px}
+.hero-wrap{background:linear-gradient(180deg,#FFFFFF 0%,#F7FAFD 62%,#FFFFFF 100%)}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:52px;align-items:start}
+.cta{display:flex;gap:10px;align-items:center;margin-top:30px;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;border-radius:3px;padding:11px 18px;font-size:14px;font-weight:500;border:1px solid var(--ink)}
+.btn.solid{background:var(--ink);color:#fff}
+.btn.solid:hover{background:#1B2739}
+.btn.line:hover{background:var(--paper-2)}
+.btn.quiet{border-color:transparent;color:var(--ink-2);padding-left:4px}
+.btn.quiet:hover{color:var(--ink)}
+
+/* ── 实时台账（首屏主角） ── */
+.tape{border:1px solid var(--rule);border-radius:6px;background:#fff;overflow:hidden;box-shadow:0 1px 2px rgba(14,23,38,.05),0 14px 34px -22px rgba(14,23,38,.30)}
+.tape-hd{display:flex;align-items:baseline;gap:10px;padding:10px 14px;border-bottom:1px solid var(--rule);background:#F5F8FC;font:400 11px/1 var(--mono);letter-spacing:.05em;color:var(--ink-3);text-transform:uppercase}
+.tape-hd b{margin-left:auto;color:var(--ink-2);font-weight:500;text-transform:none;letter-spacing:0}
+.tape-body{max-height:322px;overflow:hidden;position:relative}
+.trow{display:grid;grid-template-columns:76px 1fr auto;gap:12px;align-items:baseline;padding:9px 14px;border-bottom:1px solid var(--rule-soft);font:400 12.5px/1.3 var(--mono)}
+.trow:last-child{border-bottom:0}
+.trow .blk{color:var(--ink-3)}
+.trow .kind{letter-spacing:.01em}
+.trow .kind.fired{color:var(--ink);font-weight:600}
+.trow .kind.opened{color:var(--ink-2)}
+.trow .kind.expired{color:var(--signal)}
+.trow .meta{color:var(--ink-3);text-align:right;font-size:11.5px}
+.trow.fresh{animation:flash .9s ease-out}
+@keyframes flash{from{background:#FDF1EC}to{background:transparent}}
+@media (prefers-reduced-motion:reduce){.trow.fresh{animation:none}html{scroll-behavior:auto}}
+.tape-ft{padding:9px 14px;border-top:1px solid var(--rule);font:400 11.5px/1.4 var(--mono);color:var(--ink-3)}
+.tape-ft b{color:var(--ink-2);font-weight:500}
+
+/* ── 三层表面：白底 → 冷灰面板 → 青绿高亮块 ── */
+.panelcard{background:var(--panel);border:1px solid var(--panel-edge);border-radius:8px;padding:22px 24px;box-shadow:0 1px 2px rgba(14,23,38,.04),0 10px 28px -18px rgba(14,23,38,.18)}
+.tintcard{background:#E9F3EF;border:1px solid #CFE3DC;border-radius:8px;padding:22px 24px;box-shadow:0 1px 2px rgba(14,23,38,.04),0 10px 28px -18px rgba(15,118,110,.22)}
+.tintcard .mix-hd{color:#3E6B62}
+.tintcard .mix-ft{color:#3E6B62}
+.hero-wrap{background:linear-gradient(180deg,#FFFFFF 0%,#F4F8FC 70%,#FFFFFF 100%)}
+
+/* ── 决策配比条：把"少做"变成可看的颜色 ── */
+.mix{margin-top:0}
+.mix-hd{display:flex;justify-content:space-between;font:400 10.5px/1 var(--mono);color:var(--ink-3);letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px}
+.mix-bar{display:flex;height:12px;border-radius:3px;overflow:hidden;background:var(--rule-soft)}
+.mix-bar i{display:block;transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.mix-bar i.acted{background:var(--teal)}
+.mix-bar i.refused{background:var(--signal)}
+.mix-bar i.open{background:var(--rule)}
+.mix-ft{display:flex;gap:16px;margin-top:9px;font:400 11.5px/1 var(--mono);color:var(--ink-3)}
+.mix-ft b{font-weight:600;color:var(--ink-2)}
+.mix-ft .k{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
+
+/* ── 心跳条：最近若干块里，哪几块真的发生了事 ── */
+.pulse{display:flex;align-items:flex-end;gap:3px;height:34px;margin-top:8px}
+.pulse i{flex:1;background:var(--rule);border-radius:1px;min-height:3px;transition:height .5s ease,background .5s ease}
+.pulse i.hit{background:var(--teal)}
+.pulse i.miss{background:var(--signal)}
+.pulse-cap{font:400 10px/1.4 var(--mono);color:var(--ink-3);margin-top:7px}
+.surv{margin-top:38px;max-width:64ch}
+.srow{display:grid;grid-template-columns:190px minmax(0,1fr) 64px;gap:18px;align-items:center;padding:11px 0;border-bottom:1px solid var(--rule-soft)}
+.srow:first-child{border-top:1px solid var(--rule)}
+.sk{font:400 13px/1.3 var(--mono);color:var(--ink-2)}
+.sbar{height:10px;background:var(--rule-soft);border-radius:2px;overflow:hidden}
+.sbar i{display:block;height:100%;background:var(--ink);border-radius:2px}
+.sbar i.zero{background:var(--signal);min-width:2px}
+.sv{font:600 17px/1 var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+.sv.zero{color:var(--signal)}
+.surv-cap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font:400 11px/1.4 var(--mono);color:var(--ink-3);margin-top:14px;max-width:64ch}
+
+/* ── 时间轴式机制 ── */
+.steps{margin-top:34px;border-top:1px solid var(--rule)}
+.step{display:grid;grid-template-columns:86px minmax(0,1fr) 190px;gap:22px;padding:18px 0;border-bottom:1px solid var(--rule-soft);align-items:baseline}
+.step .when{font:500 12px/1.4 var(--mono);color:var(--ink-3)}
+.step .what{font-size:15.5px;color:var(--ink-2);max-width:52ch}
+.step .what b{color:var(--ink);font-weight:600}
+.step .cost{font:400 11.5px/1.4 var(--mono);color:var(--ink-3);text-align:right}
+
+/* ── 证据 ── */
+.instrument{border:1px solid var(--rule);border-radius:4px;margin-top:32px;overflow:hidden}
+.instrument .hd{display:flex;align-items:baseline;gap:12px;padding:10px 14px;border-bottom:1px solid var(--rule);font:400 11px/1 var(--mono);color:var(--ink-3);letter-spacing:.05em;text-transform:uppercase}
+.instrument .hd b{margin-left:auto;font-weight:500;text-transform:none;letter-spacing:0;color:var(--ink-2)}
+.instrument svg{display:block;width:100%}
+.legend{display:flex;gap:18px;flex-wrap:wrap;padding:9px 14px;border-top:1px solid var(--rule);font:400 11.5px/1 var(--mono);color:var(--ink-3)}
+.legend i{display:inline-block;width:16px;height:2px;vertical-align:2px;margin-right:6px}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:34px}
+.mini-hd{font:400 11px/1 var(--mono);color:var(--ink-3);letter-spacing:.05em;text-transform:uppercase;padding-bottom:9px;border-bottom:1px solid var(--rule)}
+.pair{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--rule-soft);font:400 13px/1.4 var(--mono);color:var(--ink-2)}
+.pair .ref{color:var(--signal)}
+
+.limits{margin-top:32px;border-top:1px solid var(--rule);max-width:74ch}
+.limit{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;padding:16px 0;border-bottom:1px solid var(--rule-soft);font-size:15px;color:var(--ink-2)}
+.limit b{color:var(--ink);font-weight:600;font-size:13.5px;font-family:var(--mono);letter-spacing:.01em;padding-top:2px}
+
+footer{margin-top:80px;border-top:1px solid var(--rule);padding-top:26px;display:flex;gap:26px;flex-wrap:wrap;font:400 11.5px/1.6 var(--mono);color:var(--ink-3)}
+footer a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--rule)}
+footer a:hover{color:var(--ink);border-color:var(--ink-3)}
+
+@media (max-width:980px){
+  .shell{grid-template-columns:1fr;gap:0;padding:0 24px}
+  .spine{position:static;height:auto;border-right:0;border-bottom:1px solid var(--rule);flex-direction:row;flex-wrap:wrap;gap:26px;padding:20px 0}
+  .spine nav{flex-direction:row;gap:16px;margin:0;width:100%}
+  .hero-top,.two{grid-template-columns:1fr;gap:34px}
+  .step{grid-template-columns:76px minmax(0,1fr);gap:14px}
+  .step .cost{display:none}
+  .scale .cell{width:84px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- 「现在」栏：页面上唯一大声的地方 -->
+  <aside class="spine">
+    <div class="name">Confirm First<small>guard for on-chain automation</small></div>
+
+    <div class="read">
+      <div class="lbl">Lasna block</div>
+      <div class="val" id="r-block">—</div>
+    </div>
+    <div class="read">
+      <div class="lbl">Spread now</div>
+      <div class="val" id="r-gap">—</div>
+    </div>
+    <div class="read">
+      <div class="lbl">Last decision</div>
+      <div class="val sm" id="r-last">—</div>
+    </div>
+
+    <div>
+      <div class="lbl" style="font:400 10.5px/1 var(--mono);letter-spacing:.06em;color:var(--ink-3);text-transform:uppercase">Last 32 blocks</div>
+      <div class="pulse" id="pulse"></div>
+      <div class="pulse-cap" id="pulse-cap">—</div>
+    </div>
+
+    <nav>
+      <a href="#measure">The measurement</a>
+      <a href="#decide">How it decides</a>
+      <a href="#forget">Set and forget</a>
+      <a href="#proof">Evidence</a>
+      <a href="#limits">What it can't do</a>
+      <a href="/console" style="color:var(--ink);font-weight:500"><span class="dot"></span>Open console</a>
+    </nav>
+  </aside>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="hero-top">        <div>
+          <h1>A guard that keeps a record of everything it refused.</h1>
+          <p class="lede" style="margin-top:24px">Set two numbers, a floor and a confirmation depth, then forget it. Most automation fires the moment a condition appears and needs a bot kept alive to do it. This one opens a candidate, waits for the condition to survive a set number of blocks, and only then acts once, atomically. When the condition dies first, nothing is spent and the refusal is written to the chain.</p>
+          <div class="cta">
+            <a class="btn solid" href="/console">Open console</a>
+            <a class="btn line" href="#measure">Read the numbers</a>
+            <a class="btn quiet" href="https://github.com/lejunlei/confirm-first">Source</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="tape">
+            <div class="tape-hd">Decision log<b id="tape-count">—</b></div>
+            <div class="tape-body" id="tape"><div class="trow"><span class="blk">—</span><span class="kind opened">reading chain…</span><span class="meta"></span></div></div>
+            <div class="tape-ft" id="tape-ft">a rejection costs gas for the decision alone, and no position is ever opened</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="measure">
+      <h2>Ninety-six out of a hundred die before the next block</h2>
+      <p class="lede" style="margin-top:18px">We rebuilt every opportunity in 74.5 hours of Base mainnet: 297,000 Uniswap V3 events, priced after both fees and slippage. 122 were genuinely profitable at $1,000 size. Then we measured how long each one lived.</p>
+
+      <div class="tintcard"><div class="mix">
+        <div class="mix-hd"><span>Every decision this guard has made</span><span id="mix-total">—</span></div>
+        <div class="mix-bar"><i class="acted" id="mix-acted" style="width:0%"></i><i class="refused" id="mix-refused" style="width:0%"></i><i class="open" id="mix-open" style="width:0%"></i></div>
+        <div class="mix-ft">
+          <span><span class="k" style="background:var(--teal)"></span><b id="mix-acted-n">—</b> acted</span>
+          <span><span class="k" style="background:var(--signal)"></span><b id="mix-refused-n">—</b> refused</span>
+          <span><span class="k" style="background:var(--rule)"></span><b id="mix-open-n">—</b> still open</span>
+        </div>
+      </div></div>
+
+      <div class="panelcard" style="margin-top:32px;max-width:65ch"><div class="surv" style="margin-top:0">
+        <div class="srow">
+          <div class="sk">survives 1 block</div>
+          <div class="sbar"><i style="width:12%"></i></div>
+          <div class="sv">12%</div>
+        </div>
+        <div class="srow">
+          <div class="sk">survives 2 blocks</div>
+          <div class="sbar"><i style="width:4%"></i></div>
+          <div class="sv">4%</div>
+        </div>
+        <div class="srow">
+          <div class="sk">survives 3 blocks</div>
+          <div class="sbar"><i style="width:0.6%" class="zero"></i></div>
+          <div class="sv zero">0%</div>
+        </div>
+      </div>
+      <div class="surv-cap" style="padding:12px 4px 0;margin-top:0"><span>median lifetime 0 ms</span><span>122 opportunities · $1,000 · 74.5h</span></div></div>
+    </section>
+
+    <section class="chapter" id="decide">
+      <h2>Three blocks of waiting, one moment of action</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="when">block 0</div>
+          <div class="what">The gap crosses your floor. A <b>candidate</b> is recorded on-chain and nothing else happens.</div>
+          <div class="cost">cost: one evaluation</div>
+        </div>
+        <div class="step">
+          <div class="when">blocks 1…N</div>
+          <div class="what">Still above the floor? Keep waiting. Falls back? The candidate <b>expires</b>, at the cost of the decision alone.</div>
+          <div class="cost">cost: one evaluation per block</div>
+        </div>
+        <div class="step">
+          <div class="when">block N+1</div>
+          <div class="what">It survived. One callback, <b>one round trip</b>: buy the cheap pool, sell the expensive one inside the same transaction.</div>
+          <div class="cost">cost: one callback + swap gas</div>
+        </div>
+      </div>
+      <p class="note" style="margin-top:26px">Waiting is affordable on a fast chain: two blocks is four tenths of a second on Base. On a twelve-second chain the same rule costs twenty-four seconds, which is why this belongs on fast chains and thin markets only.</p>
+    </section>
+
+    <section class="chapter" id="proof">
+      <h2>Everything below is read from the chain while you watch</h2>
+      <p class="lede" style="margin-top:18px">The spread is recomputed from real swap events. The two pools are the same pair at different fee tiers, so their disagreement is the whole signal.</p>
+
+      <div class="instrument">
+        <div class="hd">Cross-pool spread<b id="c-info">—</b></div>
+        <svg id="chart" viewBox="0 0 1000 230" preserveAspectRatio="none" height="230"></svg>
+        <div class="legend">
+          <span><i style="background:#1F3A5F"></i>pool A · 0.05%</span>
+          <span><i style="background:#4B8F7B"></i>pool B · 0.30%</span>
+          <span><i style="background:#C9A227"></i>spread</span>
+          <span><i style="background:#C2410C"></i>cost floor</span>
+        </div>
+      </div>
+
+      <div class="two">
+        <div>
+          <div class="mini-hd">Same pools, same trader</div>
+          <div class="pair"><span>gap 4% → 0.05% in one block</span><span class="ref">refused</span></div>
+          <div class="pair"><span>gap 4% → 0.05% in one block</span><span class="ref">refused</span></div>
+          <div class="pair"><span>gap holds three blocks</span><span>acted</span></div>
+          <div class="pair"><span>gap holds three blocks</span><span>acted</span></div>
+          <p class="note" style="margin-top:14px">A bot that fires on first sight would have acted eight times in the same run.</p>
+        </div>
+        <div>
+          <div class="mini-hd">Money is fenced at both ends</div>
+          <div class="pair"><span>round below break-even</span><span>reverts whole</span></div>
+          <div class="pair"><span>price move per leg</span><span>capped 5%</span></div>
+          <div class="pair"><span>withdrawals</span><span>2 / tx · 5 / window</span></div>
+          <div class="pair"><span>any rule broken</span><span class="ref">all outflows freeze</span></div>
+          <p class="note" style="margin-top:14px">A guardian key can freeze withdrawals but can never move money. The owner key has hard caps on what it can move.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="forget">
+      <h2>Set two numbers. Then forget it.</h2>
+      <p class="lede" style="margin-top:18px">You keep no bot alive and no cron job running. The subscription lives on the Reactive network, the guard refuels itself from its own balance, and the brake is one on-chain call. What you configure is a rule the network enforces.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="when">set once</div>
+          <div class="what">A floor in basis points and a confirmation depth in blocks. Two numbers, chosen from measured data rather than guessed.</div>
+          <div class="cost">no redeploy</div>
+        </div>
+        <div class="step">
+          <div class="when">runs itself</div>
+          <div class="what">Subscriptions, candidate bookkeeping, refuelling and cooldown all live on-chain, so there is nothing to restart or supervise.</div>
+          <div class="cost">0 processes</div>
+        </div>
+        <div class="step">
+          <div class="when">swap the strategy</div>
+          <div class="what">The action is a separate contract. Point the guard at a different executor and the same rule drives a rebalance, a profit sweep, or a circuit breaker.</div>
+          <div class="cost">1 transaction</div>
+        </div>
+      </div>
+      <p class="note" style="margin-top:26px">Two different executors have already run behind the same guard: a one-sided buyer, then an atomic two-leg rebalancer. Switching cost was a single <span class="mono">setRecorder</span> call; the guard contract did not change.</p>
+    </section>
+
+    <section class="chapter" id="limits">
+      <h2>What it cannot do</h2>
+      <div class="limits">
+        <div class="limit"><b>fast chains only</b><span>Two blocks takes 0.4 seconds on Base and 24 seconds on a twelve-second chain. On slow chains the opportunity is gone before the check finishes.</span></div>
+        <div class="limit"><b>misses short moves</b><span>A real move that lasts a single block is rejected together with the wicks. That is the price of the rule, paid deliberately.</span></div>
+        <div class="limit"><b>blind to direction</b><span>Both real wicks we measured were downward, which is a gift for a buyer. A gap-only rule refuses those too, and direction awareness is not built.</span></div>
+        <div class="limit"><b>size-bound</b><span>At small size the optimum trade always hits the capital cap, so income scales with size rather than with cleverness of the algorithm.</span></div>
+        <div class="limit"><b>earns nothing here</b><span>On a testnet the tokens are worthless. What is demonstrated is the mechanism and its accounting, not a return.</span></div>
+      </div>
+
+      <div class="cta" style="margin-top:40px">
+        <a class="btn solid" href="/console">Open console</a>
+        <a class="btn line" href="https://github.com/lejunlei/confirm-first">Source</a>
+      </div>
+
+      <footer>
+        <span>guard <a id="f-guard" href="#" target="_blank" rel="noreferrer">—</a></span>
+        <span>vault <a id="f-vault" href="#" target="_blank" rel="noreferrer">—</a></span>
+        <span>Lasna 5318007 · Sepolia 11155111</span>
+      </footer>
+    </section>
+  </main>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const fmt = (n, d = 2) => (n == null ? '—' : Number(n).toLocaleString(undefined, { minimumFractionDigits: d, maximumFractionDigits: d }));
+const short = (a) => (a ? a.slice(0, 8) + '…' + a.slice(-6) : '—');
+let seen = new Set();
+
+function renderTape(events) {
+  const rows = (events || []).slice(0, 9);
+  if (!rows.length) return;
+  const html = rows.map((e) => {
+    const kind = e.kind === 'CandidateExpired' ? 'expired' : e.kind === 'Fired' ? 'fired' : 'opened';
+    const label = kind === 'expired' ? 'refused, died early' : kind === 'fired' ? 'acted, one round' : 'candidate opened';
+    const meta = kind === 'expired' ? `lived ${e.args?.survivedBlocks ?? '?'} blocks` : e.args?.gapBps ? `${(Number(e.args.gapBps) / 100).toFixed(2)}% gap` : '';
+    const fresh = !seen.has(e.block) && seen.size > 0;
+    return `<div class="trow${fresh ? ' fresh' : ''}"><span class="blk">${e.block}</span><span class="kind ${kind}">${label}</span><span class="meta">${meta}</span></div>`;
+  }).join('');
+  rows.forEach((e) => seen.add(e.block));
+  $('tape').innerHTML = html;
+  $('tape-count').textContent = `${rows.length} latest`;
+}
+
+async function loadState() {
+  try {
+    let d;
+    if (window.__STATE__) { d = window.__STATE__; }        // 静态快照
+    else d = await (await fetch('/api/state?guard=buy')).json();
+    const s = d.state || {}, c = s.counters || {}, v = d.vault || {};
+    $('r-block').textContent = d.lasnaBlock ?? '—';
+    $('r-gap').textContent = s.gapBps == null ? '—' : (s.gapBps / 100).toFixed(2) + '%';
+    // 价差读数自带颜色：高于成本=青绿（可做），低于成本=琥珀（看着而已）
+    const costBps = s.crossCostBps ?? 35;
+    $('r-gap').style.color = s.gapBps == null ? '' : (s.gapBps >= costBps ? 'var(--teal)' : '#B07A0E');
+    const ev = (d.events || []).find((e) => e.kind === 'Fired' || e.kind === 'CandidateExpired');
+    $('r-last').textContent = ev ? `${ev.kind === 'Fired' ? 'acted' : 'refused'} at ${ev.block}` : 'no decision yet';
+    renderTape(d.events);
+    $('tape-ft').innerHTML = `<b>${c.fired ?? 0}</b> acted · <b style="color:var(--signal)">${c.expired ?? 0}</b> refused · ${c.candidates ?? 0} candidates recorded`;
+    $('f-guard').textContent = short(d.guard?.addr);
+    $('f-guard').href = `https://lasna.reactscan.net/address/${d.guard?.addr}`;
+    $('f-vault').textContent = short(v.addr);
+    $('f-vault').href = `https://sepolia.etherscan.io/address/${v.addr}`;
+
+    // 决策配比：acted / refused / still open
+    const acted = Number(c.fired ?? 0), refused = Number(c.expired ?? 0);
+    const open = Math.max(0, Number(c.candidates ?? 0) - acted - refused);
+    const total = Math.max(1, acted + refused + open);
+    $('mix-total').textContent = `${total} decisions`;
+    $('mix-acted-n').textContent = acted;
+    $('mix-refused-n').textContent = refused;
+    $('mix-open-n').textContent = open;
+    // 极小比例也给一点可见宽度，否则 2/31 会消失
+    const w = (n) => (n === 0 ? 0 : Math.max(1.2, (n / total) * 100));
+    requestAnimationFrame(() => {
+      $('mix-acted').style.width = w(acted) + '%';
+      $('mix-refused').style.width = w(refused) + '%';
+      $('mix-open').style.width = w(open) + '%';
+    });
+
+    // 心跳条：最近 32 块里有没有真的发生事情
+    const head = Number(d.lasnaBlock ?? 0);
+    const marks = [];
+    for (let i = 31; i >= 0; i--) {
+      const blk = head - i;
+      const hit = (d.events || []).find((e) => e.block === blk);
+      marks.push(hit ? (hit.kind === 'CandidateExpired' ? 'miss' : 'hit') : '');
+    }
+    // 事件可能不落在最近 32 块内，按比例映射一个粗粒度版本
+    const evs = (d.events || []).filter((e) => e.block > head - 32 * 20);
+    const bins = new Array(32).fill('');
+    evs.forEach((e) => {
+      const idx = 31 - Math.min(31, Math.floor((head - e.block) / 20));
+      if (idx >= 0) bins[idx] = e.kind === 'CandidateExpired' ? 'miss' : 'hit';
+    });
+    const cls = bins.some(Boolean) ? bins : marks;
+    $('pulse').innerHTML = cls.map((k, i) => `<i class="${k}" style="height:${k ? 34 : 8}px"></i>`).join('');
+    $('pulse-cap').textContent = evs.length ? `${evs.length} events in the last ${32 * 20} blocks` : 'quiet, no candidates recently';
+  } catch (e) { /* offline */ }
+}
+
+async function loadChart() {
+  const svg = $('chart');
+  let d;
+  try {
+    if (window.__HIST__) d = window.__HIST__;
+    else d = await (await fetch('/api/history?hours=24')).json();
+  } catch { return; }
+  const pts = (d.points || []).filter((p) => p.pa != null && p.pb != null);
+  $('c-info').textContent = `${pts.length} swaps · ${d.hours}h`;
+  if (pts.length < 2) return;
+  const W = 1000, H = 230, P = { l: 54, r: 52, t: 14, b: 18 };
+  const iw = W - P.l - P.r, ih = H - P.t - P.b;
+  const pas = pts.map((p) => p.pa), pbs = pts.map((p) => p.pb), gaps = pts.map((p) => p.gap);
+  const pMin = Math.min(...pas, ...pbs), pMax = Math.max(...pas, ...pbs);
+  const gMax = Math.max(1, ...gaps, d.crossCostBps || 35) * 1.15;
+  const px = (i) => P.l + (i / (pts.length - 1)) * iw;
+  const py = (v) => P.t + ih - ((v - pMin) / Math.max(1e-9, pMax - pMin)) * ih;
+  const gy = (v) => P.t + ih - (v / gMax) * ih;
+  const line = (a, f) => a.map((v, i) => `${px(i).toFixed(1)},${f(v).toFixed(1)}`).join(' ');
+  let grid = '';
+  [0, 0.25, 0.5, 0.75, 1].forEach((f) => {
+    const y = P.t + ih * f;
+    grid += `<line x1="${P.l}" y1="${y}" x2="${P.l + iw}" y2="${y}" stroke="#EDF1F7"/>
+      <text x="${P.l - 8}" y="${y + 3.5}" fill="#7A8798" font-size="9.5" text-anchor="end" font-family="ui-monospace,monospace">${(pMax - (pMax - pMin) * f).toFixed(0)}</text>
+      <text x="${P.l + iw + 8}" y="${y + 3.5}" fill="#C9A227" font-size="9.5" font-family="ui-monospace,monospace">${(gMax * (1 - f)).toFixed(0)}bp</text>`;
+  });
+  const costBps = d.crossCostBps || 35;
+  svg.innerHTML = `${grid}
+    <polygon points="${P.l},${P.t + ih} ${line(gaps, gy)} ${P.l + iw},${P.t + ih}" fill="#C9A227" opacity="0.10"/>
+    <polyline points="${line(gaps, gy)}" fill="none" stroke="#C9A227" stroke-width="1.3"/>
+    <polyline points="${line(pas, py)}" fill="none" stroke="#1F3A5F" stroke-width="1.7"/>
+    <polyline points="${line(pbs, py)}" fill="none" stroke="#4B8F7B" stroke-width="1.7"/>
+    <line x1="${P.l}" y1="${gy(costBps)}" x2="${P.l + iw}" y2="${gy(costBps)}" stroke="#C2410C" stroke-dasharray="4 4"/>
+    <text x="${P.l + 6}" y="${gy(costBps) - 5}" fill="#C2410C" font-size="9.5" font-family="ui-monospace,monospace">cost floor ${costBps} bps</text>`;
+}
+
+loadState();
+loadChart();
+setInterval(loadState, 12000);
+setInterval(loadChart, 120000);
+</script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+{
+  "contractName": "DemoMachine",
+  "abi": [
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "by",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "at",
+          "type": "uint256"
+        }
+      ],
+      "name": "Paused",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "lastBlock",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "lastCaller",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "paused",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "pauses",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "resume",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bool",
+          "name": "paused_",
+          "type": "bool"
+        }
+      ],
+      "name": "setPaused",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ],
+  "bytecode": "0x6080604052348015600e575f5ffd5b506101f98061001c5f395ff3fe608060405234801561000f575f5ffd5b5060043610610060575f3560e01c8063046f7da21461006457806316c38b3c146100745780632113522a146100875780635c975abb146100b7578063806b984f146100d3578063c68eef3d146100ea575b5f5ffd5b6100725f805460ff19169055565b005b610072610082366004610178565b6100f3565b60025461009a906001600160a01b031681565b6040516001600160a01b0390911681526020015b60405180910390f35b5f546100c39060ff1681565b60405190151581526020016100ae565b6100dc60035481565b6040519081526020016100ae565b6100dc60015481565b5f805460ff19168215801591909117909155610175576001805f82825461011a919061019e565b9091555050600280546001600160a01b031916339081179091554360038190556040805192835260208301919091527fab40a374bc51de372200a8bc981af8c9ecdc08dfdaef0bb6e09f88f3c616ef3d910160405180910390a15b50565b5f60208284031215610188575f5ffd5b81358015158114610197575f5ffd5b9392505050565b808201808211156101bd57634e487b7160e01b5f52601160045260245ffd5b9291505056fea2646970667358221220ff219823364f080d03586072366436013863bc5db8e8f270927ea8fd891dcaa164736f6c634300081d0033",
+  "deployed": "0x608060405234801561000f575f5ffd5b5060043610610060575f3560e01c8063046f7da21461006457806316c38b3c146100745780632113522a146100875780635c975abb146100b7578063806b984f146100d3578063c68eef3d146100ea575b5f5ffd5b6100725f805460ff19169055565b005b610072610082366004610178565b6100f3565b60025461009a906001600160a01b031681565b6040516001600160a01b0390911681526020015b60405180910390f35b5f546100c39060ff1681565b60405190151581526020016100ae565b6100dc60035481565b6040519081526020016100ae565b6100dc60015481565b5f805460ff19168215801591909117909155610175576001805f82825461011a919061019e565b9091555050600280546001600160a01b031916339081179091554360038190556040805192835260208301919091527fab40a374bc51de372200a8bc981af8c9ecdc08dfdaef0bb6e09f88f3c616ef3d910160405180910390a15b50565b5f60208284031215610188575f5ffd5b81358015158114610197575f5ffd5b9392505050565b808201808211156101bd57634e487b7160e01b5f52601160045260245ffd5b9291505056fea2646970667358221220ff219823364f080d03586072366436013863bc5db8e8f270927ea8fd891dcaa164736f6c634300081d0033"
+}

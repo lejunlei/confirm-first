@@ -24,6 +24,30 @@ data/_b.js
 demo/*.pdf
 demo/slide-*.jpg
 
+# 音频工作区与模型（本机资产，不进仓库）
+data/vo/
+data/asr/
+data/video/
+
+# 已废弃的视频工程（Remotion 与 HTML 幻灯片流水线），只留记录在文档里
+demo/video-remotion/
+demo/video/
+demo/smoke/
+
+# 浏览器临时 profile
+demo/vid/_edgeprofile/
+demo/vid/_edgeprofile*/
+
+# 中间视频：成片也不进仓库（视频随 DoraHacks 提交，仓库只放代码与证据）
+demo/vid/*.mp4
+demo/vid/shots/
+demo/vid/rec/
+
+# 运行日志
+data/*.log
+data/*.out.log
+data/*.err.log
+
 # 系统
 .DS_Store
 Thumbs.db

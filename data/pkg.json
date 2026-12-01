@@ -1,0 +1,389 @@
+{
+	"type": "gh",
+	"name": "mquhuy/remotion-skill",
+	"version": "main",
+	"default": null,
+	"files": [
+		{
+			"type": "directory",
+			"name": ".github",
+			"files": [
+				{
+					"type": "directory",
+					"name": "prompts",
+					"files": [
+						{
+							"type": "file",
+							"name": "remotion.prompt.md",
+							"hash": "mWS8To58UzPKdrmmL4mC6iu+rUcFzXfJRbhNqOq6Fyk=",
+							"size": 1885
+						}
+					]
+				}
+			]
+		},
+		{
+			"type": "directory",
+			"name": ".cursor",
+			"files": [
+				{
+					"type": "directory",
+					"name": "commands",
+					"files": [
+						{
+							"type": "file",
+							"name": "remotion.md",
+							"hash": "nfTvY9ZGVAKzyba1W1XqxQrBpr5y7OJpUURgwHAXXXM=",
+							"size": 4685
+						}
+					]
+				}
+			]
+		},
+		{
+			"type": "directory",
+			"name": ".claude-plugin",
+			"files": [
+				{
+					"type": "file",
+					"name": "marketplace.json",
+					"hash": "4q2JMGBnLw3+4RdZJCRPffm7E8yrhqSHOV3IqXuXMgk=",
+					"size": 842
+				}
+			]
+		},
+		{
+			"type": "directory",
+			"name": ".claude",
+			"files": [
+				{
+					"type": "directory",
+					"name": "skills",
+					"files": [
+						{
+							"type": "directory",
+							"name": "remotion",
+							"files": [
+								{
+									"type": "directory",
+									"name": "rules",
+									"files": [
+										{
+											"type": "file",
+											"name": "player.md",
+											"hash": "LnyZRyHjRVoZ0RIQ4Qkp57xg27gW2cMAlQ+9ULu233s=",
+											"size": 2849
+										},
+										{
+											"type": "file",
+											"name": "rendering.md",
+											"hash": "MgbAIPwKsn4uRmw9sdDLWcj+0317scThRNodVpau55I=",
+											"size": 4082
+										}
+									]
+								},
+								{
+									"type": "file",
+									"name": "SKILL.md",
+									"hash": "+bOiAiLj4mPoofpBzqdzctytDnAjDfWjT2azrhR/DAg=",
+									"size": 9068
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"type": "directory",
+			"name": ".opencode",
+			"files": [
+				{
+					"type": "directory",
+					"name": "skills",
+					"files": [
+						{
+							"type": "directory",
+							"name": "remotion",
+							"files": [
+								{
+									"type": "directory",
+									"name": "rules",
+									"files": [
+										{
+											"type": "file",
+											"name": "player.md",
+											"hash": "LnyZRyHjRVoZ0RIQ4Qkp57xg27gW2cMAlQ+9ULu233s=",
+											"size": 2849
+										},
+										{
+											"type": "file",
+											"name": "rendering.md",
+											"hash": "MgbAIPwKsn4uRmw9sdDLWcj+0317scThRNodVpau55I=",
+											"size": 4082
+										}
+									]
+								},
+								{
+									"type": "file",
+									"name": "SKILL.md",
+									"hash": "+bOiAiLj4mPoofpBzqdzctytDnAjDfWjT2azrhR/DAg=",
+									"size": 9068
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"type": "directory",
+			"name": ".windsurf",
+			"files": [
+				{
+					"type": "directory",
+					"name": "workflows",
+					"files": [
+						{
+							"type": "file",
+							"name": "remotion.md",
+							"hash": "nfTvY9ZGVAKzyba1W1XqxQrBpr5y7OJpUURgwHAXXXM=",
+							"size": 4685
+						}
+					]
+				}
+			]
+		},
+		{
+			"type": "directory",
+			"name": "cli",
+			"files": [
+				{
+					"type": "directory",
+					"name": "assets",
+					"files": [
+						{
+							"type": "directory",
+							"name": "windsurf",
+							"files": [
+								{
+									"type": "file",
+									"name": "remotion.md",
+									"hash": "nfTvY9ZGVAKzyba1W1XqxQrBpr5y7OJpUURgwHAXXXM=",
+									"size": 4685
+								}
+							]
+						},
+						{
+							"type": "directory",
+							"name": "opencode",
+							"files": [
+								{
+									"type": "directory",
+									"name": "rules",
+									"files": [
+										{
+											"type": "file",
+											"name": "player.md",
+											"hash": "LnyZRyHjRVoZ0RIQ4Qkp57xg27gW2cMAlQ+9ULu233s=",
+											"size": 2849
+										},
+										{
+											"type": "file",
+											"name": "rendering.md",
+											"hash": "MgbAIPwKsn4uRmw9sdDLWcj+0317scThRNodVpau55I=",
+											"size": 4082
+										}
+									]
+								},
+								{
+									"type": "file",
+									"name": "SKILL.md",
+									"hash": "+bOiAiLj4mPoofpBzqdzctytDnAjDfWjT2azrhR/DAg=",
+									"size": 9068
+								}
+							]
+						},
+						{
+							"type": "directory",
+							"name": "cursor",
+							"files": [
+								{
+									"type": "file",
+									"name": "remotion.md",
+									"hash": "nfTvY9ZGVAKzyba1W1XqxQrBpr5y7OJpUURgwHAXXXM=",
+									"size": 4685
+								}
+							]
+						},
+						{
+							"type": "directory",
+							"name": "copilot",
+							"files": [
+								{
+									"type": "file",
+									"name": "remotion.prompt.md",
+									"hash": "mWS8To58UzPKdrmmL4mC6iu+rUcFzXfJRbhNqOq6Fyk=",
+									"size": 1885
+								}
+							]
+						},
+						{
+							"type": "directory",
+							"name": "claude",
+							"files": [
+								{
+									"type": "directory",
+									"name": "rules",
+									"files": [
+										{
+											"type": "file",
+											"name": "player.md",
+											"hash": "LnyZRyHjRVoZ0RIQ4Qkp57xg27gW2cMAlQ+9ULu233s=",
+											"size": 2849
+										},
+										{
+											"type": "file",
+											"name": "rendering.md",
+											"hash": "MgbAIPwKsn4uRmw9sdDLWcj+0317scThRNodVpau55I=",
+											"size": 4082
+										}
+									]
+								},
+								{
+									"type": "file",
+									"name": "SKILL.md",
+									"hash": "+bOiAiLj4mPoofpBzqdzctytDnAjDfWjT2azrhR/DAg=",
+									"size": 9068
+								}
+							]
+						}
+					]
+				},
+				{
+					"type": "directory",
+					"name": "src",
+					"files": [
+						{
+							"type": "directory",
+							"name": "commands",
+							"files": [
+								{
+									"type": "file",
+									"name": "init.ts",
+									"hash": "7bHknGheWFtWKXIAE/0EhkyZ3aWBnuc1YpCLzAqakLQ=",
+									"size": 6685
+								}
+							]
+						},
+						{
+							"type": "file",
+							"name": "index.ts",
+							"hash": "Kom4POQGehcBo7nxXvAfVfYF+YXV9XuKWLvrHMe06Lo=",
+							"size": 1228
+						}
+					]
+				},
+				{
+					"type": "file",
+					"name": ".gitignore",
+					"hash": "6LyTXOcn8YCceS9MXSbF/HW6K333/JOQxWyIkvamAH8=",
+					"size": 26
+				},
+				{
+					"type": "file",
+					"name": "package.json",
+					"hash": "STKahcxVMEwX/pGs1DgyAt3UvzvvS4Ys50Z96awzepc=",
+					"size": 721
+				},
+				{
+					"type": "file",
+					"name": "README.md",
+					"hash": "hK7Iz8N9I8CtPISONpF63VApzr0XB/Nnt7DymDb2F0Y=",
+					"size": 2687
+				},
+				{
+					"type": "file",
+					"name": "tsconfig.json",
+					"hash": "ueDJQrMxm1DsUqmLhXva3WgPU+5CRmEPpT+5FFn/tjw=",
+					"size": 376
+				}
+			]
+		},
+		{
+			"type": "directory",
+			"name": "examples",
+			"files": [
+				{
+					"type": "file",
+					"name": "spaceship-battle.gif",
+					"hash": "5bKEOD8xAdIf46nDiRylaWuvJdqOMgOO+8EilEFg6gw=",
+					"size": 759436
+				}
+			]
+		},
+		{
+			"type": "directory",
+			"name": "src",
+			"files": [
+				{
+					"type": "directory",
+					"name": "remotion-skill",
+					"files": [
+						{
+							"type": "directory",
+							"name": "rules",
+							"files": [
+								{
+									"type": "file",
+									"name": "player.md",
+									"hash": "LnyZRyHjRVoZ0RIQ4Qkp57xg27gW2cMAlQ+9ULu233s=",
+									"size": 2849
+								},
+								{
+									"type": "file",
+									"name": "rendering.md",
+									"hash": "MgbAIPwKsn4uRmw9sdDLWcj+0317scThRNodVpau55I=",
+									"size": 4082
+								}
+							]
+						},
+						{
+							"type": "file",
+							"name": "SKILL.md",
+							"hash": "+bOiAiLj4mPoofpBzqdzctytDnAjDfWjT2azrhR/DAg=",
+							"size": 9068
+						}
+					]
+				}
+			]
+		},
+		{
+			"type": "file",
+			"name": ".gitignore",
+			"hash": "GheXKDNiVyz26PIZzhWHHwWExArE9QaS3NHGQ8vkqeI=",
+			"size": 240
+		},
+		{
+			"type": "file",
+			"name": "CLAUDE.md",
+			"hash": "GAbFmNWAmorjBLPK7OtcJsYXmUAa4mS9JCcnXiEafEU=",
+			"size": 1940
+		},
+		{
+			"type": "file",
+			"name": "LICENSE",
+			"hash": "Btzdu2kIoMbdSp6OyCLupB1aRgpTCJ/szMimgEnpkkE=",
+			"size": 1056
+		},
+		{
+			"type": "file",
+			"name": "README.md",
+			"hash": "QiyRgJlJohNvnN3EBvnkrNm9hrhSn2/I2gmt+ayAX7k=",
+			"size": 7691
+		}
+	],
+	"links": {
+		"stats": "https://data.jsdelivr.com/v1/stats/packages/gh/mquhuy/remotion-skill@main"
+	}
+}

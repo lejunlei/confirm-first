@@ -1,0 +1,12 @@
+{
+  "at": "2026-11-29T12:04:31.335Z",
+  "demoMachine": "0xbb7a8eec62154b7395c16473988ff17a80cfa129",
+  "breaker": "0x895eb804b8255386011cc45055117afc1bef37f5",
+  "guard": "0x81b65db6ae4454739edcdd97b3dae345388ab009",
+  "tripped": true,
+  "finalPaused": true,
+  "finalTrips": 1,
+  "finalArmed": false,
+  "firedBefore": 30,
+  "firedAfter": 31
+}

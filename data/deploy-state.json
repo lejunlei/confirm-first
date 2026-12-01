@@ -23,13 +23,21 @@
   "lasna:WindowGuardThrottled": "0x19994c6b5259ae56ff05dab35a1af6504cda334c",
   "sepolia:AutoBuyVault": "0x9a5d9fba1ee5f43f513254b66807c28dbffd9138",
   "lasna:WindowGuardBuy": "0x81b65db6ae4454739edcdd97b3dae345388ab009",
-  "sepolia:RebalanceVault": "0xfd9cc309d36747aeb04b35d1e36669f247407fd7",
+  "sepolia:RebalanceVault": "0xdd22f747ba50dc9cc0e2a4793b17d5c5ad351578",
   "sepolia:RebalanceVaultV1": "0xc803b1b5f0aafe956ff911ab069febd443596c35",
   "sepolia:RebalanceVaultV2": "0x5bf81cbe4a890c587aec9bfff86a301f851dedcb",
   "sepolia:RebalanceVaultHistory": [
     "0xc803b1b5f0aafe956ff911ab069febd443596c35",
     "0x9d49db675a126058451dc55fac75cc92f0bb07f7",
     "0x86772b2d6155cd2961bfd6dfd9c7f7dcd56495b2",
-    "0x5bf81cbe4a890c587aec9bfff86a301f851dedcb"
-  ]
+    "0x5bf81cbe4a890c587aec9bfff86a301f851dedcb",
+    "0xfd9cc309d36747aeb04b35d1e36669f247407fd7",
+    "0xf72c43022c7bea0869b93e2f744544cef1e5aec9",
+    "0x36b3c9fa4597774997707065ea6eda6c73cb9fc6"
+  ],
+  "sepolia:RebalanceVaultV4": "0xfd9cc309d36747aeb04b35d1e36669f247407fd7",
+  "sepolia:RebalanceVaultV5": "0x36b3c9fa4597774997707065ea6eda6c73cb9fc6",
+  "sepolia:ProfitSweeper": "0x48dae23e6c299f9bd0ce3fc333088c363d678f31",
+  "sepolia:PauseSwitch": "0x895eb804b8255386011cc45055117afc1bef37f5",
+  "sepolia:DemoMachine": "0xbb7a8eec62154b7395c16473988ff17a80cfa129"
 }

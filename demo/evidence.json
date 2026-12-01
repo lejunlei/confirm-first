@@ -1,0 +1,104 @@
+{
+  "at": "2026-11-30T04:39:56.975Z",
+  "repo": "https://github.com/lejunlei/confirm-first",
+  "addresses": {
+    "guard": {
+      "addr": "0x81b65db6ae4454739edcdd97b3dae345388ab009",
+      "chain": "Reactive Lasna 5318007",
+      "explorer": "https://lasna.reactscan.net/address/0x81b65db6ae4454739edcdd97b3dae345388ab009"
+    },
+    "vault": {
+      "addr": "0xdd22f747ba50dc9cc0e2a4793b17d5c5ad351578",
+      "chain": "Ethereum Sepolia 11155111",
+      "explorer": "https://sepolia.etherscan.io/address/0xdd22f747ba50dc9cc0e2a4793b17d5c5ad351578"
+    },
+    "profitSweeper": {
+      "addr": "0x48dae23e6c299f9bd0ce3fc333088c363d678f31",
+      "explorer": "https://sepolia.etherscan.io/address/0x48dae23e6c299f9bd0ce3fc333088c363d678f31"
+    },
+    "pauseSwitch": {
+      "addr": "0x895eb804b8255386011cc45055117afc1bef37f5",
+      "explorer": "https://sepolia.etherscan.io/address/0x895eb804b8255386011cc45055117afc1bef37f5"
+    },
+    "demoMachine": {
+      "addr": "0xbb7a8eec62154b7395c16473988ff17a80cfa129",
+      "explorer": "https://sepolia.etherscan.io/address/0xbb7a8eec62154b7395c16473988ff17a80cfa129"
+    },
+    "callbackProxy": {
+      "addr": "0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4"
+    },
+    "poolA": {
+      "addr": "0x3289680dD4d6C10bb19b899729cda5eEF58AEfF1",
+      "label": "Uniswap V3 0.05% WETH/USDC"
+    },
+    "poolB": {
+      "addr": "0x6Ce0896eAE6D4BD668fDe41BB784548fb8F59b50",
+      "label": "Uniswap V3 0.30% WETH/USDC"
+    }
+  },
+  "callbacks": [
+    {
+      "lasnaBlock": 9545313,
+      "reactiveTx": "0x45c872fdd5fe0d1a6ce165564e7f2a99cc6274701c8b8ccd0531d7055216c74d",
+      "originBlock": 12237594,
+      "gapBps": 148,
+      "sourceTx": "0xe98baad4fc030ada86c1270df6de2307f8a609656a0359a8a7e6152595a2cbb2",
+      "sourcePool": "0x6ce0896eae6d4bd668fde41bb784548fb8f59b50",
+      "callbackTx": null,
+      "callbackGas": null,
+      "callbackTarget": null
+    },
+    {
+      "lasnaBlock": 9534310,
+      "reactiveTx": "0x5687bf862fb22f0f60b3772fcac59c98ab23519ea3617bc72aefc79b7502ceba",
+      "originBlock": 12236672,
+      "gapBps": 7,
+      "sourceTx": "0x5cc55a5c42025dd5ba1aeb91467c4b8ca653425efad9fbcafa057c9a619305c7",
+      "sourcePool": "0x3289680dd4d6c10bb19b899729cda5eef58aeff1",
+      "callbackTx": "0x90faafe0854ab02dcca245d14d9f5b37dbfd672e137954b6c76de96f9f68ada8",
+      "callbackGas": 859318,
+      "callbackTarget": "0x895eb804b8255386011cc45055117afc1bef37f5",
+      "callbackBlock": 12236673
+    },
+    {
+      "lasnaBlock": 9531908,
+      "reactiveTx": "0x2e2499605fffc6cf7b6775718bf11e3c571edec5ef3752660cf0f6731a2d6654",
+      "originBlock": 12236465,
+      "gapBps": 458,
+      "sourceTx": "0x210f489d073acf35038dd9fbee97040540da8d5f5457af1a755c03f634b4c994",
+      "sourcePool": "0x3289680dd4d6c10bb19b899729cda5eef58aeff1",
+      "callbackTx": null,
+      "callbackGas": null,
+      "callbackTarget": null
+    }
+  ],
+  "strategySwitch": [
+    {
+      "step": "to-breaker",
+      "hash": "0x00b02cdddcfc2eeb3c419e9e730fa8eb352842f26d3519c7895558fb5a605a87",
+      "block": 9533048,
+      "ok": true,
+      "recorder": "0x895Eb804B8255386011CC45055117aFc1BEf37F5",
+      "headBefore": 9533043
+    },
+    {
+      "step": "to-rebalance",
+      "hash": "0x7e0ae886b3081f59da28670b0a2c3a9683bdcc596668a792085446720b364ffe",
+      "block": 9533056,
+      "ok": true,
+      "recorder": "0xdd22f747Ba50DC9cc0e2A4793B17d5C5ad351578"
+    }
+  ],
+  "breakerE2E": {
+    "at": "2026-11-29T12:04:31.335Z",
+    "demoMachine": "0xbb7a8eec62154b7395c16473988ff17a80cfa129",
+    "breaker": "0x895eb804b8255386011cc45055117afc1bef37f5",
+    "guard": "0x81b65db6ae4454739edcdd97b3dae345388ab009",
+    "tripped": true,
+    "finalPaused": true,
+    "finalTrips": 1,
+    "finalArmed": false,
+    "firedBefore": 30,
+    "firedAfter": 31
+  }
+}

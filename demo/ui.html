@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Confirm First · Console</title>
+<style>
+:root{
+  --bg:#F7F8FA; --card:#FFFFFF; --line:#E7E9EE; --line2:#EEF0F4;
+  --ink:#111827; --ink2:#374151; --muted:#6B7280; --faint:#9CA3AF;
+  --accent:#2563EB; --green:#059669; --amber:#B45309; --red:#DC2626;
+  --mono:"SF Mono",Consolas,"JetBrains Mono",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px 72px}
+
+.bar{position:sticky;top:0;z-index:20;background:rgba(247,248,250,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1240px;margin:0 auto;padding:14px 28px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:9px}
+.brand b{font-size:16px;letter-spacing:-.2px}
+.brand span{font-size:12px;color:var(--faint)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px #05966915;display:inline-block}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border:1px solid var(--line);border-radius:999px;font-size:11.5px;color:var(--muted);background:#fff;font-family:var(--mono)}
+.pill.live{color:var(--green);border-color:#CFE9DE;background:#F2FBF7}
+.spacer{flex:1}
+.tabs{display:flex;gap:4px;background:#EFF1F5;border-radius:9px;padding:3px}
+.tab{padding:5px 11px;border-radius:7px;font-size:12.5px;color:var(--muted);cursor:pointer;white-space:nowrap}
+.tab.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px #1118270f}
+a.link{color:var(--accent);text-decoration:none;font-size:12.5px}
+a.link:hover{text-decoration:underline}
+
+.sec{margin-top:30px}
+.sec-h{display:flex;align-items:baseline;gap:10px;margin:0 0 12px}
+.sec-h h2{font-size:13px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--faint);margin:0}
+.sec-h .note{font-size:12px;color:var(--faint);font-family:var(--mono)}
+
+.grid{display:grid;gap:12px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g6{grid-template-columns:repeat(6,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px 15px}
+.card .k{font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.card .v{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:26px;font-weight:600;letter-spacing:-.5px;margin-top:7px;line-height:1.15}
+.card .u{font-size:11px;color:var(--faint);margin-top:4px;font-family:var(--mono)}
+.card.hero .v{font-size:32px}
+.v-blue{color:var(--accent)} .v-green{color:var(--green)} .v-red{color:var(--red)} .v-amber{color:var(--amber)}
+.tag{font-size:10px;padding:1px 6px;border-radius:5px;background:#F3F4F6;color:var(--muted);font-family:var(--mono)}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px 10px}
+.chart-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.chart-h b{font-size:13.5px;font-weight:600}
+select{background:#fff;border:1px solid var(--line);color:var(--ink);padding:5px 8px;border-radius:7px;font-size:12.5px}
+.seg{display:flex;gap:2px;background:#EFF1F5;border-radius:7px;padding:2px}
+.seg div{padding:4px 10px;border-radius:6px;font-size:12px;color:var(--muted);cursor:pointer}
+.seg div.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px #11182712}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);padding:6px 2px 8px}
+.legend i{display:inline-block;width:14px;height:2px;vertical-align:middle;margin-right:5px}
+#tip{position:absolute;pointer-events:none;display:none;background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 11px;font-size:12px;line-height:1.6;color:var(--ink2);box-shadow:0 8px 24px #1118271a;white-space:nowrap;z-index:5;font-variant-numeric:tabular-nums}
+
+.ctrl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+button{border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 15px;border-radius:9px;font-size:13px;cursor:pointer;font-family:inherit}
+button:hover{border-color:#D3D7E0}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:500}
+button.primary:hover{background:#1D4FD8}
+button.danger{color:var(--red);border-color:#F3D2D2}
+button.danger:hover{background:#FEF3F2}
+label.f{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:7px}
+input{background:#fff;border:1px solid var(--line);color:var(--ink);padding:7px 9px;border-radius:8px;width:86px;font-family:var(--mono);font-size:13px}
+#msg{font-size:12.5px;color:var(--muted);margin-top:10px;min-height:16px}
+
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{color:var(--faint);font-weight:500;text-align:left;padding:0 10px 8px;font-size:11.5px}
+td{padding:9px 10px;border-top:1px solid var(--line2);vertical-align:middle}
+td.mono{font-family:var(--mono);color:var(--muted);font-size:12px}
+.chip{font-size:11px;padding:2px 8px;border-radius:6px;font-family:var(--mono)}
+.chip.Fired{background:#ECFDF5;color:var(--green)}
+.chip.CandidateOpened{background:#EFF6FF;color:var(--accent)}
+.chip.CandidateExpired{background:#FEF2F2;color:var(--red)}
+.chip.SelfFunded{background:#F3F4F6;color:var(--muted)}
+.chip.other{background:#F3F4F6;color:var(--muted)}
+
+.foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);display:flex;gap:22px;flex-wrap:wrap;font-size:11.5px;color:var(--faint);font-family:var(--mono)}
+.foot a{color:var(--muted);text-decoration:none;border-bottom:1px dotted #D1D5DB}
+.foot a:hover{color:var(--accent)}
+@media (max-width:1080px){.g4{grid-template-columns:repeat(2,1fr)}.g6{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){.g4,.g6{grid-template-columns:repeat(2,1fr)}.wrap{padding:0 16px 60px}}
+</style>
+<script>window.__STATE__={"guard":{"key":"buy","label":"live build (vault wired)","addr":"0x81b65db6ae4454739edcdd97b3dae345388ab009"},"state":{"balance":0.4516,"reserves":0.1423,"debt":0,"counters":{"candidates":31,"expired":2,"fired":29},"params":{"minGapBps":100,"confirmBlocks":2},"selfFund":{"times":23,"total":2.1906},"gapBps":65,"prices":{"a":58828.85861425094,"b":58443.225591493654},"crossCostBps":35,"seen":{"a":true,"b":true}},"events":[{"kind":"Fired","block":9519116,"tx":"0xd1e8f9945445aed9f31177cac11b404d4c6bfa42dd468fb87ff43fb8985631d4","args":{"originBlock":"12235384","gapBps":"116","ageBlocks":"8"}},{"kind":"CandidateOpened","block":9519004,"tx":"0xf0bb7e3eeeed302c54baf56405f9b9ab8302039e16575be968c052b3f14dc272","args":{"originBlock":"12235376","gapBps":"116"}},{"kind":"CandidateOpened","block":9518993,"tx":"0xe07fc422c59dac9e643f60d15ceb26758014230bb4940b58b124bc4d96d9aa69","args":{"originBlock":"12235375","gapBps":"175"}},{"kind":"CandidateExpired","block":9518993,"tx":"0xdbd4dca26afa8c68376141f02488a3151824f92fe68bfd45c94717230d2d5032","args":{"originBlock":"12235375","survivedBlocks":"0","peakGapBps":"175"}}],"vault":{"addr":"0xdd22f747ba50dc9cc0e2a4793b17d5c5ad351578","usdc":1.224,"weth":0,"rounds":0,"maxRounds":200,"skipped":0,"profitUsdc":0,"totalRounds":9,"totalProfitUsdc":1.043334,"lastProfitBps":0,"tradeUsdc":1,"minProfitBps":50,"paused":false,"autoSize":true,"suggested":1.2235,"suggestedBps":30},"life":{"subscribed":true,"active":2,"at":1795939774351},"signer":{"addr":"0x133793a2AaD2C1CE4E7E9371EbCeEbb05B754435","balance":8.4837},"lasnaBlock":9521372,"at":"2026-11-29T08:10:34.664Z"};window.__HIST__={"hours":4,"poolA":"0x3289680dD4d6C10bb19b899729cda5eEF58AEfF1","poolB":"0x6Ce0896eAE6D4BD668fDe41BB784548fb8F59b50","crossCostBps":35,"fromBlock":12234367,"toBlock":12235567,"count":73,"points":[{"block":12234415,"pa":59243.32412158886,"pb":59403.28803139582,"gap":27,"t":1795924944},{"block":12234433,"pa":59245.10011918337,"pb":59403.28803139582,"gap":26,"t":1795925196},{"block":12234466,"pa":59245.06150940776,"pb":59403.28803139582,"gap":26,"t":1795925604},{"block":12234472,"pa":59245.88636556051,"pb":59403.28803139582,"gap":26,"t":1795925676},{"block":12234484,"pa":59245.69331206176,"pb":59403.28803139582,"gap":26,"t":1795925820},{"block":12234493,"pa":59245.5985408046,"pb":59403.28803139582,"gap":26,"t":1795925940},{"block":12234498,"pa":59245.5985408046,"pb":59403.22098520955,"gap":26,"t":1795926024},{"block":12234501,"pa":59245.5985408046,"pb":59403.129238042005,"gap":26,"t":1795926060},{"block":12234515,"pa":59245.52483003644,"pb":59403.129238042005,"gap":26,"t":1795926228},{"block":12234524,"pa":59245.52483003644,"pb":59403.065720938175,"gap":26,"t":1795926372},{"block":12234527,"pa":59245.52483003644,"pb":59402.935158429114,"gap":26,"t":1795926408},{"block":12234530,"pa":59245.423039277164,"pb":59402.935158429114,"gap":26,"t":1795926444},{"block":12234539,"pa":59245.423039277164,"pb":59402.81518257545,"gap":26,"t":1795926552},{"block":12234542,"pa":59245.423039277164,"pb":59402.75166614323,"gap":26,"t":1795926588},{"block":12234563,"pa":59245.282638803845,"pb":59402.75166614323,"gap":26,"t":1795926864},{"block":12234573,"pa":59245.282638803845,"pb":59402.66697777823,"gap":26,"t":1795926984},{"block":12234586,"pa":59245.18786886054,"pb":59402.66697777823,"gap":26,"t":1795927152},{"block":12234589,"pa":59245.14925897056,"pb":59402.66697777823,"gap":26,"t":1795927188},{"block":12234608,"pa":59245.110649130904,"pb":59402.66697777823,"gap":26,"t":1795927416},{"block":12234617,"pa":59245.072039341576,"pb":59402.66697777823,"gap":26,"t":1795927524},{"block":12234623,"pa":59206.550518018834,"pb":59402.66697777823,"gap":33,"t":1795927596},{"block":12234636,"pa":59206.45587194828,"pb":59402.66697777823,"gap":33,"t":1795927752},{"block":12234641,"pa":59206.45587194828,"pb":59402.57170365625,"gap":33,"t":1795927824},{"block":12234651,"pa":59206.45587194828,"pb":59405.47240835607,"gap":33,"t":1795927968},{"block":12234681,"pa":59206.45587194828,"pb":59405.40535723886,"gap":33,"t":1795928364},{"block":12234723,"pa":59206.7047567081,"pb":59405.40535723886,"gap":33,"t":1795928904},{"block":12234726,"pa":59206.7047567081,"pb":59405.29595837257,"gap":33,"t":1795928940},{"block":12234732,"pa":59206.7047567081,"pb":59405.228907653676,"gap":33,"t":1795929012},{"block":12234799,"pa":59206.7047567081,"pb":59398.658671369616,"gap":32,"t":1795929888},{"block":12234807,"pa":59206.7047567081,"pb":59398.84919481593,"gap":32,"t":1795930008},{"block":12234821,"pa":59206.7047567081,"pb":59366.02311522969,"gap":26,"t":1795930176},{"block":12234844,"pa":59206.62062641433,"pb":59366.02311522969,"gap":26,"t":1795930464},{"block":12234895,"pa":59206.62062641433,"pb":59365.942055872256,"gap":26,"t":1795931112},{"block":12234969,"pa":59206.58206677626,"pb":59365.942055872256,"gap":26,"t":1795932036},{"block":12234971,"pa":59206.58206677626,"pb":59365.857472430944,"gap":26,"t":1795932072},{"block":12234974,"pa":59206.54350718841,"pb":59365.857472430944,"gap":26,"t":1795932108},{"block":12234995,"pa":59206.44886114028,"pb":59365.857472430944,"gap":26,"t":1795932372},{"block":12235026,"pa":59206.32617226898,"pb":59365.857472430944,"gap":26,"t":1795932744},{"block":12235028,"pa":59206.32617226898,"pb":59365.663636287,"gap":26,"t":1795932768},{"block":12235058,"pa":59206.27709686283,"pb":59365.663636287,"gap":26,"t":1795933140},{"block":12235061,"pa":59206.27709686283,"pb":59365.43103458511,"gap":26,"t":1795933176},{"block":12235090,"pa":59206.14389259911,"pb":59365.43103458511,"gap":26,"t":1795933584},{"block":12235114,"pa":59206.14389259911,"pb":59361.082423219115,"gap":26,"t":1795933884},{"block":12235119,"pa":59206.105333582,"pb":59361.082423219115,"gap":26,"t":1795933956},{"block":12235148,"pa":59206.105333582,"pb":59361.001377353314,"gap":26,"t":1795934316},{"block":12235161,"pa":59246.33916870277,"pb":59361.001377353314,"gap":19,"t":1795934496},{"block":12235196,"pa":59246.33916870277,"pb":59360.89566568703,"gap":19,"t":1795934940},{"block":12235199,"pa":59246.33916870277,"pb":59360.78643069409,"gap":19,"t":1795934976},{"block":12235236,"pa":59247.378185020556,"pb":59360.78643069409,"gap":19,"t":1795935444},{"block":12235263,"pa":59247.26234693692,"pb":59360.78643069409,"gap":19,"t":1795935828},{"block":12235265,"pa":59247.26234693692,"pb":59361.011948540654,"gap":19,"t":1795935852},{"block":12235305,"pa":59247.153529755815,"pb":59361.011948540654,"gap":19,"t":1795936392},{"block":12235308,"pa":59247.153529755815,"pb":59360.77938328899,"gap":19,"t":1795936428},{"block":12235362,"pa":59247.11491730377,"pb":59360.77938328899,"gap":19,"t":1795937100},{"block":12235375,"pa":58335.8621929594,"pb":59360.77938328899,"gap":175,"t":1795937256},{"block":12235375,"pa":58335.8621929594,"pb":58388.654150280134,"gap":9,"t":1795937256},{"block":12235376,"pa":59077.77234262272,"pb":58388.654150280134,"gap":118,"t":1795937268},{"block":12235384,"pa":59077.71649974455,"pb":58388.654150280134,"gap":118,"t":1795937388},{"block":12235415,"pa":59078.13183367828,"pb":58388.654150280134,"gap":118,"t":1795937796},{"block":12235415,"pa":59037.0560251035,"pb":58388.654150280134,"gap":111,"t":1795937796},{"block":12235454,"pa":58934.548233684436,"pb":58388.654150280134,"gap":93,"t":1795938300},{"block":12235476,"pa":58771.08831537318,"pb":58388.654150280134,"gap":65,"t":1795938576},{"block":12235481,"pa":58771.08831537318,"pb":58443.48176341284,"gap":56,"t":1795938636},{"block":12235482,"pa":58771.046866912555,"pb":58443.48176341284,"gap":56,"t":1795938648},{"block":12235486,"pa":58770.991602389324,"pb":58443.48176341284,"gap":56,"t":1795938720},{"block":12235486,"pa":58567.61991910523,"pb":58443.48176341284,"gap":21,"t":1795938720},{"block":12235506,"pa":58567.61991910523,"pb":58443.290488167455,"gap":21,"t":1795938972},{"block":12235514,"pa":58567.5547460218,"pb":58443.290488167455,"gap":21,"t":1795939080},{"block":12235517,"pa":58567.67480181431,"pb":58443.290488167455,"gap":21,"t":1795939116},{"block":12235524,"pa":58405.73941520086,"pb":58443.290488167455,"gap":6,"t":1795939212},{"block":12235525,"pa":58829.879578178,"pb":58443.290488167455,"gap":66,"t":1795939224},{"block":12235547,"pa":58829.879578178,"pb":58443.225591493654,"gap":66,"t":1795939500},{"block":12235565,"pa":58828.85861425094,"pb":58443.225591493654,"gap":65,"t":1795939740}],"at":"2026-11-29T08:09:38.435Z"};</script></head>
+<body>
+
+<div class="bar">
+  <div class="bar-in">
+    <div class="brand"><span class="dot"></span><b>Confirm First</b><span>console</span></div>
+    <span class="pill live" id="livePill">live</span>
+    <span class="pill" id="lifePill">subscriptions —</span>
+    <span class="pill" id="blockPill">Lasna —</span>
+    <div class="spacer"></div>
+    <div class="tabs" id="tabs">
+      <div class="tab on" data-g="buy">Live build</div>
+      <div class="tab" data-g="throttled">Throttled</div>
+      <div class="tab" data-g="opt">Optimized</div>
+      <div class="tab" data-g="old">Legacy</div>
+    </div>
+    <a class="link" href="https://github.com/lejunlei/confirm-first" target="_blank" rel="noreferrer">repo</a>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="sec">
+    <div class="sec-h"><h2>Live</h2><span class="note" id="addr">—</span></div>
+    <div class="grid g4">
+      <div class="card hero"><div class="k">Spread <span class="tag" id="gapTag">—</span></div><div class="v v-blue" id="gap">—</div><div class="u" id="gapSub">cross-pool cost —</div></div>
+      <div class="card"><div class="k">Pool A price <span class="tag">0.05%</span></div><div class="v" id="pa">—</div><div class="u">USDC / WETH</div></div>
+      <div class="card"><div class="k">Pool B price <span class="tag">0.30%</span></div><div class="v" id="pb">—</div><div class="u">USDC / WETH</div></div>
+      <div class="card"><div class="k">Signals found</div><div class="v" id="cand">—</div><div class="u" id="candSub">—</div></div>
+    </div>
+    <div class="grid g4" style="margin-top:12px">
+      <div class="card"><div class="k">Rejected as fake</div><div class="v v-amber" id="exp">—</div><div class="u">CandidateExpired</div></div>
+      <div class="card"><div class="k">Executed</div><div class="v v-green" id="fired">—</div><div class="u" id="fireRate">—</div></div>
+      <div class="card"><div class="k">Reserves / debt</div><div class="v" id="res">—</div><div class="u" id="resSub">lREACT · debt —</div></div>
+      <div class="card"><div class="k">Contract balance</div><div class="v" id="bal">—</div><div class="u" id="fundSub">top-ups —</div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><h2>Rebalance vault</h2><span class="note" id="vaultAddr">—</span></div>
+    <div class="grid g6">
+      <div class="card"><div class="k">Rounds</div><div class="v" id="vbuys">—</div><div class="u">incl. previous builds</div></div>
+      <div class="card"><div class="k">Cumulative profit</div><div class="v v-green" id="vprofit">—</div><div class="u">USDC</div></div>
+      <div class="card"><div class="k">Last round</div><div class="v" id="vbps">—</div><div class="u">net bps</div></div>
+      <div class="card"><div class="k">Blocked by gates</div><div class="v v-amber" id="vskip">—</div><div class="u">thinEdge / paused</div></div>
+      <div class="card"><div class="k">Vault USDC</div><div class="v" id="vusdc">—</div><div class="u">available</div></div>
+      <div class="card"><div class="k">Trade size</div><div class="v" id="vamt" style="font-size:19px">—</div><div class="u" id="vamtSub">—</div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="panel">
+      <div class="chart-h">
+        <b>History</b>
+        <span class="tag" id="hinfo">—</span>
+        <div class="spacer"></div>
+        <select id="hours">
+          <option value="1">1h</option>
+          <option value="4" selected>4h</option>
+          <option value="12">12h</option>
+          <option value="24">24h</option>
+        </select>
+        <div class="seg" id="mode">
+          <div class="on" data-m="line">Line</div>
+          <div data-m="candle">Candles</div>
+        </div>
+      </div>
+      <div style="position:relative">
+        <svg id="chart" width="100%" height="280" viewBox="0 0 1200 280" preserveAspectRatio="none" style="display:block;cursor:crosshair"></svg>
+        <div id="tip"></div>
+      </div>
+      <div class="legend">
+        <span><i style="background:#4F8CFF"></i>Pool A · 0.05%</span>
+        <span><i style="background:#5EE2A0"></i>Pool B · 0.30%</span>
+        <span><i style="background:#FFB454"></i>Spread</span>
+        <span><i style="background:#FF7A7A"></i>Cross-pool cost</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><h2>Controls</h2><span class="note" id="paramNote">—</span></div>
+    <div class="panel">
+      <div class="ctrl">
+        <button class="primary" id="start">Start (subscribe)</button>
+        <button class="danger" id="stop">Stop (unsubscribe)</button>
+        <label class="f">Floor bps <input id="mg" type="number" value="100"></label>
+        <label class="f">Confirm blocks <input id="cb" type="number" value="2"></label>
+        <button id="apply">Apply</button>
+        <div class="spacer"></div>
+        <span class="note" style="font-family:var(--mono);font-size:11.5px;color:var(--faint)" id="signer">—</span>
+      </div>
+      <div id="msg"></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><h2>Recent events</h2></div>
+    <div class="panel" style="padding:14px 8px 6px">
+      <table>
+        <thead><tr><th style="width:170px">Type</th><th style="width:110px">Lasna block</th><th>Args</th><th style="width:130px">tx</th></tr></thead>
+        <tbody id="rows"><tr><td colspan="4" class="mono">loading…</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>guard <a id="lnkGuard" target="_blank" rel="noreferrer">—</a></span>
+    <span>vault <a id="lnkVault" target="_blank" rel="noreferrer">—</a></span>
+    <span>Lasna 5318007 · Sepolia 11155111</span>
+    <span id="buildAt">—</span>
+  </div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let guard = 'buy';
+let CUR = null;
+let MODE = 'line';
+const fmt = (n, d = 2) => (n == null ? '—' : Number(n).toLocaleString(undefined, { minimumFractionDigits: d, maximumFractionDigits: d }));
+const short = (a) => (a ? a.slice(0, 10) + '…' + a.slice(-6) : '—');
+
+document.querySelectorAll('#tabs .tab').forEach((el) => el.addEventListener('click', () => {
+  document.querySelectorAll('#tabs .tab').forEach((x) => x.classList.toggle('on', x === el));
+  guard = el.dataset.g;
+  refresh(); loadHistory();
+}));
+$('hours').addEventListener('change', loadHistory);
+document.querySelectorAll('#mode div').forEach((el) => el.addEventListener('click', () => {
+  MODE = el.dataset.m;
+  document.querySelectorAll('#mode div').forEach((x) => x.classList.toggle('on', x === el));
+  if (CUR) drawChart(CUR);
+}));
+$('start').onclick = () => act({ action: 'start' });
+$('stop').onclick = () => act({ action: 'stop' });
+$('apply').onclick = () => act({ action: 'params', minGapBps: Number($('mg').value), confirmBlocks: Number($('cb').value) });
+
+async function act(body) {
+  $('msg').textContent = 'submitting…';
+  try {
+    const r = await fetch('/api/action', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ guard, ...body }) });
+    const j = await r.json();
+    $('msg').textContent = j.ok ? `submitted · ${j.hash ? j.hash.slice(0, 18) + '…' : ''}` : `failed: ${j.error ?? ''}`;
+  } catch (e) { $('msg').textContent = 'request failed: ' + e.message; }
+  setTimeout(refresh, 1500);
+}
+
+function renderEvents(events) {
+  const rows = (events || []).map((e) => {
+    const k = e.kind || 'other';
+    const cls = ['Fired', 'CandidateOpened', 'CandidateExpired', 'SelfFunded'].includes(k) ? k : 'other';
+    const args = Object.entries(e.args || {}).map(([a, b]) => `${a}=${b}`).join('  ');
+    return `<tr><td><span class="chip ${cls}">${k}</span></td><td class="mono">${e.block}</td><td class="mono" style="max-width:520px;overflow:hidden;text-overflow:ellipsis">${args}</td><td class="mono">${e.tx ? e.tx.slice(0, 12) + '…' : '—'}</td></tr>`;
+  }).join('');
+  $('rows').innerHTML = rows || '<tr><td colspan="4" class="mono">no events in window</td></tr>';
+}
+
+async function refresh() {
+  try {
+    let d;
+    if (window.__STATE__) { d = window.__STATE__; window.__STATE__ = null; }
+    else d = await (await fetch('/api/state?guard=' + guard)).json();
+    const s = d.state || {}, c = s.counters || {}, p = s.params || {}, sx = s.prices || {};
+    $('addr').textContent = `${d.guard.label} · ${d.guard.addr}`;
+    $('blockPill').textContent = `Lasna #${d.lasnaBlock ?? '—'}`;
+    $('gap').textContent = s.gapBps == null ? '—' : (s.gapBps / 100).toFixed(2) + '%';
+    $('gapTag').textContent = s.gapBps >= (s.crossCostBps ?? 35) ? 'above cost' : 'below cost';
+    $('gapSub').textContent = `cross-pool cost ${s.crossCostBps ?? 35} bps · net ${s.gapBps == null ? '—' : Math.round(s.gapBps - (s.crossCostBps ?? 35))} bps`;
+    $('pa').textContent = fmt(sx.a, 1);
+    $('pb').textContent = fmt(sx.b, 1);
+    $('cand').textContent = c.candidates ?? '—';
+    $('candSub').textContent = `pools seen A=${s.seen?.a ? 'Y' : 'N'} B=${s.seen?.b ? 'Y' : 'N'}`;
+    $('exp').textContent = c.expired ?? '—';
+    $('fired').textContent = c.fired ?? '—';
+    const tot = (c.candidates || 0);
+    $('fireRate').textContent = tot ? `fire rate ${Math.round((c.fired / tot) * 100)}%` : '—';
+    $('res').textContent = `${fmt(s.reserves, 4)}`;
+    $('resSub').textContent = `lREACT · debt ${fmt(s.debt, 6)}`;
+    $('bal').textContent = fmt(s.balance, 4);
+    $('fundSub').textContent = `top-ups ${s.selfFund?.times ?? 0} · ${fmt(s.selfFund?.total, 3)}`;
+    $('paramNote').textContent = `floor ${p.minGapBps ?? '—'} bps · confirm ${p.confirmBlocks ?? '—'} blocks`;
+    $('mg').value = p.minGapBps ?? 100;
+    $('cb').value = p.confirmBlocks ?? 2;
+    $('signer').textContent = `signer ${short(d.signer?.addr)} · ${fmt(d.signer?.balance, 4)} lREACT`;
+
+    if (d.vault) {
+      $('vaultAddr').textContent = d.vault.addr;
+      $('vbuys').textContent = d.vault.totalRounds ?? '—';
+      $('vprofit').textContent = fmt(d.vault.totalProfitUsdc, 4);
+      $('vbps').textContent = d.vault.lastProfitBps == null ? '—' : d.vault.lastProfitBps;
+      $('vskip').textContent = d.vault.skipped ?? '—';
+      $('vusdc').textContent = fmt(d.vault.usdc, 4);
+      $('vamt').textContent = d.vault.autoSize ? (d.vault.suggested > 0 ? `auto ${fmt(d.vault.suggested, 4)}` : 'auto · idle') : fmt(d.vault.tradeUsdc, 2);
+      $('vamtSub').textContent = d.vault.autoSize ? `sized from gap · floor ${d.vault.minProfitBps} bps` : `profit floor ${d.vault.minProfitBps} bps`;
+      $('lnkVault').textContent = short(d.vault.addr);
+      $('lnkVault').href = `https://sepolia.etherscan.io/address/${d.vault.addr}`;
+    }
+    $('lnkGuard').textContent = short(d.guard.addr);
+    $('lnkGuard').href = `https://lasna.reactscan.net/address/${d.guard.addr}`;
+    $('buildAt').textContent = d.at ? `updated ${new Date(d.at).toLocaleTimeString()}` : '';
+    $('livePill').textContent = 'live';
+    if (d.life) {
+      const l = d.life;
+      const pill = $('lifePill');
+      if (l.subscribed === true) {
+        pill.textContent = `subscriptions ${l.active}/2`;
+        pill.style.color = 'var(--green)';
+        pill.style.borderColor = '#CFE9DE';
+        pill.style.background = '#F2FBF7';
+      } else if (l.subscribed === false) {
+        pill.textContent = 'not subscribed';
+        pill.style.color = 'var(--red)';
+        pill.style.borderColor = '#F3D2D2';
+        pill.style.background = '#FEF3F2';
+      } else {
+        pill.textContent = 'subscriptions ?';
+        pill.style.color = 'var(--faint)';
+      }
+    }
+    renderEvents(d.events);
+  } catch (e) {
+    $('livePill').textContent = 'offline';
+  }
+}
+
+async function loadHistory() {
+  try {
+    const hours = $('hours').value;
+    if (window.__HIST__) { CUR = window.__HIST__; drawChart(CUR); window.__HIST__ = null; return; }
+    const d = await (await fetch(`/api/history?hours=${hours}`)).json();
+    CUR = d;
+    drawChart(d);
+  } catch (e) { $('hinfo').textContent = 'history unavailable'; }
+}
+
+function fmtTime(t) {
+  if (!t) return '—';
+  const d = new Date(t * 1000);
+  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+}
+
+function drawChart(d) {
+  const svg = $('chart');
+  const pts = (d.points || []).filter((p) => p.pa != null && p.pb != null);
+  $('hinfo').textContent = `${pts.length} trades · ${d.hours}h`;
+  if (pts.length < 2) { svg.innerHTML = '<text x="24" y="34" fill="#9CA3AF" font-size="13">not enough trades in window</text>'; return; }
+
+  const W = 1200, H = 280, P = { l: 66, r: 58, t: 18, b: 34 };
+  const iw = W - P.l - P.r, ih = H - P.t - P.b;
+  const pas = pts.map((p) => p.pa), pbs = pts.map((p) => p.pb), gaps = pts.map((p) => p.gap);
+  const pMin = Math.min(...pas, ...pbs), pMax = Math.max(...pas, ...pbs);
+  const gMax = Math.max(1, ...gaps, d.crossCostBps || 35) * 1.15;
+  const px = (i) => P.l + (i / (pts.length - 1)) * iw;
+  const py = (v) => P.t + ih - ((v - pMin) / Math.max(1e-9, pMax - pMin)) * ih;
+  const gy = (v) => P.t + ih - (v / gMax) * ih;
+  const line = (arr, f) => arr.map((v, i) => `${px(i).toFixed(1)},${f(v).toFixed(1)}`).join(' ');
+
+  let grid = '';
+  [0, 0.25, 0.5, 0.75, 1].forEach((f) => {
+    const y = P.t + ih * f;
+    grid += `<line x1="${P.l}" y1="${y}" x2="${P.l + iw}" y2="${y}" stroke="#EEF0F4"/>
+      <text x="${P.l - 10}" y="${y + 4}" fill="#9CA3AF" font-size="10.5" text-anchor="end" font-family="ui-monospace,monospace">${(pMax - (pMax - pMin) * f).toFixed(0)}</text>
+      <text x="${P.l + iw + 10}" y="${y + 4}" fill="#F59E0B" font-size="10.5" font-family="ui-monospace,monospace">${(gMax * (1 - f)).toFixed(0)}bp</text>`;
+  });
+  let xlab = '';
+  for (let k = 0; k <= 3; k++) {
+    const i = Math.round((k / 3) * (pts.length - 1));
+    xlab += `<text x="${px(i)}" y="${H - 10}" fill="#9CA3AF" font-size="10.5" text-anchor="${k === 0 ? 'start' : k === 3 ? 'end' : 'middle'}" font-family="ui-monospace,monospace">${fmtTime(pts[i].t)}</text>`;
+  }
+  const costBps = d.crossCostBps || 35;
+  const cost = `<line x1="${P.l}" y1="${gy(costBps)}" x2="${P.l + iw}" y2="${gy(costBps)}" stroke="#FF7A7A" stroke-width="1" stroke-dasharray="5 4"/>
+    <text x="${P.l + 8}" y="${gy(costBps) - 6}" fill="#EF4444" font-size="10.5" font-family="ui-monospace,monospace">cross-pool cost ${costBps}bps</text>`;
+
+  let body = '';
+  if (MODE === 'line') {
+    const area = `${P.l},${P.t + ih} ${line(gaps, gy)} ${P.l + iw},${P.t + ih}`;
+    body = `<polygon points="${area}" fill="#FFB454" opacity="0.10"/>
+      <polyline points="${line(gaps, gy)}" fill="none" stroke="#FFB454" stroke-width="1.5"/>
+      <polyline points="${line(pas, py)}" fill="none" stroke="#4F8CFF" stroke-width="2"/>
+      <polyline points="${line(pbs, py)}" fill="none" stroke="#5EE2A0" stroke-width="2"/>`;
+  } else {
+    const K = Math.min(72, Math.max(16, Math.floor(pts.length / 2)));
+    const per = pts.length / K;
+    let c = '';
+    for (let k = 0; k < K; k++) {
+      const a = Math.floor(k * per), b = Math.max(a + 1, Math.floor((k + 1) * per));
+      const seg = pts.slice(a, Math.min(b, pts.length));
+      if (!seg.length) continue;
+      const gs = seg.map((p) => p.gap);
+      const o = gs[0], cl = gs[gs.length - 1], hi = Math.max(...gs), lo = Math.min(...gs);
+      const x = P.l + ((k + 0.5) / K) * iw, bw = Math.max(1.8, (iw / K) * 0.6);
+      const up = cl >= o, col = up ? '#10B981' : '#EF4444';
+      const yO = gy(o), yC = gy(cl);
+      c += `<line x1="${x}" y1="${gy(hi)}" x2="${x}" y2="${gy(lo)}" stroke="${col}" stroke-width="1"/>
+        <rect x="${(x - bw / 2).toFixed(1)}" y="${Math.min(yO, yC).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1.2, Math.abs(yC - yO)).toFixed(1)}" fill="${col}" opacity="0.85"/>`;
+    }
+    body = c;
+  }
+
+  svg.innerHTML = `${grid}${cost}${body}
+    <g id="cursor" style="display:none">
+      <line id="cx" x1="0" y1="${P.t}" x2="0" y2="${P.t + ih}" stroke="#9CA3AF" stroke-dasharray="3 3"/>
+      <circle id="cd" r="4" fill="#fff" stroke="#111827" stroke-width="1.5"/>
+    </g>${xlab}`;
+
+  const tip = $('tip');
+  svg.onmousemove = (ev) => {
+    const r = svg.getBoundingClientRect();
+    const mx = ((ev.clientX - r.left) / r.width) * W;
+    if (mx < P.l || mx > P.l + iw) { tip.style.display = 'none'; const c = $('cursor'); if (c) c.style.display = 'none'; return; }
+    const i = Math.max(0, Math.min(pts.length - 1, Math.round(((mx - P.l) / iw) * (pts.length - 1))));
+    const p = pts[i], x = px(i);
+    const cur = $('cursor'); if (cur) cur.style.display = '';
+    const cx = $('cx'), cd = $('cd');
+    if (cx) { cx.setAttribute('x1', x); cx.setAttribute('x2', x); }
+    if (cd) { cd.setAttribute('cx', x); cd.setAttribute('cy', gy(p.gap)); }
+    const col = p.gap >= costBps ? '#059669' : '#B45309';
+    tip.innerHTML = `<b>block ${p.block}</b> <span style="color:#9CA3AF">${fmtTime(p.t)}</span><br>
+      A <span style="color:#4F8CFF">${p.pa.toFixed(1)}</span> · B <span style="color:#059669">${p.pb.toFixed(1)}</span><br>
+      spread <b style="color:${col}">${p.gap} bps</b> <span style="color:#9CA3AF">/ cost ${costBps}</span>`;
+    tip.style.display = 'block';
+    const left = (x / W) * r.width;
+    tip.style.left = Math.min(r.width - 190, Math.max(0, left + 14)) + 'px';
+    tip.style.top = '16px';
+  };
+  svg.onmouseleave = () => { tip.style.display = 'none'; const c = $('cursor'); if (c) c.style.display = 'none'; };
+}
+
+refresh();
+loadHistory();
+setInterval(refresh, 8000);
+setInterval(() => { if (!window.__HIST__) loadHistory(); }, 60000);
+</script>
+<script>
+  (function(){
+    var i = 0;
+    var btns = document.querySelectorAll('.cmode');
+    if (btns[i]) btns[i].click();
+  })();
+</script></body>
+</html>

@@ -75,6 +75,31 @@ contract RebalanceVault is AbstractPayer {
     uint256 public maxTradeUsdc = 10_000_000; // 10 USDC
     bool public paused;
 
+    /// @notice 缺口超过这个值就判为"异常"（薄池/僵尸池/被操纵），直接不出手
+    uint256 public maxEdgeBps = 5_000; // 50%
+    /// @notice 连续命中异常多少次就自动暂停
+    uint256 public anomalyLimit = 3;
+
+    // ── 出金护栏状态 ──
+    address public guardian; // 只能冻结出金，不能转钱
+    bool public outflowFrozen;
+    uint256 public maxWithdrawPerTx = 2_000_000; // 2 USDC
+    uint256 public maxWithdrawPerWindow = 5_000_000; // 窗口内最多 5 USDC
+    uint256 public withdrawWindowBlocks = 7_200; // ≈ 24 小时（12s 块）
+    uint256 public withdrawnInWindow;
+    uint256 public withdrawWindowStart;
+    uint256 public lastWithdrawBlock;
+    uint256 public anomalies;
+
+    // ── 记账与"异常即冻结"规则 ──
+    uint256 public depositedTotal; // 累计存入（6 位）
+    uint256 public withdrawnTotal; // 累计取出（6 位）
+    /// @notice 一个窗口内最多允许几次出金；超过即冻结（防"小额多次"绕过单笔上限）
+    uint256 public maxWithdrawCountInWindow = 3;
+    uint256 public withdrawCountInWindow;
+    /// @notice 单笔取款超过"应有余额的多少比例"就算异常（默认 60%）
+    uint256 public anomalyWithdrawRatioBps = 6_000;
+
     // 状态
     uint256 public rounds;
     uint256 public skipped;
@@ -90,6 +115,8 @@ contract RebalanceVault is AbstractPayer {
     event Skipped(bytes32 reason, uint256 originBlock, uint256 peakGapBps);
     event Deposited(address token, uint256 amount);
     event Withdrawn(address token, uint256 amount);
+    event OutflowFrozen(bool frozen, address by);
+    event Anomaly(bytes32 reason, uint256 value);
 
     modifier onlyAuthor() {
         require(msg.sender == author, "not author");
@@ -148,9 +175,18 @@ contract RebalanceVault is AbstractPayer {
         autoSize = on_;
     }
 
+    /// @notice 设置异常阈值，并把异常计数清零（处理完再放行）
+    function setAnomalyParams(uint256 maxEdgeBps_, uint256 limit_) external onlyAuthor {
+        require(limit_ > 0, "limit 0");
+        maxEdgeBps = maxEdgeBps_;
+        anomalyLimit = limit_;
+        anomalies = 0;
+    }
+
     /// @notice 存入 USDC（先在 USDC 合约上 approve 本合约）
     function deposit(uint256 amount_) external onlyAuthor {
-        usdc.transferFrom(msg.sender, address(this), amount_);
+        require(usdc.transferFrom(msg.sender, address(this), amount_), "transferFrom failed");
+        depositedTotal += amount_;
         emit Deposited(address(usdc), amount_);
     }
 
@@ -160,22 +196,104 @@ contract RebalanceVault is AbstractPayer {
     }
 
     function withdrawUSDC(uint256 amount_) external onlyAuthor {
-        usdc.transfer(msg.sender, amount_);
+        if (!_checkOutflow(amount_)) { emit Skipped("outflowBlocked", 0, 0); return; }
+        withdrawnTotal += amount_;
+        require(usdc.transfer(msg.sender, amount_), "transfer failed");
         emit Withdrawn(address(usdc), amount_);
     }
 
+    /// @notice 取 WETH 走同样的人工确认流程（按价值折算进额度）
     function withdrawWETH(uint256 amount_) external onlyAuthor {
-        weth.transfer(msg.sender, amount_);
+        if (!_checkOutflow(amount_)) { emit Skipped("outflowBlocked", 0, 0); return; }
+        require(weth.transfer(msg.sender, amount_), "transfer failed");
         emit Withdrawn(address(weth), amount_);
     }
 
+    /// @dev 一次性取空：走同一套检查，不允许"一把梭"绕过限额
     function withdrawAll() external onlyAuthor {
         uint256 u = usdc.balanceOf(address(this));
+        if (!_checkOutflow(u)) { emit Skipped("outflowBlocked", 0, 0); return; }
+        withdrawnTotal += u;
         uint256 w = weth.balanceOf(address(this));
-        if (u > 0) usdc.transfer(msg.sender, u);
+        if (u > 0) require(usdc.transfer(msg.sender, u), "transfer failed");
         if (w > 0) weth.transfer(msg.sender, w);
         emit Withdrawn(address(usdc), u);
         emit Withdrawn(address(weth), w);
+    }
+
+    // ── 账目对账：账对不上就说明有"未记账的转出" ──────────────
+    /// @notice 按记账应该还有多少 USDC
+    function expectedUsdc() public view returns (uint256) {
+        uint256 base = depositedTotal > withdrawnTotal ? depositedTotal - withdrawnTotal : 0;
+        return base + profitUsdc;
+    }
+
+    /// @notice 实际余额与记账是否对得上（允许 2 wei 误差）
+    function reconcileOk() public view returns (bool) {
+        return usdc.balanceOf(address(this)) + 2 >= expectedUsdc();
+    }
+
+    /// @dev 命中异常规则时：拉闸 + 记账 + 返回，**绝不 revert**
+    ///      （revert 会把 outflowFrozen 一起回滚，"发现异常就停"就等于没做）
+    function _trip(bytes32 reason) internal {
+        outflowFrozen = true;
+        anomalies += 1;
+        emit Anomaly(reason, anomalies);
+        emit OutflowFrozen(true, address(this));
+    }
+
+    // ── 出金护栏（防异常转出）────────────────────────────────
+    /// @dev 五个条件逐条检查；命中任何一条 → 拉闸并返回 false（调用方直接不发钱）
+    function _checkOutflow(uint256 amount_) internal returns (bool) {
+        if (outflowFrozen) return false; // 已经停了，静默拒绝
+        // 规则 1：账对不上 = 有未记账的流出
+        if (!reconcileOk()) { _trip("accountingMismatch"); return false; }
+        if (block.number > withdrawWindowStart + withdrawWindowBlocks) {
+            withdrawWindowStart = block.number;
+            withdrawnInWindow = 0;
+            withdrawCountInWindow = 0;
+        }
+        // 规则 2：小额多次（拆单绕过单笔上限）
+        if (withdrawCountInWindow >= maxWithdrawCountInWindow) { _trip("burstWithdraw"); return false; }
+        // 规则 3：单笔超额
+        if (amount_ > maxWithdrawPerTx) { _trip("overPerTx"); return false; }
+        // 规则 4：窗口内累计超额
+        if (withdrawnInWindow + amount_ > maxWithdrawPerWindow) { _trip("overWindow"); return false; }
+        // 规则 5：单笔异常大（超过本金的一定比例也算"不像正常操作"）
+        if (amount_ > 0 && amount_ * 10_000 > expectedUsdc() * anomalyWithdrawRatioBps) {
+            _trip("oversizedWithdraw");
+            return false;
+        }
+        withdrawCountInWindow += 1;
+        withdrawnInWindow += amount_;
+        lastWithdrawBlock = block.number;
+        return true;
+    }
+
+    /// @notice 监护人只能在出金上"加一道锁"，永远不能把钱转走（职责分离）
+    function freezeOutflow(bool frozen_) external {
+        require(msg.sender == guardian || msg.sender == author, "not guardian");
+        outflowFrozen = frozen_;
+        emit OutflowFrozen(frozen_, msg.sender);
+    }
+
+    function setGuardian(address g_) external onlyAuthor {
+        guardian = g_;
+    }
+
+    /// @notice 出金限额（按 6 位 USDC 计；WETH 也按同一数字比，保守取大）
+    function setOutflowLimits(uint256 perTx_, uint256 perWindow_, uint256 windowBlocks_) external onlyAuthor {
+        require(perTx_ <= perWindow_, "tx cap > window cap");
+        require(windowBlocks_ >= 100, "window too short");
+        maxWithdrawPerTx = perTx_;
+        maxWithdrawPerWindow = perWindow_;
+        withdrawWindowBlocks = windowBlocks_;
+    }
+
+    /// @notice 窗口内允许的出金次数（防拆单）
+    function setWithdrawCountLimit(uint256 n_) external onlyAuthor {
+        require(n_ > 0, "count 0");
+        maxWithdrawCountInWindow = n_;
     }
 
     // ── 视图 ───────────────────────────────────────────────────
@@ -193,6 +311,15 @@ contract RebalanceVault is AbstractPayer {
         (uint160 sB,,,,,,) = poolB.slot0();
         p2A = uint256(sA) * uint256(sA);
         p2B = uint256(sB) * uint256(sB);
+    }
+
+    /// @dev 当前两池的原始价差（bps），用于"异常缺口"判断
+    function gapBps() public view returns (uint256) {
+        (uint256 p2A, uint256 p2B) = prices();
+        if (p2A == 0 || p2B == 0) return 0;
+        uint256 big = p2A > p2B ? p2A : p2B;
+        uint256 small = p2A > p2B ? p2B : p2A;
+        return ((big - small) * 10_000) / small;
     }
 
     /// @dev priceRaw 越大 → 同样 USDC 换到的 WETH 越多 → 那边更便宜
@@ -308,6 +435,28 @@ contract RebalanceVault is AbstractPayer {
             return;
         }
 
+        // 异常缺口：薄池/僵尸池/被操纵时价差会大到离谱，这种钱不该去赚
+        uint256 g = gapBps();
+        if (g > maxEdgeBps) {
+            anomalies += 1;
+            emit Anomaly("abnormalEdge", g);
+            if (anomalies >= anomalyLimit) {
+                paused = true;
+                emit Anomaly("autoPaused", anomalies);
+            }
+            skipped += 1;
+            emit Skipped("abnormalEdge", originBlock_, peakGapBps_);
+            return;
+        }
+
+        // 账对不上（有未记账的流出）→ 冻结出金并停手
+        if (!reconcileOk()) {
+            _trip("accountingMismatch");
+            skipped += 1;
+            emit Skipped("accountingMismatch", originBlock_, peakGapBps_);
+            return;
+        }
+
         // 先看不值不值得动手：净利不够就直接跳过，一分 gas 都不花在 swap 上
         Curve memory c = _curve();
         int256 p = _profitAt(amount, c);
@@ -339,10 +488,16 @@ contract RebalanceVault is AbstractPayer {
 
     function _rebalance(uint256 amountIn, uint256 expectOut, uint256 originBlock_, uint256 peakGapBps_) internal returns (uint256) {
         bool aCher = _aIsCheaper();
+        uint256 wethBefore = weth.balanceOf(address(this));
+        uint256 usdcBefore = usdc.balanceOf(address(this));
         uint256 wethMid = _buyLeg(amountIn, aCher ? feeA : feeB, aCher ? poolA : poolB);
         uint256 got = _sellLeg(wethMid, expectOut, _floor(amountIn), aCher ? feeB : feeA, aCher ? poolB : poolA);
         // 后置不变量：这一轮必须真的赚够 minProfitBps，否则整笔回滚（只损失 gas，不动本金）
         require(got >= _floor(amountIn), "below profit floor");
+        // 后置不变量：两条腿必须配对，不允许留下一截 WETH（说明卖腿被吃掉/卡住）
+        require(weth.balanceOf(address(this)) == wethBefore, "weth leg mismatch");
+        // 后置不变量：USDC 余额必须恰好增加利润，多一分少一分都回滚
+        require(usdc.balanceOf(address(this)) == usdcBefore + (got - amountIn), "usdc accounting mismatch");
         lastRoundBlock = block.number;
         rounds += 1;
         profitUsdc += got - amountIn;

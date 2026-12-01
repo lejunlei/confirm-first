@@ -1,0 +1,28 @@
+{
+  "at": "2026-11-29T11:41:33.880Z",
+  "guard": "0x81b65db6ae4454739edcdd97b3dae345388ab009",
+  "steps": [
+    {
+      "step": "to-breaker",
+      "hash": "0x00b02cdddcfc2eeb3c419e9e730fa8eb352842f26d3519c7895558fb5a605a87",
+      "block": 9533048,
+      "ok": true,
+      "recorder": "0x895Eb804B8255386011CC45055117aFc1BEf37F5",
+      "headBefore": 9533043
+    },
+    {
+      "step": "to-rebalance",
+      "hash": "0x7e0ae886b3081f59da28670b0a2c3a9683bdcc596668a792085446720b364ffe",
+      "block": 9533056,
+      "ok": true,
+      "recorder": "0xdd22f747Ba50DC9cc0e2A4793B17d5C5ad351578"
+    }
+  ],
+  "guardState": {
+    "minGapBps": 100,
+    "confirmBlocks": 2,
+    "cooldownBlocks": 600,
+    "firedCount": 30,
+    "candidateCount": 33
+  }
+}
