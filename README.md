@@ -30,6 +30,8 @@ Strategy switch, one transaction, guard unchanged: [`0x00b02cdd…`](https://las
 
 Machine-readable copy: [`demo/evidence.json`](demo/evidence.json). Video script and shot list: [`demo/video-handoff-final.md`](demo/video-handoff-final.md).
 
+**Console, as a static snapshot:** https://lejunlei.github.io/confirm-first/ — a point-in-time capture of the running console (ledger, spread, strategy slot), not a live connection. The footer says when it was taken.
+
 **Two limits, stated up front.** It needs fast chains — two blocks is 0.4 s on Base and 24 s on a 12-second chain, so on a slow chain the wait costs more than the signal is worth. And it only sees whether a gap survived N blocks; it does not check liquidity and has no direction awareness.
 
 

@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Confirm First · Console</title>
+<style>
+:root{
+  --bg:#F7F8FA; --card:#FFFFFF; --line:#E7E9EE; --line2:#EEF0F4;
+  --panel:#F2F5F9; --panel-edge:#E1E8F1;
+  --tint:#E9F3EF; --tint-edge:#CFE3DC;
+  --ink:#111827; --ink2:#374151; --muted:#6B7280; --faint:#9CA3AF;
+  --accent:#2563EB; --green:#0F766E; --amber:#B07A0E; --red:#C2410C;
+  --mono:"SF Mono",Consolas,"JetBrains Mono",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;-webkit-font-smoothing:antialiased}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-9999px;top:8px;z-index:100;background:#fff;border:1px solid var(--line);padding:8px 14px;border-radius:8px;font-size:13px}
+.skip:focus{left:16px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px 72px}
+
+.bar{position:sticky;top:0;z-index:20;background:rgba(247,248,250,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1240px;margin:0 auto;padding:14px 28px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:9px}
+.brand b{font-size:16px;letter-spacing:-.2px}
+.brand span{font-size:12px;color:var(--faint)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px #05966915;display:inline-block}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border:1px solid var(--line);border-radius:999px;font-size:11.5px;color:var(--muted);background:#fff;font-family:var(--mono)}
+.pill.live{color:var(--green);border-color:#CFE9DE;background:#F2FBF7}
+.spacer{flex:1}
+.tabs{display:flex;gap:4px;background:#EFF1F5;border-radius:9px;padding:3px}
+.tab{padding:5px 11px;border-radius:7px;font-size:12.5px;color:var(--muted);cursor:pointer;white-space:nowrap;background:transparent;border:0;font-family:inherit;touch-action:manipulation;transition:background-color .15s,color .15s,box-shadow .15s}
+.tab:hover{color:var(--ink)}
+.tab.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px #1118270f}
+a.link{color:var(--accent);text-decoration:none;font-size:12.5px}
+a.link:hover{text-decoration:underline}
+
+.sec{margin-top:30px}
+.sec-h{display:flex;align-items:baseline;gap:10px;margin:0 0 12px}
+.sec-h h2{font-size:13px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--faint);margin:0}
+.sec-h .note{font-size:12px;color:var(--faint);font-family:var(--mono)}
+
+.grid{display:grid;gap:0}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g6{grid-template-columns:repeat(6,1fr)}
+/* 指标不再是"卡片套件"：合并成一块仪表盘，靠发丝线分隔 */
+.grid{background:var(--panel);border:1px solid var(--panel-edge);border-radius:9px;overflow:hidden}
+.grid .card{border:0;border-radius:0;background:transparent;box-shadow:none;border-right:1px solid var(--panel-edge);border-top:1px solid var(--panel-edge)}
+.grid .card:nth-child(-n+4),.g4 .card:nth-child(-n+4){border-top:0}
+.g4 .card:nth-child(4n),.g6 .card:nth-child(6n){border-right:0}
+.grid .card:nth-child(-n+6){border-top:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px 15px}
+.card .k{font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:6px;min-width:0}
+.card .v{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:26px;font-weight:600;letter-spacing:-.5px;margin-top:7px;line-height:1.15}
+.card .u{font-size:11px;color:var(--faint);margin-top:4px;font-family:var(--mono);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card.hero .v{font-size:32px}
+.card.hero{background:var(--tint)}
+.v-blue{color:var(--accent)} .v-green{color:var(--green)} .v-red{color:var(--red)} .v-amber{color:var(--amber)}
+.tag{font-size:10px;padding:1px 6px;border-radius:5px;background:#F3F4F6;color:var(--muted);font-family:var(--mono)}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px 10px}
+.panel.tinted{background:var(--tint);border-color:var(--tint-edge)}
+.panel.cool{background:var(--panel);border-color:var(--panel-edge)}
+.chart-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.chart-h b{font-size:13.5px;font-weight:600}
+select{background:#fff;border:1px solid var(--line);color:var(--ink);padding:5px 8px;border-radius:7px;font-size:12.5px}
+.seg{display:flex;gap:2px;background:#EFF1F5;border-radius:7px;padding:2px}
+.seg button{padding:4px 10px;border-radius:6px;font-size:12px;color:var(--muted);cursor:pointer;border:0;background:transparent;font-family:inherit;touch-action:manipulation;transition:background-color .15s,color .15s,box-shadow .15s}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px #11182712}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);padding:6px 2px 8px}
+.legend i{display:inline-block;width:14px;height:2px;vertical-align:middle;margin-right:5px}
+#tip{position:absolute;pointer-events:none;display:none;background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 11px;font-size:12px;line-height:1.6;color:var(--ink2);box-shadow:0 8px 24px #1118271a;white-space:nowrap;z-index:5;font-variant-numeric:tabular-nums}
+
+.ctrl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+button{border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 15px;border-radius:9px;font-size:13px;cursor:pointer;font-family:inherit;touch-action:manipulation;transition:background-color .16s,border-color .16s,color .16s}
+button:hover{border-color:#D3D7E0}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:500}
+button.primary:hover{background:#1D4FD8}
+button.danger{color:var(--red);border-color:#F3D2D2}
+button.danger:hover{background:#FEF3F2}
+label.f{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:7px}
+input{background:#fff;border:1px solid var(--line);color:var(--ink);padding:7px 9px;border-radius:8px;width:86px;font-family:var(--mono);font-size:13px}
+#msg{font-size:12.5px;color:var(--muted);margin-top:10px;min-height:16px}
+
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{color:var(--faint);font-weight:500;text-align:left;padding:0 10px 8px;font-size:11.5px}
+td{padding:9px 10px;border-top:1px solid var(--line2);vertical-align:middle}
+td.mono{font-family:var(--mono);color:var(--muted);font-size:12px}
+.chip{font-size:11px;padding:2px 8px;border-radius:6px;font-family:var(--mono)}
+.chip.Fired{background:#ECFDF5;color:var(--green)}
+.chip.CandidateOpened{background:#EFF6FF;color:var(--accent)}
+.chip.CandidateExpired{background:#FEF2F2;color:var(--red)}
+.chip.SelfFunded{background:#F3F4F6;color:var(--muted)}
+.chip.other{background:#F3F4F6;color:var(--muted)}
+
+.foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);display:flex;gap:22px;flex-wrap:wrap;font-size:11.5px;color:var(--faint);font-family:var(--mono)}
+.foot a{color:var(--muted);text-decoration:none;border-bottom:1px dotted #D1D5DB}
+.foot a:hover{color:var(--accent)}
+@media (max-width:1080px){.g4{grid-template-columns:repeat(2,1fr)}.g6{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){.g4,.g6{grid-template-columns:repeat(2,1fr)}.wrap{padding:0 16px 60px}}
+</style>
+<script>window.__STATE__={"guard":{"key":"buy","label":"live build (vault wired)","addr":"0x81b65db6ae4454739edcdd97b3dae345388ab009"},"state":{"balance":0,"reserves":1.005,"debt":0,"counters":{"candidates":40,"expired":6,"fired":34},"params":{"minGapBps":100,"confirmBlocks":2},"selfFund":{"times":28,"total":2.6422},"gapBps":28,"prices":{"a":51456.37227738545,"b":51601.69067779337},"crossCostBps":35,"seen":{"a":true,"b":true}},"events":[],"vault":{"addr":"0xdd22f747ba50dc9cc0e2a4793b17d5c5ad351578","usdc":1.224,"weth":0,"rounds":0,"maxRounds":200,"skipped":1,"profitUsdc":0,"totalRounds":9,"totalProfitUsdc":1.043334,"lastProfitBps":0,"tradeUsdc":1,"minProfitBps":50,"paused":false,"autoSize":true,"suggested":0,"suggestedBps":0},"life":{"subscribed":true,"active":2,"at":1796306301763},"signer":{"addr":"0x133793a2AaD2C1CE4E7E9371EbCeEbb05B754435","balance":4.0457},"lasnaBlock":9859092,"at":"2026-12-03T14:00:09.985Z"};window.__HIST__={"hours":4,"poolA":"0x3289680dD4d6C10bb19b899729cda5eEF58AEfF1","poolB":"0x6Ce0896eAE6D4BD668fDe41BB784548fb8F59b50","crossCostBps":35,"fromBlock":12262251,"toBlock":12263451,"count":89,"points":[{"block":12262299,"pa":47675.55677541413,"pb":47654.81369136141,"gap":4,"t":1796290608},{"block":12262302,"pa":47675.55677541413,"pb":47654.7432910461,"gap":4,"t":1796290608},{"block":12262304,"pa":47675.49767856083,"pb":47654.7432910461,"gap":4,"t":1796290692},{"block":12262316,"pa":47675.49767856083,"pb":47654.79098155955,"gap":4,"t":1796290692},{"block":12262331,"pa":47675.49767856083,"pb":47658.186337217696,"gap":3,"t":1796291052},{"block":12262353,"pa":47675.44767364555,"pb":47658.186337217696,"gap":3,"t":1796291052},{"block":12262354,"pa":47660.294199370444,"pb":47658.186337217696,"gap":0,"t":1796291352},{"block":12262356,"pa":47645.14808493186,"pb":47658.186337217696,"gap":2,"t":1796291352},{"block":12262385,"pa":47644.32179737251,"pb":47658.186337217696,"gap":2,"t":1796291808},{"block":12262386,"pa":47645.15716517413,"pb":47658.186337217696,"gap":2,"t":1796291808},{"block":12262411,"pa":47645.37055186394,"pb":47658.186337217696,"gap":2,"t":1796292156},{"block":12262429,"pa":47645.38644243859,"pb":47658.186337217696,"gap":2,"t":1796292156},{"block":12262434,"pa":47645.26612835139,"pb":47658.186337217696,"gap":2,"t":1796292504},{"block":12262436,"pa":47645.222997034136,"pb":47658.186337217696,"gap":2,"t":1796292504},{"block":12262439,"pa":47645.19121611349,"pb":47658.186337217696,"gap":2,"t":1796292564},{"block":12262440,"pa":47645.000531479986,"pb":47658.186337217696,"gap":2,"t":1796292564},{"block":12262459,"pa":47250.51386115087,"pb":47658.186337217696,"gap":86,"t":1796292852},{"block":12262459,"pa":47250.51386115087,"pb":47368.17000133057,"gap":24,"t":1796292852},{"block":12262460,"pa":47259.87035388806,"pb":47368.17000133057,"gap":22,"t":1796292864},{"block":12262464,"pa":47266.8666968954,"pb":47368.17000133057,"gap":21,"t":1796292864},{"block":12262465,"pa":47338.50610657261,"pb":47368.17000133057,"gap":6,"t":1796292924},{"block":12262466,"pa":47341.43967117014,"pb":47368.17000133057,"gap":5,"t":1796292924},{"block":12262467,"pa":47346.42913468198,"pb":47368.17000133057,"gap":4,"t":1796292948},{"block":12262468,"pa":47270.05281908432,"pb":47368.17000133057,"gap":20,"t":1796292948},{"block":12262469,"pa":47284.98147658136,"pb":47368.17000133057,"gap":17,"t":1796292984},{"block":12262469,"pa":47286.14862925494,"pb":47368.17000133057,"gap":17,"t":1796292984},{"block":12262472,"pa":47289.062290524234,"pb":47368.17000133057,"gap":16,"t":1796293020},{"block":12262480,"pa":47289.062290524234,"pb":47371.740066335595,"gap":17,"t":1796293020},{"block":12262483,"pa":47289.062290524234,"pb":47372.39534727282,"gap":17,"t":1796293188},{"block":12262485,"pa":47289.062290524234,"pb":47372.64220438168,"gap":17,"t":1796293188},{"block":12262490,"pa":47289.03769172749,"pb":47372.64220438168,"gap":17,"t":1796293284},{"block":12262498,"pa":47283.21744137933,"pb":47372.64220438168,"gap":18,"t":1796293284},{"block":12262501,"pa":47284.38227115588,"pb":47372.64220438168,"gap":18,"t":1796293440},{"block":12262501,"pa":47284.74671145226,"pb":47372.64220438168,"gap":18,"t":1796293440},{"block":12262504,"pa":47285.58293311998,"pb":47372.64220438168,"gap":18,"t":1796293476},{"block":12262504,"pa":47490.459285455705,"pb":47372.64220438168,"gap":24,"t":1796293476},{"block":12262504,"pa":47372.711773667965,"pb":47372.64220438168,"gap":0,"t":1796293476},{"block":12262505,"pa":47373.18978751513,"pb":47372.64220438168,"gap":0,"t":1796293476},{"block":12262508,"pa":47373.45909533937,"pb":47372.64220438168,"gap":0,"t":1796293536},{"block":12262510,"pa":47376.3206800814,"pb":47372.64220438168,"gap":0,"t":1796293536},{"block":12262520,"pa":47376.273545297314,"pb":47372.64220438168,"gap":0,"t":1796293704},{"block":12262556,"pa":47376.273545297314,"pb":47372.57263529974,"gap":0,"t":1796293704},{"block":12262575,"pa":47376.23987765181,"pb":47372.57263529974,"gap":0,"t":1796294448},{"block":12262576,"pa":47345.57955155782,"pb":47372.57263529974,"gap":5,"t":1796294448},{"block":12262578,"pa":47346.370850960586,"pb":47372.57263529974,"gap":5,"t":1796294484},{"block":12262590,"pa":47338.47697444645,"pb":47372.57263529974,"gap":7,"t":1796294484},{"block":12262592,"pa":47338.871381659286,"pb":47372.57263529974,"gap":7,"t":1796294676},{"block":12262593,"pa":47330.98000545347,"pb":47372.57263529974,"gap":8,"t":1796294676},{"block":12262595,"pa":47331.47285935249,"pb":47372.57263529974,"gap":8,"t":1796294712},{"block":12262607,"pa":47331.54902859805,"pb":47372.57263529974,"gap":8,"t":1796294712},{"block":12262608,"pa":47331.506463401194,"pb":47372.57263529974,"gap":8,"t":1796294892},{"block":12262611,"pa":47331.907475397944,"pb":47372.57263529974,"gap":8,"t":1796294892},{"block":12262643,"pa":47331.907475397944,"pb":47372.525507973216,"gap":8,"t":1796295348},{"block":12262740,"pa":47330.32810992677,"pb":47372.525507973216,"gap":8,"t":1796295348},{"block":12262743,"pa":47330.42891733963,"pb":47372.525507973216,"gap":8,"t":1796296776},{"block":12262767,"pa":47329.5933488669,"pb":47372.525507973216,"gap":9,"t":1796296776},{"block":12262769,"pa":47329.62919034055,"pb":47372.525507973216,"gap":9,"t":1796297136},{"block":12262900,"pa":47327.36680375196,"pb":47372.525507973216,"gap":9,"t":1796297136},{"block":12262923,"pa":47322.58290443299,"pb":47372.525507973216,"gap":10,"t":1796299080},{"block":12263028,"pa":47322.58290443299,"pb":47369.98077157741,"gap":10,"t":1796299080},{"block":12263106,"pa":47322.58290443299,"pb":47367.644971164234,"gap":9,"t":1796301552},{"block":12263125,"pa":47320.66603269593,"pb":47367.644971164234,"gap":9,"t":1796301552},{"block":12263222,"pa":47193.947017620994,"pb":47367.644971164234,"gap":36,"t":1796303196},{"block":12263223,"pa":47248.95778248923,"pb":47367.644971164234,"gap":25,"t":1796303196},{"block":12263223,"pa":47256.74590047729,"pb":47367.644971164234,"gap":23,"t":1796303208},{"block":12263223,"pa":47257.170212293386,"pb":47367.644971164234,"gap":23,"t":1796303208},{"block":12263223,"pa":47257.33100613031,"pb":47367.644971164234,"gap":23,"t":1796303208},{"block":12263224,"pa":47258.496794172606,"pb":47367.644971164234,"gap":23,"t":1796303208},{"block":12263234,"pa":47260.895550490655,"pb":47367.644971164234,"gap":22,"t":1796303400},{"block":12263235,"pa":47261.78006957501,"pb":47367.644971164234,"gap":22,"t":1796303400},{"block":12263236,"pa":47262.483687944536,"pb":47367.644971164234,"gap":22,"t":1796303424},{"block":12263237,"pa":47262.76737492759,"pb":47367.644971164234,"gap":22,"t":1796303424},{"block":12263239,"pa":47262.914804153355,"pb":47367.644971164234,"gap":22,"t":1796303460},{"block":12263240,"pa":47263.06223429888,"pb":47367.644971164234,"gap":22,"t":1796303460},{"block":12263241,"pa":47263.14041732503,"pb":47367.644971164234,"gap":22,"t":1796303484},{"block":12263243,"pa":47263.17839203105,"pb":47367.644971164234,"gap":22,"t":1796303484},{"block":12263244,"pa":47263.43974901601,"pb":47367.644971164234,"gap":22,"t":1796303532},{"block":12263245,"pa":47263.491127224814,"pb":47367.644971164234,"gap":22,"t":1796303532},{"block":12263263,"pa":47262.76290738965,"pb":47367.644971164234,"gap":22,"t":1796303784},{"block":12263274,"pa":47255.13358506458,"pb":47367.644971164234,"gap":23,"t":1796303784},{"block":12263333,"pa":47253.5905995219,"pb":47367.644971164234,"gap":24,"t":1796304756},{"block":12263342,"pa":47267.80282708729,"pb":47367.644971164234,"gap":21,"t":1796304756},{"block":12263347,"pa":47268.359160686,"pb":47367.644971164234,"gap":21,"t":1796304960},{"block":12263393,"pa":47045.15718798488,"pb":47367.644971164234,"gap":68,"t":1796304960},{"block":12263393,"pa":47045.15718798488,"pb":47019.086316651264,"gap":5,"t":1796305572},{"block":12263394,"pa":47051.439221185756,"pb":47019.086316651264,"gap":6,"t":1796305572},{"block":12263395,"pa":47233.90014800743,"pb":47019.086316651264,"gap":45,"t":1796305620},{"block":12263395,"pa":47233.90014800743,"pb":47122.468798917536,"gap":23,"t":1796305620},{"block":12263415,"pa":47241.654289353246,"pb":47122.468798917536,"gap":25,"t":1796305908}],"at":"2026-12-03T14:00:19.257Z"};window.__STRATEGY__={"guard":{"key":"buy","label":"live build (vault wired)","addr":"0x81b65db6ae4454739edcdd97b3dae345388ab009"},"current":"0xdd22f747ba50dc9cc0e2a4793b17d5c5ad351578","options":[{"addr":"0xdd22f747ba50dc9cc0e2a4793b17d5c5ad351578","kind":"rebalance","key":"sepolia:RebalanceVault","label":"Atomic rebalance","summary":"One round trip: buy the cheap pool, sell the dear one.","active":true,"params":{"tradeUsdc":1000000,"minProfitBps":50,"maxRounds":200,"autoSize":true},"stats":{"rounds":0,"profit":0,"usdc":1.224,"paused":false}},{"addr":"0x48dae23e6c299f9bd0ce3fc333088c363d678f31","kind":"sweep","key":"sepolia:ProfitSweeper","label":"Profit sweep","summary":"Moves anything above a watermark to the treasury once a signal is confirmed.","active":false,"params":{"watermark":0,"minSweep":10000},"stats":{"rounds":0,"profit":0,"usdc":0,"paused":false}},{"addr":"0x895eb804b8255386011cc45055117afc1bef37f5","kind":"pause","key":"sepolia:PauseSwitch","label":"Circuit breaker","summary":"Trips a downstream pause switch once, then disarms itself.","active":false,"params":{"armed":false,"target":"0xdd22f747Ba50DC9cc0e2A4793B17d5C5ad351578"},"stats":{"rounds":1,"profit":null,"usdc":null,"paused":false}}]};</script></head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<h1 class="sr-only">Confirm First console</h1>
+
+<div class="bar">
+  <div class="bar-in">
+    <div class="brand"><span class="dot"></span><b>Confirm First</b><span>console</span></div>
+    <span class="pill live" id="lifePill" aria-live="polite">subscriptions —</span>
+    <span class="pill" id="blockPill">Lasna —</span>
+    <div class="spacer"></div>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Guard builds">
+      <button class="tab on" data-g="buy" role="tab" aria-selected="true">Live build</button>
+      <button class="tab" data-g="throttled" role="tab" aria-selected="false">Throttled</button>
+      <button class="tab" data-g="opt" role="tab" aria-selected="false">Optimized</button>
+      <button class="tab" data-g="old" role="tab" aria-selected="false">Legacy</button>
+    </div>
+    <a class="link" href="https://github.com/lejunlei/confirm-first" target="_blank" rel="noreferrer">repo</a>
+  </div>
+</div>
+
+<div class="wrap" id="main">
+
+  <div class="sec">
+    <div class="sec-h"><h2>Live</h2><span class="note" id="addr">—</span></div>
+    <div class="grid g4">
+      <div class="card hero"><div class="k">Spread <span class="tag" id="gapTag">—</span></div><div class="v v-blue" id="gap">—</div><div class="u" id="gapSub">cross-pool cost —</div></div>
+      <div class="card"><div class="k">Pool A price <span class="tag">0.05%</span></div><div class="v" id="pa">—</div><div class="u">USDC / WETH</div></div>
+      <div class="card"><div class="k">Pool B price <span class="tag">0.30%</span></div><div class="v" id="pb">—</div><div class="u">USDC / WETH</div></div>
+      <div class="card"><div class="k">Signals found</div><div class="v" id="cand">—</div><div class="u" id="candSub">—</div></div>
+    </div>
+    <div class="grid g4" style="margin-top:12px">
+      <div class="card"><div class="k">Rejected as fake</div><div class="v v-amber" id="exp">—</div><div class="u">CandidateExpired</div></div>
+      <div class="card"><div class="k">Executed</div><div class="v v-green" id="fired">—</div><div class="u" id="fireRate">—</div></div>
+      <div class="card"><div class="k">Reserves / debt</div><div class="v" id="res">—</div><div class="u" id="resSub">lREACT · debt —</div></div>
+      <div class="card"><div class="k">Contract balance</div><div class="v" id="bal">—</div><div class="u" id="fundSub">top-ups —</div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><h2>Rebalance vault</h2><span class="note" id="vaultAddr">—</span></div>
+    <div class="grid g6">
+      <div class="card"><div class="k">Rounds</div><div class="v" id="vbuys">—</div><div class="u">incl. previous builds</div></div>
+      <div class="card"><div class="k">Cumulative profit</div><div class="v v-green" id="vprofit">—</div><div class="u">USDC</div></div>
+      <div class="card"><div class="k">Last round</div><div class="v" id="vbps">—</div><div class="u">net bps</div></div>
+      <div class="card"><div class="k">Blocked by gates</div><div class="v v-amber" id="vskip">—</div><div class="u">thinEdge / paused</div></div>
+      <div class="card"><div class="k">Vault USDC</div><div class="v" id="vusdc">—</div><div class="u">available</div></div>
+      <div class="card"><div class="k">Trade size</div><div class="v" id="vamt" style="font-size:19px">—</div><div class="u" id="vamtSub">—</div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><h2>Strategy slot</h2><span class="note" id="stratNote">the guard's recorder is a pluggable executor</span></div>
+    <div class="panel tinted" style="padding:16px 16px 10px">
+      <div id="stratList"><div class="mono muted" style="padding:8px">loading…</div></div>
+      <div id="stratParams" style="margin-top:6px"></div>
+      <div id="stratMsg" aria-live="polite" role="status" style="font-size:12.5px;color:var(--muted);margin:8px 0 4px;min-height:16px"></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="panel">
+      <div class="chart-h">
+        <b>History</b>
+        <span class="tag" id="hinfo">—</span>
+        <div class="spacer"></div>
+        <select id="hours">
+          <option value="1">1h</option>
+          <option value="4" selected>4h</option>
+          <option value="12">12h</option>
+          <option value="24">24h</option>
+        </select>
+        <div class="seg" id="mode" role="group" aria-label="Chart mode">
+          <button class="on" data-m="line" aria-pressed="true">Line</button>
+          <button data-m="candle" aria-pressed="false">Candles</button>
+        </div>
+      </div>
+      <div style="position:relative">
+        <svg id="chart" width="100%" height="280" viewBox="0 0 1200 280" preserveAspectRatio="none" style="display:block;cursor:crosshair"></svg>
+        <div id="tip"></div>
+      </div>
+      <div class="legend">
+        <span><i style="background:#4F8CFF"></i>Pool A · 0.05%</span>
+        <span><i style="background:#5EE2A0"></i>Pool B · 0.30%</span>
+        <span><i style="background:#FFB454"></i>Spread</span>
+        <span><i style="background:#FF7A7A"></i>Cross-pool cost</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><h2>Controls</h2><span class="note" id="paramNote">—</span></div>
+    <div class="panel">
+      <div class="ctrl">
+        <button class="primary" id="start">Start (subscribe)</button>
+        <button class="danger" id="stop">Stop (unsubscribe)</button>
+        <label class="f">Floor bps <input id="mg" type="number" value="100"></label>
+        <label class="f">Confirm blocks <input id="cb" type="number" value="2"></label>
+        <button id="apply">Apply</button>
+        <div class="spacer"></div>
+        <span class="note" style="font-family:var(--mono);font-size:11.5px;color:var(--faint)" id="signer">—</span>
+      </div>
+      <div id="msg" aria-live="polite" role="status"></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><h2>Recent events</h2></div>
+    <div class="panel" style="padding:14px 8px 6px">
+      <table>
+        <thead><tr><th style="width:170px">Type</th><th style="width:110px">Lasna block</th><th>Args</th><th style="width:130px">tx</th></tr></thead>
+        <tbody id="rows"><tr><td colspan="4" class="mono">loading…</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>guard <a id="lnkGuard" target="_blank" rel="noreferrer">—</a></span>
+    <span>vault <a id="lnkVault" target="_blank" rel="noreferrer">—</a></span>
+    <span>Lasna 5318007 · Sepolia 11155111</span>
+    <span id="buildAt">—</span>
+  </div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let guard = 'buy';
+let CUR = null;
+let MODE = 'line';
+const fmt = (n, d = 2) => (n == null ? '—' : Number(n).toLocaleString(undefined, { minimumFractionDigits: d, maximumFractionDigits: d }));
+const short = (a) => (a ? a.slice(0, 10) + '…' + a.slice(-6) : '—');
+
+document.querySelectorAll('#tabs .tab').forEach((el) => el.addEventListener('click', () => {
+  document.querySelectorAll('#tabs .tab').forEach((x) => x.classList.toggle('on', x === el));
+  guard = el.dataset.g;
+  document.querySelectorAll('#tabs .tab').forEach((b) => b.setAttribute('aria-selected', String(b === el)));
+  const u = new URL(location.href);
+  u.searchParams.set('guard', guard);
+  history.replaceState(null, '', u);
+  refresh(); loadHistory();
+}));
+$('hours').addEventListener('change', loadHistory);
+document.querySelectorAll('#mode button').forEach((el) => el.addEventListener('click', () => {
+  MODE = el.dataset.m;
+  document.querySelectorAll('#mode button').forEach((x) => {
+    x.classList.toggle('on', x === el);
+    x.setAttribute('aria-pressed', String(x === el));
+  });
+  if (CUR) drawChart(CUR);
+}));
+$('start').onclick = () => act({ action: 'start' });
+$('stop').onclick = () => act({ action: 'stop' });
+$('apply').onclick = () => act({ action: 'params', minGapBps: Number($('mg').value), confirmBlocks: Number($('cb').value) });
+
+async function loadStrategy() {
+  try {
+    const d = window.__STRATEGY__ ? window.__STRATEGY__ : await (await fetch('/api/strategy?guard=' + guard)).json();
+    const cur = d.current ? d.current.toLowerCase() : '';
+    const curOpt = (d.options || []).find((o) => o.active);
+    $('stratNote').textContent = curOpt ? `active: ${curOpt.label} · ${short(cur)}` : `active: ${short(cur)}`;
+    $('stratList').innerHTML = (d.options || []).map((o) => {
+      const badge = o.active ? '<span class="chip Fired">active</span>' : '';
+      const stats = o.stats
+        ? `rounds ${o.stats.rounds ?? '—'} · ${o.stats.usdc ?? '—'} USDC${o.stats.profit != null ? ` · profit ${o.stats.profit}` : ''}${o.stats.skipped != null ? ` · skipped ${o.stats.skipped}` : ''}${o.stats.paused ? ' · paused' : ''}`
+        : '';
+      return `<div style="display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 8px;border-top:1px solid var(--line2)">
+        <div style="width:9px;height:9px;border-radius:50%;background:${o.active ? 'var(--green)' : 'var(--line)'}"></div>
+        <div>
+          <div style="font-size:13.5px;font-weight:600">${o.label} ${badge}</div>
+          <div style="font-size:12px;color:var(--muted)">${o.summary}</div>
+          <div class="mono" style="font-size:11.5px;color:var(--faint);margin-top:3px">${o.addr} · ${stats}</div>
+        </div>
+        <div>${o.active ? '<span class="mono muted" style="font-size:11.5px">in use</span>' : `<button class="sw" data-addr="${o.addr}" style="padding:6px 12px;font-size:12.5px">Use this</button>`}</div>
+      </div>`;
+    }).join('');
+
+    $('stratList').querySelectorAll('button.sw').forEach((b) => b.onclick = () => switchStrategy(b.dataset.addr));
+
+    // 参数编辑器（只对 active 的那个可改）
+    const o = curOpt;
+    if (!o) { $('stratParams').innerHTML = ''; return; }
+    const p = o.params || {};
+    const row = (label, id, val, hint) => `<label class="f" style="margin-right:14px">${label} <input id="${id}" type="number" value="${val}" style="width:104px"> <span style="font-size:11px;color:var(--faint)">${hint}</span></label>`;
+    let body = '';
+    if (o.kind === 'rebalance') {
+      body = row('Trade size (USDC)', 'sp-trade', (p.tradeUsdc ?? 1000000) / 1e6, 'per round')
+        + row('Min profit (bps)', 'sp-min', p.minProfitBps ?? 50, 'after both fees')
+        + row('Max rounds', 'sp-max', p.maxRounds ?? 200, 'lifetime cap');
+    } else if (o.kind === 'sweep') {
+      body = row('Watermark (USDC)', 'sp-wm', (p.watermark ?? 0) / 1e6, 'leave this much behind')
+        + row('Min sweep (USDC)', 'sp-minsw', (p.minSweep ?? 10000) / 1e6, 'skip below this');
+    } else {
+      body = `<span class="mono" style="font-size:12px;color:var(--muted)">target ${short(p.target)} · </span>
+        <label class="f" style="margin-right:14px">armed <input id="sp-armed" type="checkbox" style="width:auto" ${p.armed ? 'checked' : ''}></label>
+        <span style="font-size:11px;color:var(--faint)">one-shot: trips once, then disarms</span>`;
+    }
+    $('stratParams').innerHTML = `<div style="border-top:1px solid var(--line);padding-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      ${body}<button id="sp-apply">Apply to ${o.label.toLowerCase()}</button></div>`;
+    $('sp-apply').onclick = async () => {
+      let params;
+      if (o.kind === 'rebalance') params = { tradeUsdc: Math.round(Number($('sp-trade').value) * 1e6), minProfitBps: Number($('sp-min').value), maxRounds: Number($('sp-max').value), cooldownBlocks: 300, slippageBps: 200, paused: false };
+      else if (o.kind === 'sweep') params = { watermark: Math.round(Number($('sp-wm').value) * 1e6), minSweep: Math.round(Number($('sp-minsw').value) * 1e6), paused: false };
+      else params = { armed: $('sp-armed').checked, paused: false };
+      $('stratMsg').textContent = 'submitting…';
+      try {
+        const r = await (await fetch('/api/strategy/params', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key: o.key, params }) })).json();
+        $('stratMsg').textContent = r.ok ? `applied · ${String(r.hash).slice(0, 18)}…` : `failed: ${r.error}`;
+      } catch (e) { $('stratMsg').textContent = 'request failed: ' + e.message; }
+      setTimeout(loadStrategy, 1500);
+    };
+  } catch (e) {
+    $('stratNote').textContent = 'strategy unavailable';
+  }
+}
+
+async function switchStrategy(addr) {
+  $('stratMsg').textContent = 'switching executor…';
+  try {
+    const r = await (await fetch('/api/strategy', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ guard, recorder: addr }) })).json();
+    $('stratMsg').textContent = r.ok ? `switched · block ${r.block} · ${String(r.hash).slice(0, 18)}…` : `failed: ${r.error}`;
+  } catch (e) { $('stratMsg').textContent = 'request failed: ' + e.message; }
+  setTimeout(loadStrategy, 1800);
+}
+
+async function act(body) {
+  $('msg').textContent = 'submitting…';
+  try {
+    const r = await fetch('/api/action', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ guard, ...body }) });
+    const j = await r.json();
+    $('msg').textContent = j.ok ? `submitted · ${j.hash ? j.hash.slice(0, 18) + '…' : ''}` : `failed: ${j.error ?? ''}`;
+  } catch (e) { $('msg').textContent = 'request failed: ' + e.message; }
+  setTimeout(refresh, 1500);
+}
+
+function renderEvents(events) {
+  const rows = (events || []).map((e) => {
+    const k = e.kind || 'other';
+    const cls = ['Fired', 'CandidateOpened', 'CandidateExpired', 'SelfFunded'].includes(k) ? k : 'other';
+    const args = Object.entries(e.args || {}).map(([a, b]) => `${a}=${b}`).join('  ');
+    return `<tr><td><span class="chip ${cls}">${k}</span></td><td class="mono">${e.block}</td><td class="mono" style="max-width:520px;overflow:hidden;text-overflow:ellipsis">${args}</td><td class="mono">${e.tx ? e.tx.slice(0, 12) + '…' : '—'}</td></tr>`;
+  }).join('');
+  $('rows').innerHTML = rows || '<tr><td colspan="4" class="mono">no events in window</td></tr>';
+}
+
+async function refresh() {
+  try {
+    let d;
+    if (window.__STATE__) { d = window.__STATE__; window.__STATE__ = null; }
+    else d = await (await fetch('/api/state?guard=' + guard)).json();
+    const s = d.state || {}, c = s.counters || {}, p = s.params || {}, sx = s.prices || {};
+    $('addr').textContent = `${d.guard.label} · ${d.guard.addr}`;
+    $('blockPill').textContent = `Lasna #${d.lasnaBlock ?? '—'}`;
+    $('gap').textContent = s.gapBps == null ? '—' : (s.gapBps / 100).toFixed(2) + '%';
+    $('gapTag').textContent = s.gapBps >= (s.crossCostBps ?? 35) ? 'above cost' : 'below cost';
+    $('gapSub').textContent = `cross-pool cost ${s.crossCostBps ?? 35} bps · net ${s.gapBps == null ? '—' : Math.round(s.gapBps - (s.crossCostBps ?? 35))} bps`;
+    $('pa').textContent = fmt(sx.a, 1);
+    $('pb').textContent = fmt(sx.b, 1);
+    $('cand').textContent = c.candidates ?? '—';
+    $('candSub').textContent = `pools seen A=${s.seen?.a ? 'Y' : 'N'} B=${s.seen?.b ? 'Y' : 'N'}`;
+    $('exp').textContent = c.expired ?? '—';
+    $('fired').textContent = c.fired ?? '—';
+    const tot = (c.candidates || 0);
+    $('fireRate').textContent = tot ? `fire rate ${Math.round((c.fired / tot) * 100)}%` : '—';
+    $('res').textContent = `${fmt(s.reserves, 4)}`;
+    $('resSub').textContent = `lREACT · debt ${fmt(s.debt, 6)}`;
+    $('bal').textContent = fmt(s.balance, 4);
+    $('fundSub').textContent = `top-ups ${s.selfFund?.times ?? 0} · ${fmt(s.selfFund?.total, 3)}`;
+    $('paramNote').textContent = `floor ${p.minGapBps ?? '—'} bps · confirm ${p.confirmBlocks ?? '—'} blocks`;
+    $('mg').value = p.minGapBps ?? 100;
+    $('cb').value = p.confirmBlocks ?? 2;
+    $('signer').textContent = `signer ${short(d.signer?.addr)} · ${fmt(d.signer?.balance, 4)} lREACT`;
+
+    if (d.vault) {
+      $('vaultAddr').textContent = d.vault.addr;
+      $('vbuys').textContent = d.vault.totalRounds ?? '—';
+      $('vprofit').textContent = fmt(d.vault.totalProfitUsdc, 4);
+      $('vbps').textContent = d.vault.lastProfitBps == null ? '—' : d.vault.lastProfitBps;
+      $('vskip').textContent = d.vault.skipped ?? '—';
+      $('vusdc').textContent = fmt(d.vault.usdc, 4);
+      $('vamt').textContent = d.vault.autoSize ? (d.vault.suggested > 0 ? `auto ${fmt(d.vault.suggested, 4)}` : 'auto · idle') : fmt(d.vault.tradeUsdc, 2);
+      $('vamtSub').textContent = d.vault.autoSize ? `sized from gap · floor ${d.vault.minProfitBps} bps` : `profit floor ${d.vault.minProfitBps} bps`;
+      $('lnkVault').textContent = short(d.vault.addr);
+      $('lnkVault').href = `https://sepolia.etherscan.io/address/${d.vault.addr}`;
+    }
+    $('lnkGuard').textContent = short(d.guard.addr);
+    $('lnkGuard').href = `https://lasna.reactscan.net/address/${d.guard.addr}`;
+    $('buildAt').textContent = d.at ? `updated ${new Date(d.at).toLocaleTimeString()}` : '';
+    $('livePill').textContent = 'live';
+    if (d.life) {
+      const l = d.life;
+      const pill = $('lifePill');
+      if (l.subscribed === true) {
+        pill.textContent = `subscriptions ${l.active}/2`;
+        pill.style.color = 'var(--green)';
+        pill.style.borderColor = '#CFE9DE';
+        pill.style.background = '#F2FBF7';
+      } else if (l.subscribed === false) {
+        pill.textContent = 'not subscribed';
+        pill.style.color = 'var(--red)';
+        pill.style.borderColor = '#F3D2D2';
+        pill.style.background = '#FEF3F2';
+      } else {
+        pill.textContent = 'subscriptions ?';
+        pill.style.color = 'var(--faint)';
+      }
+    } else {
+      $('lifePill').textContent = 'subscriptions ?';
+    }
+    renderEvents(d.events);
+  } catch (e) {
+    $('livePill').textContent = 'offline';
+  }
+}
+
+async function loadHistory() {
+  try {
+    const hours = $('hours').value;
+    if (window.__HIST__) { CUR = window.__HIST__; drawChart(CUR); window.__HIST__ = null; return; }
+    const d = await (await fetch(`/api/history?hours=${hours}`)).json();
+    CUR = d;
+    drawChart(d);
+  } catch (e) { $('hinfo').textContent = 'history unavailable'; }
+}
+
+function fmtTime(t) {
+  if (!t) return '—';
+  const d = new Date(t * 1000);
+  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+}
+
+function drawChart(d) {
+  const svg = $('chart');
+  const pts = (d.points || []).filter((p) => p.pa != null && p.pb != null);
+  $('hinfo').textContent = `${pts.length} trades · ${d.hours}h`;
+  if (pts.length < 2) { svg.innerHTML = '<text x="24" y="34" fill="#9CA3AF" font-size="13">not enough trades in window</text>'; return; }
+
+  const W = 1200, H = 280, P = { l: 66, r: 58, t: 18, b: 34 };
+  const iw = W - P.l - P.r, ih = H - P.t - P.b;
+  const pas = pts.map((p) => p.pa), pbs = pts.map((p) => p.pb), gaps = pts.map((p) => p.gap);
+  const pMin = Math.min(...pas, ...pbs), pMax = Math.max(...pas, ...pbs);
+  const gMax = Math.max(1, ...gaps, d.crossCostBps || 35) * 1.15;
+  const px = (i) => P.l + (i / (pts.length - 1)) * iw;
+  const py = (v) => P.t + ih - ((v - pMin) / Math.max(1e-9, pMax - pMin)) * ih;
+  const gy = (v) => P.t + ih - (v / gMax) * ih;
+  const line = (arr, f) => arr.map((v, i) => `${px(i).toFixed(1)},${f(v).toFixed(1)}`).join(' ');
+
+  let grid = '';
+  [0, 0.25, 0.5, 0.75, 1].forEach((f) => {
+    const y = P.t + ih * f;
+    grid += `<line x1="${P.l}" y1="${y}" x2="${P.l + iw}" y2="${y}" stroke="#EEF0F4"/>
+      <text x="${P.l - 10}" y="${y + 4}" fill="#9CA3AF" font-size="10.5" text-anchor="end" font-family="ui-monospace,monospace">${(pMax - (pMax - pMin) * f).toFixed(0)}</text>
+      <text x="${P.l + iw + 10}" y="${y + 4}" fill="#F59E0B" font-size="10.5" font-family="ui-monospace,monospace">${(gMax * (1 - f)).toFixed(0)}bp</text>`;
+  });
+  let xlab = '';
+  for (let k = 0; k <= 3; k++) {
+    const i = Math.round((k / 3) * (pts.length - 1));
+    xlab += `<text x="${px(i)}" y="${H - 10}" fill="#9CA3AF" font-size="10.5" text-anchor="${k === 0 ? 'start' : k === 3 ? 'end' : 'middle'}" font-family="ui-monospace,monospace">${fmtTime(pts[i].t)}</text>`;
+  }
+  const costBps = d.crossCostBps || 35;
+  const cost = `<line x1="${P.l}" y1="${gy(costBps)}" x2="${P.l + iw}" y2="${gy(costBps)}" stroke="#FF7A7A" stroke-width="1" stroke-dasharray="5 4"/>
+    <text x="${P.l + 8}" y="${gy(costBps) - 6}" fill="#EF4444" font-size="10.5" font-family="ui-monospace,monospace">cross-pool cost ${costBps}bps</text>`;
+
+  let body = '';
+  if (MODE === 'line') {
+    const area = `${P.l},${P.t + ih} ${line(gaps, gy)} ${P.l + iw},${P.t + ih}`;
+    body = `<polygon points="${area}" fill="#FFB454" opacity="0.10"/>
+      <polyline points="${line(gaps, gy)}" fill="none" stroke="#FFB454" stroke-width="1.5"/>
+      <polyline points="${line(pas, py)}" fill="none" stroke="#4F8CFF" stroke-width="2"/>
+      <polyline points="${line(pbs, py)}" fill="none" stroke="#5EE2A0" stroke-width="2"/>`;
+  } else {
+    const K = Math.min(72, Math.max(16, Math.floor(pts.length / 2)));
+    const per = pts.length / K;
+    let c = '';
+    for (let k = 0; k < K; k++) {
+      const a = Math.floor(k * per), b = Math.max(a + 1, Math.floor((k + 1) * per));
+      const seg = pts.slice(a, Math.min(b, pts.length));
+      if (!seg.length) continue;
+      const gs = seg.map((p) => p.gap);
+      const o = gs[0], cl = gs[gs.length - 1], hi = Math.max(...gs), lo = Math.min(...gs);
+      const x = P.l + ((k + 0.5) / K) * iw, bw = Math.max(1.8, (iw / K) * 0.6);
+      const up = cl >= o, col = up ? '#10B981' : '#EF4444';
+      const yO = gy(o), yC = gy(cl);
+      c += `<line x1="${x}" y1="${gy(hi)}" x2="${x}" y2="${gy(lo)}" stroke="${col}" stroke-width="1"/>
+        <rect x="${(x - bw / 2).toFixed(1)}" y="${Math.min(yO, yC).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1.2, Math.abs(yC - yO)).toFixed(1)}" fill="${col}" opacity="0.85"/>`;
+    }
+    body = c;
+  }
+
+  svg.innerHTML = `${grid}${cost}${body}
+    <g id="cursor" style="display:none">
+      <line id="cx" x1="0" y1="${P.t}" x2="0" y2="${P.t + ih}" stroke="#9CA3AF" stroke-dasharray="3 3"/>
+      <circle id="cd" r="4" fill="#fff" stroke="#111827" stroke-width="1.5"/>
+    </g>${xlab}`;
+
+  const tip = $('tip');
+  svg.onmousemove = (ev) => {
+    const r = svg.getBoundingClientRect();
+    const mx = ((ev.clientX - r.left) / r.width) * W;
+    if (mx < P.l || mx > P.l + iw) { tip.style.display = 'none'; const c = $('cursor'); if (c) c.style.display = 'none'; return; }
+    const i = Math.max(0, Math.min(pts.length - 1, Math.round(((mx - P.l) / iw) * (pts.length - 1))));
+    const p = pts[i], x = px(i);
+    const cur = $('cursor'); if (cur) cur.style.display = '';
+    const cx = $('cx'), cd = $('cd');
+    if (cx) { cx.setAttribute('x1', x); cx.setAttribute('x2', x); }
+    if (cd) { cd.setAttribute('cx', x); cd.setAttribute('cy', gy(p.gap)); }
+    const col = p.gap >= costBps ? '#059669' : '#B45309';
+    tip.innerHTML = `<b>block ${p.block}</b> <span style="color:#9CA3AF">${fmtTime(p.t)}</span><br>
+      A <span style="color:#4F8CFF">${p.pa.toFixed(1)}</span> · B <span style="color:#059669">${p.pb.toFixed(1)}</span><br>
+      spread <b style="color:${col}">${p.gap} bps</b> <span style="color:#9CA3AF">/ cost ${costBps}</span>`;
+    tip.style.display = 'block';
+    const left = (x / W) * r.width;
+    tip.style.left = Math.min(r.width - 190, Math.max(0, left + 14)) + 'px';
+    tip.style.top = '16px';
+  };
+  svg.onmouseleave = () => { tip.style.display = 'none'; const c = $('cursor'); if (c) c.style.display = 'none'; };
+}
+
+refresh();
+loadStrategy();
+loadHistory();
+setInterval(refresh, 8000);
+setInterval(loadStrategy, 30000);
+setInterval(() => { if (!window.__HIST__) loadHistory(); }, 60000);
+</script>
+<script>
+  (function(){
+    var i = 1;
+    var btns = document.querySelectorAll('.cmode');
+    if (btns[i]) btns[i].click();
+  })();
+</script>
+<style id="snapshot-note-style">
+  .snapnote{position:fixed;left:0;right:0;bottom:0;z-index:9999;
+    font:12px/1.5 Consolas,ui-monospace,monospace;letter-spacing:.2px;
+    background:#0E1726;color:#DCE3ED;padding:8px 16px;display:flex;gap:14px;
+    align-items:center;flex-wrap:wrap;opacity:.94}
+  .snapnote b{color:#7DD3C0;font-weight:600}
+  .snapnote a{color:#8AB4F8;text-decoration:none}
+  .snapnote a:hover{text-decoration:underline}
+  .snapnote .sep{color:#43506B}
+  body{padding-bottom:44px}
+</style>
+<div class="snapnote">
+  <b>STATIC SNAPSHOT</b><span>captured 2026-12-03 14:00 UTC</span>
+  <span class="sep">·</span><span>not live — a point-in-time capture of the running console</span>
+  <span class="sep">·</span><a href="https://github.com/lejunlei/confirm-first" target="_blank" rel="noopener">source &amp; contracts</a>
+  <span class="sep">·</span><a href="index.html">← landing page</a>
+</div></body>
+</html>
